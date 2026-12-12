@@ -1,0 +1,60 @@
+name: 채점·웹사이트 공개
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/reports/**", "data/prices.json", "site/**", "tools/score.py", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 채점 (data/outcomes, data/stats.json 다시 계산)
+        run: python tools/score.py .
+
+      - name: 채점 결과 저장 (예측 원본 data/reports는 건드리지 않음)
+        run: |
+          git config user.name "kospi-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/outcomes data/stats.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "채점 갱신"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1
+
+      - name: 사이트 묶기 (site/ + data/)
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp -r data _site/data
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

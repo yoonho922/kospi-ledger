@@ -14,3 +14,10 @@
 - `python tests/test_ledger.py`
 - `python tools/ledger.py validate data/reports/<파일>.json`
 - 해시: hash 필드를 뺀 JSON을 `json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=False)` → UTF-8 → SHA-256. `python tools/ledger.py hash <파일>`
+
+## 웹사이트·채점 (site/, tools/score.py, tools/prices.py, .github/workflows/site.yml)
+- `site/`는 빌드 없는 정적 사이트. `data/index.json`, `data/stats.json`, `data/reports/*.json`, `data/outcomes/*.json`을 읽기만 함
+- 채점은 `python tools/score.py .` → `data/outcomes/`, `data/stats.json`을 매번 처음부터 다시 계산(예측 원본은 읽기만)
+- 종가 누적: kospi-report 워크플로가 기록 커밋 때 `python ledger/tools/prices.py data.json ledger`를 실행하고 `data/prices.json`을 함께 커밋하면 KOSPI200 가상 수익률·종목 채점까지 계산됨(없으면 기록의 KOSPI 종가만 사용)
+- main에 기록이 push되면 site.yml이 채점 → GitHub Pages 배포
+- 내 컴퓨터에서 보기: `python -m http.server 8000` 후 http://localhost:8000/site/
