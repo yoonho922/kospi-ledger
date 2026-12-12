@@ -9,6 +9,14 @@
 - 스키마를 바꾸면 tests/test_ledger.py가 계속 통과해야 함
 - 최종 검증이 실패한 날도 `status: "failed"` 기록 1건을 남김(빈 날 금지). 채점·화면은 이를 "기록 실패"로 집계
 - 확률은 기록에서 0~1(모델 출력은 정수 %, 기간별 합 100 → %/100으로 저장)
+- main에 직접 push하지 말고 브랜치 + PR로 올림
+
+## 역할 분담
+- **Claude Code**: 매일 도는 AI 회의 프로그램(kospi-report 전체), 기록 양식·검증 규칙(이 저장소의 `schema/`, `tools/ledger.py`, `tests/`)
+- **다른 Claude 세션(채팅)**: 웹사이트(`site/`), 채점(`tools/score.py`, `tools/prices.py`), 배포(`.github/workflows/site.yml`), 기획·설명
+- 상대 담당 파일은 고치지 않는다. 바꿔야 하면 무엇을 왜 바꾸는지 사용자에게 알린다.
+- 기록 양식(스키마)을 바꾸면 바뀐 필드 이름과 의미를 사용자에게 꼭 알린다(웹사이트·채점을 맞춰야 함).
+- 작업 전에 `HANDOFF.md`를 읽고, 작업을 마치면 "현재 상태"·"다음 할 일"을 갱신한다.
 
 ## 검증
 - `python tests/test_ledger.py`

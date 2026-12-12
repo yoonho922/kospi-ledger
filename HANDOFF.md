@@ -24,22 +24,26 @@ Claude 사용량이 떨어지거나 다른 AI(ChatGPT Codex 등)가 이어받을
 - main에 직접 push하지 말고 브랜치 + PR로 올린다
 
 ## 하루 흐름
-16:00 KST(월~금) kospi-report Actions → 데이터 수집 → 독립 예측 → 반박 → 수정 → 최종(Claude) → 검사·해시 → kospi-ledger에 기록 커밋 → 텔레그램 발송 → kospi-ledger site.yml이 채점 후 사이트 배포. 실패한 날도 status=failed 기록 1건을 남긴다.
+16:00 KST(월~금) kospi-report Actions → 데이터 수집 → 독립 예측 → 반박 → 수정 → 최종(Claude, 한도·인증 오류면 GPT 대행) → 검사·해시 → kospi-ledger에 기록 커밋 → 텔레그램 발송 → kospi-ledger site.yml이 채점 후 사이트 배포. 실패한 날도 status=failed 기록 1건을 남긴다.
 
 ## 현재 상태 (2026-12-13)
 - 완료: kospi-ledger 기록 양식·검사, 웹사이트·채점·자동 배포(사이트 공개됨, 기록 0건)
-- 진행 중: kospi-report PR #3(새 AI 회의 프로그램) 병합 대기. 병합 전에는 예전 프로그램이 돌아 사이트에 기록이 안 올라감
-- 완료(PR #3에 포함): 기록 커밋 때 `tools/prices.py`로 종가 누적, 최종 단계에서 틀린 예측 원인 분류(`postmortem_of_prev`)
-- 요청해 둠(Claude Code): Claude 사용량 한도로 단계가 실패하면 GPT로 대신 실행하는 대체 경로
+- 완료: kospi-report PR #3(새 AI 회의 프로그램) 병합됨
+- 병합 대기: kospi-report PR #4(feat/ledger-pipeline). 들어 있는 것: 기록 커밋 때 `tools/prices.py`로 종가 누적, 최종 단계 틀린 예측 원인 분류(`postmortem_of_prev`), AGENTS.md, CLAUDE.md 역할 분담, **GPT 대행**(Claude가 사용량 한도·인증 오류면 그 단계를 GPT가 실행)
+- 병합 대기: kospi-ledger PR(feat/substitution). 기록 양식에 `substituted_by` 추가(아래 "서로 연결된 부분" 참고)
 
 ## 다음 할 일
-1. PR #3에 위 요청이 들어갔는지 확인 → 병합 → Actions 수동 실행(force)으로 시험 1회
-2. 첫 기록이 사이트에 제대로 보이는지 확인(postmortem_of_prev, prices.json 반영 여부)
-3. 마케팅: 인스타그램 릴스(AI들이 서로 반박하는 장면) 기획
+1. kospi-ledger PR(feat/substitution) 병합 → kospi-report PR #4 병합 → Actions 수동 실행(force)으로 시험 1회
+2. (채팅 세션) 채점·사이트에 `substituted_by` 반영: 대행 라운드를 원래 모델 성적에서 빼거나 따로 표시, 최종 대행일에 "최종: GPT 대행" 표시
+3. 첫 기록이 사이트에 제대로 보이는지 확인(postmortem_of_prev, prices.json 반영 여부)
+4. 마케팅: 인스타그램 릴스(AI들이 서로 반박하는 장면) 기획
 
 ## 서로 연결된 부분 (바꿀 때 주의)
 - kospi-report의 pipeline.py가 `tools/score.py`의 `score_report(report, prices)`를 import해서 오답을 판정한다. 이 함수의 이름·인자·반환 형식(scores 목록의 model/round/item/status/hit)을 바꾸면 양쪽을 같이 고친다.
 - `postmortem_of_prev` 필드는 tools/ledger.py가 검사하고 tools/score.py가 반복 횟수를 계산하며 site/가 오답노트로 보여준다.
+- `rounds[].substituted_by`: 그 자리(model) 대신 실제로 실행한 모델(예: model "claude", substituted_by "gpt"). 없으면 model이 직접 실행.
+  `final.substituted_by`: 최종을 대신 작성한 모델(author는 "claude" 그대로). index.json에는 `final_substituted_by`, `substituted_rounds`.
+  지금 tools/score.py는 이 필드를 보지 않아 대행 라운드가 claude 성적으로 집계된다 → 채팅 세션에서 맞춰야 함.
 
 ## 검증 방법
 - `python tests/test_ledger.py` (기록 검사기)

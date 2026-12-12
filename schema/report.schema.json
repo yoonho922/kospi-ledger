@@ -77,6 +77,7 @@
       "required": ["author", "summary", "forecast", "evidence", "counter_signals", "watch"],
       "properties": {
         "author": { "$ref": "#/$defs/model" },
+        "substituted_by": { "$ref": "#/$defs/model", "description": "최종 작성자(author)가 사용량 한도·인증 오류로 호출되지 못해 대신 작성한 모델(예: gpt → 화면에 '최종: GPT 대행')" },
         "summary": { "type": "string", "minLength": 1 },
         "forecast": { "type": "object", "$ref": "#/$defs/forecast", "required": ["confidence"] },
         "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
@@ -156,7 +157,8 @@
         "rebuttals": { "type": "array", "items": { "$ref": "#/$defs/rebuttal" } },
         "responses": { "type": "array", "description": "revision에서 자신이 받은 반박에 대한 응답", "items": { "$ref": "#/$defs/response" } },
         "raw_text": { "type": ["string", "null"], "description": "모델 원문(전문 보관용)" },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "substituted_by": { "$ref": "#/$defs/model", "description": "이 자리(model)의 모델이 사용량 한도·인증 오류로 호출되지 못해 대신 실행한 모델. 없으면 model이 직접 실행. 채점에서는 model 성적과 구분해야 함" }
       }
     },
 
