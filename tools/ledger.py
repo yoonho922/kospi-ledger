@@ -293,6 +293,8 @@ def semantic_errors(r):
             continue
         p = f"rounds[{i}]"
         kind, model, status = rd.get("round"), rd.get("model"), rd.get("status", "ok")
+        if rd.get("substituted_by") is not None and rd.get("substituted_by") == model:
+            errs.append((f"{p}.substituted_by", "대행 모델이 자리 모델과 같음"))
         if status == "failed":
             if not rd.get("note"):
                 errs.append((f"{p}.note", "failed 라운드는 사유(note)가 필요"))
@@ -326,6 +328,8 @@ def semantic_errors(r):
 
     fin = r.get("final")
     if isinstance(fin, dict):
+        if fin.get("substituted_by") is not None and fin.get("substituted_by") == fin.get("author"):
+            errs.append(("final.substituted_by", "대행 모델이 author와 같음"))
         errs += check_forecast(fin.get("forecast"), "final.forecast", ids, prices)
         errs += check_watch(fin, "final", ids)
     errs += check_stocks(r.get("stocks"), "stocks")
@@ -521,6 +525,9 @@ def index_entry(r):
         "confirm": lv.get(w.get("confirm_level"), {}).get("price"),
         "warning": lv.get(w.get("warning_level"), {}).get("price"),
         "failed_rounds": [f"{x['round']}/{x['model']}" for x in r.get("rounds", []) if x.get("status") == "failed"],
+        "substituted_rounds": [f"{x['round']}/{x['model']}:{x['substituted_by']}" for x in r.get("rounds", [])
+                               if x.get("substituted_by")],
+        "final_substituted_by": fin.get("substituted_by"),
         "hash": r.get("hash", {}).get("value"),
     }
 

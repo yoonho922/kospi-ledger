@@ -245,6 +245,25 @@ def main():
                                                      expected_postmortem=exp_keys[:1]),
           [("postmortem_of_prev[1]", "분류 대상 목록에 없는 항목 ('2026-12-04-KOSPI', 'final', 'horizon:5')")])
 
+    print("8) GPT 대행(substituted_by)")
+    def sub_ok(r):
+        rnd(r, "initial", "claude")["substituted_by"] = "gpt"
+        r["final"]["substituted_by"] = "gpt"
+    r = copy.deepcopy(V)
+    sub_ok(r)
+    check("claude 자리·최종을 gpt가 대행", errs(r), [])
+    check("index: 대행 표시", [] if (ledger.index_entry(r)["final_substituted_by"] == "gpt"
+                                and ledger.index_entry(r)["substituted_rounds"] == ["initial/claude:gpt"]) else [("index", "x")], [])
+    r = copy.deepcopy(V)
+    rnd(r, "initial", "claude")["substituted_by"] = "claude"
+    check("자기 자신이 대행", errs(r), [(f"{ri(V, 'initial', 'claude')}.substituted_by", "대행 모델이 자리 모델과 같음")])
+    r = copy.deepcopy(V)
+    r["final"]["substituted_by"] = "claude"
+    check("최종 author가 대행", errs(r), [("final.substituted_by", "대행 모델이 author와 같음")])
+    r = copy.deepcopy(V)
+    r["final"]["substituted_by"] = "codex"
+    check("대행 모델 허용값 밖", errs(r), [("final.substituted_by", "허용되지 않은 값 'codex' (허용: claude, gpt, gemini)")])
+
     print()
     if FAILS:
         print(f"실패 {len(FAILS)}건: {', '.join(FAILS)}")
