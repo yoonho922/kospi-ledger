@@ -1,0 +1,218 @@
+{
+ "updated": null,
+ "n_reports": 0,
+ "failed_days": [],
+ "models": {
+  "claude": {
+   "n_next_day": 0,
+   "hit_next_day": null,
+   "brier_next_day": null,
+   "horizon": {
+    "5": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "20": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "60": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    }
+   },
+   "return": null,
+   "errors": 0
+  },
+  "gpt": {
+   "n_next_day": 0,
+   "hit_next_day": null,
+   "brier_next_day": null,
+   "horizon": {
+    "5": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "20": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "60": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    }
+   },
+   "return": null,
+   "errors": 0
+  },
+  "gemini": {
+   "n_next_day": 0,
+   "hit_next_day": null,
+   "brier_next_day": null,
+   "horizon": {
+    "5": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "20": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "60": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    }
+   },
+   "return": null,
+   "errors": 0
+  },
+  "final": {
+   "n_next_day": 0,
+   "hit_next_day": null,
+   "brier_next_day": null,
+   "horizon": {
+    "5": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "20": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    },
+    "60": {
+     "n": 0,
+     "hit": null,
+     "brier": null,
+     "log": null
+    }
+   },
+   "return": null,
+   "errors": 0
+  }
+ },
+ "equity": {
+  "claude": [],
+  "gpt": [],
+  "gemini": [],
+  "final": [],
+  "hold": []
+ },
+ "debate_effect": {
+  "claude": {
+   "n": 0,
+   "before": null,
+   "after": null,
+   "label": "독립 → 수정"
+  },
+  "gpt": {
+   "n": 0,
+   "before": null,
+   "after": null,
+   "label": "독립 → 수정"
+  },
+  "gemini": {
+   "n": 0,
+   "before": null,
+   "after": null,
+   "label": "독립 → 수정"
+  },
+  "final": {
+   "n": 0,
+   "before": null,
+   "after": null,
+   "label": "세 모델 독립 평균 → 최종"
+  }
+ },
+ "baselines": {
+  "coin": {
+   "brier_next_day": null,
+   "label": "항상 50%"
+  },
+  "momentum": {
+   "brier_next_day": null,
+   "label": "오늘 방향 유지(55/45%)"
+  }
+ },
+ "calibration": [
+  {
+   "bin": "0~20%",
+   "n": 0,
+   "avg_p": null,
+   "freq": null
+  },
+  {
+   "bin": "20~40%",
+   "n": 0,
+   "avg_p": null,
+   "freq": null
+  },
+  {
+   "bin": "40~60%",
+   "n": 0,
+   "avg_p": null,
+   "freq": null
+  },
+  {
+   "bin": "60~80%",
+   "n": 0,
+   "avg_p": null,
+   "freq": null
+  },
+  {
+   "bin": "80~100%",
+   "n": 0,
+   "avg_p": null,
+   "freq": null
+  }
+ ],
+ "scenarios": {
+  "active": [],
+  "resolved": {}
+ },
+ "errors": {
+  "list": [],
+  "matrix": {},
+  "labels": {
+   "flow_overweight": "수급 과대해석",
+   "gap_misread": "갭 해석 오류",
+   "trend_extrapolation": "추세 지속 과신",
+   "reversal_bias": "반전 과신",
+   "level_misread": "지지·저항 설정 오류",
+   "derivatives_misread": "파생 해석 오류",
+   "overseas_misread": "해외 신호 해석 오류",
+   "volume_misread": "거래량 해석 오류",
+   "data_error": "수치 오류",
+   "overconfidence": "확률 과신",
+   "underconfidence": "확률 과소",
+   "exogenous_shock": "차트 외 충격"
+  }
+ },
+ "rules": {
+  "long_threshold": 0.55,
+  "short_threshold": 0.45,
+  "cost": 0.0005,
+  "instrument": "KOSPI"
+ }
+}
