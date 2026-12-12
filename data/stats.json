@@ -1,6 +1,6 @@
 {
- "updated": null,
- "n_reports": 0,
+ "updated": "2026-12-11",
+ "n_reports": 1,
  "failed_days": [],
  "substituted": {
   "final_days": [],
@@ -194,7 +194,131 @@
   }
  ],
  "scenarios": {
-  "active": [],
+  "active": [
+   {
+    "report_id": "2026-12-11-KOSPI",
+    "date": "2026-12-11",
+    "days": 5,
+    "remaining": 5,
+    "main": {
+     "id": "5B",
+     "label": "두 갭 사이 공방",
+     "low": 4922.94,
+     "high": 5292.49,
+     "p": 0.39
+    },
+    "scenarios": [
+     {
+      "id": "5A",
+      "label": "하락갭 메우기 상승",
+      "low": 5292.49,
+      "high": null,
+      "p": 0.26
+     },
+     {
+      "id": "5B",
+      "label": "두 갭 사이 공방",
+      "low": 4922.94,
+      "high": 5292.49,
+      "p": 0.39
+     },
+     {
+      "id": "5C",
+      "label": "11/30 상승갭 이탈",
+      "low": null,
+      "high": 4922.94,
+      "p": 0.35
+     }
+    ],
+    "invalidation": {
+     "above": 5373.32,
+     "below": 4911.28
+    },
+    "invalidated_on": null
+   },
+   {
+    "report_id": "2026-12-11-KOSPI",
+    "date": "2026-12-11",
+    "days": 20,
+    "remaining": 20,
+    "main": {
+     "id": "20B",
+     "label": "볼린저 밴드 내 박스",
+     "low": 4644.09,
+     "high": 5558.54,
+     "p": 0.46
+    },
+    "scenarios": [
+     {
+      "id": "20A",
+      "label": "볼린저 상단 돌파",
+      "low": 5558.54,
+      "high": null,
+      "p": 0.22
+     },
+     {
+      "id": "20B",
+      "label": "볼린저 밴드 내 박스",
+      "low": 4644.09,
+      "high": 5558.54,
+      "p": 0.46
+     },
+     {
+      "id": "20C",
+      "label": "볼린저 하단 이탈",
+      "low": null,
+      "high": 4644.09,
+      "p": 0.32
+     }
+    ],
+    "invalidation": {
+     "above": 5682.55,
+     "below": 4586.8
+    },
+    "invalidated_on": null
+   },
+   {
+    "report_id": "2026-12-11-KOSPI",
+    "date": "2026-12-11",
+    "days": 60,
+    "remaining": 60,
+    "main": {
+     "id": "60B",
+     "label": "넓은 박스 지속",
+     "low": 4586.8,
+     "high": 5765.81,
+     "p": 0.37
+    },
+    "scenarios": [
+     {
+      "id": "60A",
+      "label": "MA60 회복",
+      "low": 5765.81,
+      "high": null,
+      "p": 0.28
+     },
+     {
+      "id": "60B",
+      "label": "넓은 박스 지속",
+      "low": 4586.8,
+      "high": 5765.81,
+      "p": 0.37
+     },
+     {
+      "id": "60C",
+      "label": "20일 저점 이탈 하락 지속",
+      "low": null,
+      "high": 4586.8,
+      "p": 0.35
+     }
+    ],
+    "invalidation": {
+     "above": 6100.11,
+     "below": 4586.8
+    },
+    "invalidated_on": null
+   }
+  ],
   "resolved": {}
  },
  "errors": {
@@ -219,6 +343,6 @@
   "long_threshold": 0.55,
   "short_threshold": 0.45,
   "cost": 0.0005,
-  "instrument": "KOSPI"
+  "instrument": "KOSPI200"
  }
 }
