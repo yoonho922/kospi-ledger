@@ -1,0 +1,1697 @@
+{
+ "schema_version": "1.0",
+ "report_id": "2026-12-11-KOSPI",
+ "market_date": "2026-12-11",
+ "generated_at": "2026-12-13T01:51:03+09:00",
+ "prev_report_id": null,
+ "target": "KOSPI",
+ "data_as_of": {
+  "kis_daily": "2026-12-11T15:30+09:00 장 마감 확정치(KIS 일봉)",
+  "us_indices": "2026-12-11 미국 정규장 종가(SOX·NDX·COMP)",
+  "nq_futures": "2026-12-11 16:45 미국 동부 기준 장중 값(NQ=F, 약 10분 지연)"
+ },
+ "snapshot": {
+  "close": 5064.32,
+  "change_pct": -5.36,
+  "ma20": 5101.32,
+  "ma60": 5765.81,
+  "kijun": 5134.68,
+  "rsi14": 44.37,
+  "adx": 20.29,
+  "plus_di": 26.41,
+  "minus_di": 25.57,
+  "foreign_5d_krw_100m": -57752.0,
+  "foreign_streak_days": -6,
+  "program_5d_krw_100m": -11401.0,
+  "adv": 118,
+  "dec": 765,
+  "basis": -2.62,
+  "basis_theory": 2.83,
+  "oi_change": 3005.0,
+  "sox_pct": 4.24,
+  "nq_pct_at_kr_close": 1.18
+ },
+ "levels": [
+  {
+   "id": "close",
+   "price": 5064.32,
+   "kind": "close",
+   "label": "종가"
+  },
+  {
+   "id": "ma5",
+   "price": 5245.73,
+   "kind": "ma",
+   "label": "MA5"
+  },
+  {
+   "id": "ma20",
+   "price": 5101.32,
+   "kind": "ma",
+   "label": "MA20"
+  },
+  {
+   "id": "ma60",
+   "price": 5765.81,
+   "kind": "ma",
+   "label": "MA60"
+  },
+  {
+   "id": "ma120",
+   "price": 6532.35,
+   "kind": "ma",
+   "label": "MA120"
+  },
+  {
+   "id": "kijun",
+   "price": 5134.68,
+   "kind": "kijun",
+   "label": "일목 기준선"
+  },
+  {
+   "id": "tenkan",
+   "price": 5373.32,
+   "kind": "other",
+   "label": "일목 전환선"
+  },
+  {
+   "id": "bb_up",
+   "price": 5558.54,
+   "kind": "resistance",
+   "label": "볼린저 상단"
+  },
+  {
+   "id": "bb_dn",
+   "price": 4644.09,
+   "kind": "support",
+   "label": "볼린저 하단"
+  },
+  {
+   "id": "high20",
+   "price": 5682.55,
+   "kind": "resistance",
+   "label": "20일 고가"
+  },
+  {
+   "id": "low20",
+   "price": 4586.8,
+   "kind": "support",
+   "label": "20일 저가"
+  },
+  {
+   "id": "high60",
+   "price": 7704.93,
+   "kind": "resistance",
+   "label": "60일 고가"
+  },
+  {
+   "id": "pivot_r1",
+   "price": 5149.96,
+   "kind": "resistance",
+   "label": "다음날 피벗 R1"
+  },
+  {
+   "id": "pivot_s1",
+   "price": 5021.38,
+   "kind": "support",
+   "label": "다음날 피벗 S1"
+  },
+  {
+   "id": "gap_dn_low",
+   "price": 5192.66,
+   "kind": "gap_bottom",
+   "label": "12/11 하락갭 하단"
+  },
+  {
+   "id": "gap_dn_high",
+   "price": 5292.49,
+   "kind": "gap_top",
+   "label": "12/11 하락갭 상단"
+  },
+  {
+   "id": "gap_up_high",
+   "price": 5012.87,
+   "kind": "gap_top",
+   "label": "11/30 상승갭 상단"
+  },
+  {
+   "id": "gap_up_low",
+   "price": 4922.94,
+   "kind": "gap_bottom",
+   "label": "11/30 상승갭 하단"
+  },
+  {
+   "id": "swing_low_1106",
+   "price": 4911.28,
+   "kind": "support",
+   "label": "11/06 스윙 저점"
+  },
+  {
+   "id": "swing_high_1029",
+   "price": 6100.11,
+   "kind": "resistance",
+   "label": "10/29 스윙 고점"
+  },
+  {
+   "id": "weekly_ma10",
+   "price": 5401.68,
+   "kind": "ma",
+   "label": "주봉 MA10"
+  }
+ ],
+ "rounds": [
+  {
+   "forecast": {
+    "stance": "bearish",
+    "confidence": "low",
+    "next_day": {
+     "p_up": 0.6,
+     "events": [
+      {
+       "id": "confirm_kijun",
+       "op": ">=",
+       "level": "kijun",
+       "p": 0.44
+      },
+      {
+       "id": "confirm_gap",
+       "op": ">=",
+       "level": "gap_dn_low",
+       "p": 0.31
+      },
+      {
+       "id": "warning",
+       "op": "<=",
+       "level": "gap_up_high",
+       "p": 0.28
+      }
+     ]
+    },
+    "horizons": [
+     {
+      "days": 5,
+      "resolution": "close_on_day_h",
+      "main": "5B",
+      "invalidation": {
+       "above": 5373.32,
+       "below": 4911.28
+      },
+      "scenarios": [
+       {
+        "id": "5A",
+        "label": "하락갭 메우기 상승",
+        "low": 5292.49,
+        "high": null,
+        "p": 0.27
+       },
+       {
+        "id": "5B",
+        "label": "두 갭 사이 공방",
+        "low": 4922.94,
+        "high": 5292.49,
+        "p": 0.39
+       },
+       {
+        "id": "5C",
+        "label": "11/30 상승갭 이탈",
+        "low": null,
+        "high": 4922.94,
+        "p": 0.34
+       }
+      ]
+     },
+     {
+      "days": 20,
+      "resolution": "close_on_day_h",
+      "main": "20B",
+      "invalidation": {
+       "above": 5682.55,
+       "below": 4586.8
+      },
+      "scenarios": [
+       {
+        "id": "20A",
+        "label": "볼린저 상단 돌파",
+        "low": 5558.54,
+        "high": null,
+        "p": 0.22
+       },
+       {
+        "id": "20B",
+        "label": "볼린저 밴드 내 박스",
+        "low": 4644.09,
+        "high": 5558.54,
+        "p": 0.46
+       },
+       {
+        "id": "20C",
+        "label": "볼린저 하단 이탈",
+        "low": null,
+        "high": 4644.09,
+        "p": 0.32
+       }
+      ]
+     },
+     {
+      "days": 60,
+      "resolution": "close_on_day_h",
+      "main": "60B",
+      "invalidation": {
+       "above": 6100.11,
+       "below": 4586.8
+      },
+      "scenarios": [
+       {
+        "id": "60A",
+        "label": "MA60 회복",
+        "low": 5765.81,
+        "high": null,
+        "p": 0.28
+       },
+       {
+        "id": "60B",
+        "label": "넓은 박스 지속",
+        "low": 4586.8,
+        "high": 5765.81,
+        "p": 0.37
+       },
+       {
+        "id": "60C",
+        "label": "20일 저점 이탈 하락 지속",
+        "low": null,
+        "high": 4586.8,
+        "p": 0.35
+       }
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "id": "ev_flow_foreign",
+     "category": "flow",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 외국인이 6거래일 연속 순매도(5일 합 -57,752억)했고, 당일 프로그램도 -18,049억으로 매도 압력이 커졌다."
+    },
+    {
+     "id": "ev_breadth",
+     "category": "breadth",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 상승 118종목 대 하락 765종목으로 시장 폭이 크게 무너졌다."
+    },
+    {
+     "id": "ev_gap_close",
+     "category": "supply_zone",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "12/11 하락갭(5192.66~5292.49)이 메워지지 않았고, 종가 5064.32가 당일 저가 5064.08 바로 위에서 끝났다."
+    },
+    {
+     "id": "ev_derivatives",
+     "category": "derivatives",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "K200 선물이 -5.55% 떨어지는 동안 미결제약정이 +3,005계약 늘었고, 시장베이시스는 -2.62(이론 +2.83)로 백워데이션이다."
+    },
+    {
+     "id": "ev_trend",
+     "category": "trend",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "일봉은 MA5(5245.73)가 MA20(5101.32) 위인 골든크로스 상태지만 종가는 MA20 아래(이격도 99.27)로 내려왔다. 주봉은 종가가 주봉MA10 5401.68 아래라 일봉과 충돌하며, MA60 5일 기울기 -3.38%로 중기 하락 추세가 이어진다."
+    },
+    {
+     "id": "ev_momentum",
+     "category": "momentum",
+     "signal": "bearish",
+     "strength": "weak",
+     "text": "RSI14가 50.97에서 44.37로 내려갔고 MACD 히스토그램도 77.45에서 54.90으로 2일 연속 줄어 반등 모멘텀이 약해졌다."
+    },
+    {
+     "id": "ev_overseas",
+     "category": "overseas",
+     "signal": "bullish",
+     "strength": "strong",
+     "text": "미국 12/11 정규장 종가 기준(한국 장 마감 이후) SOX가 +4.24%(9167.84) 올랐고, 나스닥100 선물도 미국동부 12/11 16:45 기준 +1.18%로 반등해 다음 거래일 출발에 우호적이다."
+    },
+    {
+     "id": "ev_volume",
+     "category": "volume",
+     "signal": "bullish",
+     "strength": "weak",
+     "text": "OBV가 20일 평균 위에서 증가 중이고 MFI14가 72.67이며, 당일 급락에도 거래량은 20일 평균의 96.27%로 투매 신호는 없었다."
+    }
+   ],
+   "stocks": [
+    {
+     "ticker": "005930",
+     "name": "삼성전자",
+     "view": "bearish",
+     "p_outperform_5d": 0.45,
+     "rationale": "12/09 MA5가 MA20 아래로 내려간 데드크로스와 고점하락/저점하락 구조이고, 외국인 5일 합 -13,086억으로 하락 우위다. 다만 당일 낙폭 -3.96%는 KOSPI(-5.36%)보다 작았다."
+    },
+    {
+     "ticker": "042700",
+     "name": "한미반도체",
+     "view": "bearish",
+     "p_outperform_5d": 0.42,
+     "rationale": "거래량이 20일 평균의 203%인 장대 음봉(-5.63%)에 공매도 비중 47.31%, OBV는 20일 평균 아래에서 감소 중이다. 장중 저가 153,000에서 회복해 당일VWAP 157,538 위에서 마감한 점은 반대 신호다."
+    },
+    {
+     "ticker": "240810",
+     "name": "원익IPS",
+     "view": "neutral",
+     "p_outperform_5d": 0.52,
+     "rationale": "당일 고가 68,800에 마감했고 낙폭 -2.96%로 KOSPI보다 양호했으며, 기관 +118.7억과 프로그램 +85억이 들어왔다. 다만 고점하락/저점하락 구조이고 MA60 이격도는 72.55다."
+    }
+   ],
+   "note": "첫 보고서라 직전 대비 유지·수정·폐기할 관점과 만기 시나리오는 없다. 외국인 6일 연속 순매도, 하락 765종목, 미충족 하락갭을 근거로 5~60일은 하락 우위(낮은 확신)로 본다. 미국 12/11 SOX +4.24% 반등을 반영해 다음 거래일 상승 확률은 60%로 둔다.",
+   "round": "initial",
+   "model": "claude",
+   "status": "ok",
+   "raw_text": "{\"levels\":[{\"id\":\"gap_dn_low\",\"price\":5192.66,\"kind\":\"gap_bottom\",\"label\":\"12/11 하락갭 하단\"},{\"id\":\"gap_dn_high\",\"price\":5292.49,\"kind\":\"gap_top\",\"label\":\"12/11 하락갭 상단\"},{\"id\":\"gap_up_high\",\"price\":5012.87,\"kind\":\"gap_top\",\"label\":\"11/30 상승갭 상단\"},{\"id\":\"gap_up_low\",\"price\":4922.94,\"kind\":\"gap_bottom\",\"label\":\"11/30 상승갭 하단\"},{\"id\":\"swing_low_1106\",\"price\":4911.28,\"kind\":\"support\",\"label\":\"11/06 스윙 저점\"},{\"id\":\"swing_high_1029\",\"price\":6100.11,\"kind\":\"resistance\",\"label\":\"10/29 스윙 고점\"}],\"forecast\":{\"stance\":\"bearish\",\"confidence\":\"low\",\"next_day\":{\"p_up\":60,\"events\":[{\"id\":\"confirm_kijun\",\"op\":\">=\",\"level\":\"kijun\",\"p\":44},{\"id\":\"confirm_gap\",\"op\":\">=\",\"level\":\"gap_dn_low\",\"p\":31},{\"id\":\"warning\",\"op\":\"<=\",\"level\":\"gap_up_high\",\"p\":28}]},\"horizons\":[{\"days\":5,\"resolution\":\"close_on_day_h\",\"main\":\"5B\",\"invalidation\":{\"above\":5373.32,\"below\":4911.28},\"scenarios\":[{\"id\":\"5A\",\"label\":\"하락갭 메우기 상승\",\"low\":5292.49,\"high\":null,\"p\":27},{\"id\":\"5B\",\"label\":\"두 갭 사이 공방\",\"low\":4922.94,\"high\":5292.49,\"p\":39},{\"id\":\"5C\",\"label\":\"11/30 상승갭 이탈\",\"low\":null,\"high\":4922.94,\"p\":34}]},{\"days\":20,\"resolution\":\"close_on_day_h\",\"main\":\"20B\",\"invalidation\":{\"above\":5682.55,\"below\":4586.8},\"scenarios\":[{\"id\":\"20A\",\"label\":\"볼린저 상단 돌파\",\"low\":5558.54,\"high\":null,\"p\":22},{\"id\":\"20B\",\"label\":\"볼린저 밴드 내 박스\",\"low\":4644.09,\"high\":5558.54,\"p\":46},{\"id\":\"20C\",\"label\":\"볼린저 하단 이탈\",\"low\":null,\"high\":4644.09,\"p\":32}]},{\"days\":60,\"resolution\":\"close_on_day_h\",\"main\":\"60B\",\"invalidation\":{\"above\":6100.11,\"below\":4586.8},\"scenarios\":[{\"id\":\"60A\",\"label\":\"MA60 회복\",\"low\":5765.81,\"high\":null,\"p\":28},{\"id\":\"60B\",\"label\":\"넓은 박스 지속\",\"low\":4586.8,\"high\":5765.81,\"p\":37},{\"id\":\"60C\",\"label\":\"20일 저점 이탈 하락 지속\",\"low\":null,\"high\":4586.8,\"p\":35}]}]},\"evidence\":[{\"id\":\"ev_flow_foreign\",\"category\":\"flow\",\"signal\":\"bearish\",\"strength\":\"strong\",\"text\":\"KOSPI 외국인이 6거래일 연속 순매도(5일 합 -57,752억)했고, 당일 프로그램도 -18,049억으로 매도 압력이 커졌다.\"},{\"id\":\"ev_breadth\",\"category\":\"breadth\",\"signal\":\"bearish\",\"strength\":\"strong\",\"text\":\"KOSPI 상승 118종목 대 하락 765종목으로 시장 폭이 크게 무너졌다.\"},{\"id\":\"ev_gap_close\",\"category\":\"supply_zone\",\"signal\":\"bearish\",\"strength\":\"mid\",\"text\":\"12/11 하락갭(5192.66~5292.49)이 메워지지 않았고, 종가 5064.32가 당일 저가 5064.08 바로 위에서 끝났다.\"},{\"id\":\"ev_derivatives\",\"category\":\"derivatives\",\"signal\":\"bearish\",\"strength\":\"mid\",\"text\":\"K200 선물이 -5.55% 떨어지는 동안 미결제약정이 +3,005계약 늘었고, 시장베이시스는 -2.62(이론 +2.83)로 백워데이션이다.\"},{\"id\":\"ev_trend\",\"category\":\"trend\",\"signal\":\"bearish\",\"strength\":\"mid\",\"text\":\"일봉은 MA5(5245.73)가 MA20(5101.32) 위인 골든크로스 상태지만 종가는 MA20 아래(이격도 99.27)로 내려왔다. 주봉은 종가가 주봉MA10 5401.68 아래라 일봉과 충돌하며, MA60 5일 기울기 -3.38%로 중기 하락 추세가 이어진다.\"},{\"id\":\"ev_momentum\",\"category\":\"momentum\",\"signal\":\"bearish\",\"strength\":\"weak\",\"text\":\"RSI14가 50.97에서 44.37로 내려갔고 MACD 히스토그램도 77.45에서 54.90으로 2일 연속 줄어 반등 모멘텀이 약해졌다.\"},{\"id\":\"ev_overseas\",\"category\":\"overseas\",\"signal\":\"bullish\",\"strength\":\"strong\",\"text\":\"미국 12/11 정규장 종가 기준(한국 장 마감 이후) SOX가 +4.24%(9167.84) 올랐고, 나스닥100 선물도 미국동부 12/11 16:45 기준 +1.18%로 반등해 다음 거래일 출발에 우호적이다.\"},{\"id\":\"ev_volume\",\"category\":\"volume\",\"signal\":\"bullish\",\"strength\":\"weak\",\"text\":\"OBV가 20일 평균 위에서 증가 중이고 MFI14가 72.67이며, 당일 급락에도 거래량은 20일 평균의 96.27%로 투매 신호는 없었다.\"}],\"stocks\":[{\"ticker\":\"005930\",\"name\":\"삼성전자\",\"view\":\"bearish\",\"p_outperform_5d\":45,\"rationale\":\"12/09 MA5가 MA20 아래로 내려간 데드크로스와 고점하락/저점하락 구조이고, 외국인 5일 합 -13,086억으로 하락 우위다. 다만 당일 낙폭 -3.96%는 KOSPI(-5.36%)보다 작았다.\"},{\"ticker\":\"042700\",\"name\":\"한미반도체\",\"view\":\"bearish\",\"p_outperform_5d\":42,\"rationale\":\"거래량이 20일 평균의 203%인 장대 음봉(-5.63%)에 공매도 비중 47.31%, OBV는 20일 평균 아래에서 감소 중이다. 장중 저가 153,000에서 회복해 당일VWAP 157,538 위에서 마감한 점은 반대 신호다.\"},{\"ticker\":\"240810\",\"name\":\"원익IPS\",\"view\":\"neutral\",\"p_outperform_5d\":52,\"rationale\":\"당일 고가 68,800에 마감했고 낙폭 -2.96%로 KOSPI보다 양호했으며, 기관 +118.7억과 프로그램 +85억이 들어왔다. 다만 고점하락/저점하락 구조이고 MA60 이격도는 72.55다.\"}],\"note\":\"첫 보고서라 직전 대비 유지·수정·폐기할 관점과 만기 시나리오는 없다. 외국인 6일 연속 순매도, 하락 765종목, 미충족 하락갭을 근거로 5~60일은 하락 우위(낮은 확신)로 본다. 미국 12/11 SOX +4.24% 반등을 반영해 다음 거래일 상승 확률은 60%로 둔다.\"}"
+  },
+  {
+   "forecast": {
+    "stance": "bearish",
+    "confidence": "mid",
+    "next_day": {
+     "p_up": 0.47,
+     "events": [
+      {
+       "id": "confirm_ma20",
+       "op": ">=",
+       "level": "ma20",
+       "p": 0.41
+      },
+      {
+       "id": "confirm_gap_recovery",
+       "op": ">=",
+       "level": "gap_dn_high",
+       "p": 0.17
+      },
+      {
+       "id": "warning_gap_entry",
+       "op": "<=",
+       "level": "gap_up_high",
+       "p": 0.43
+      },
+      {
+       "id": "warning_gap_break",
+       "op": "<=",
+       "level": "gap_up_low",
+       "p": 0.28
+      }
+     ]
+    },
+    "horizons": [
+     {
+      "days": 5,
+      "resolution": "close_on_day_h",
+      "main": "5C",
+      "invalidation": {
+       "above": 5192.66,
+       "below": null
+      },
+      "scenarios": [
+       {
+        "id": "5A",
+        "label": "하락갭 상단 회복·상승 우위",
+        "low": 5292.49,
+        "high": null,
+        "p": 0.25
+       },
+       {
+        "id": "5B",
+        "label": "갭 경계 사이·중립",
+        "low": 4922.94,
+        "high": 5292.49,
+        "p": 0.36
+       },
+       {
+        "id": "5C",
+        "label": "상승갭 하단 이탈·하락 우위",
+        "low": null,
+        "high": 4922.94,
+        "p": 0.39
+       }
+      ]
+     },
+     {
+      "days": 20,
+      "resolution": "close_on_day_h",
+      "main": "20B",
+      "invalidation": {
+       "above": 5682.55,
+       "below": 4586.8
+      },
+      "scenarios": [
+       {
+        "id": "20A",
+        "label": "볼린저 상단 회복·상승 우위",
+        "low": 5558.54,
+        "high": null,
+        "p": 0.26
+       },
+       {
+        "id": "20B",
+        "label": "전저점과 볼린저 상단 사이·중립",
+        "low": 4586.8,
+        "high": 5558.54,
+        "p": 0.4
+       },
+       {
+        "id": "20C",
+        "label": "전저점 이탈·하락 우위",
+        "low": null,
+        "high": 4586.8,
+        "p": 0.34
+       }
+      ]
+     },
+     {
+      "days": 60,
+      "resolution": "close_on_day_h",
+      "main": "60C",
+      "invalidation": {
+       "above": 5765.81,
+       "below": null
+      },
+      "scenarios": [
+       {
+        "id": "60A",
+        "label": "중기 이동평균 회복·상승 우위",
+        "low": 5765.81,
+        "high": null,
+        "p": 0.31
+       },
+       {
+        "id": "60B",
+        "label": "전저점과 중기 이동평균 사이·중립",
+        "low": 4586.8,
+        "high": 5765.81,
+        "p": 0.33
+       },
+       {
+        "id": "60C",
+        "label": "전저점 이탈·하락 우위",
+        "low": null,
+        "high": 4586.8,
+        "p": 0.36
+       }
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "id": "ev_trend",
+     "category": "trend",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "일봉 종가는 MA20 아래이고 주봉도 주봉MA5 아래이며, MA60의 5일 기울기 -3.38%와 주봉 RSI 42.06은 하락 우위를 뒷받침한다."
+    },
+    {
+     "id": "ev_flow",
+     "category": "flow",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 외국인과 프로그램의 5일 누적 순매수가 각각 -57752억원과 -11401억원으로 동반 유출되어 하나의 수급 범주에서 하락 우위다."
+    },
+    {
+     "id": "ev_breadth",
+     "category": "breadth",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 상승 종목은 118개이고 하락 종목은 765개여서 시장 전반에 하락 우위가 나타난다."
+    },
+    {
+     "id": "ev_supply_zone",
+     "category": "supply_zone",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "종가 바로 위의 연속된 두 매물대가 차지하는 거래량 비중이 각각 16.7%와 14.6%여서 하락갭 회복 과정의 저항이 예상된다."
+    },
+    {
+     "id": "ev_derivatives",
+     "category": "derivatives",
+     "signal": "bearish",
+     "strength": "weak",
+     "text": "선물 시장베이시스 -2.62는 하락 우위의 보조 신호이며, 미결제약정 3005계약 증가는 포지션 방향을 확정할 수 없어 별도 하락 근거로 가산하지 않는다."
+    },
+    {
+     "id": "ev_momentum",
+     "category": "momentum",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "일봉 MACD 히스토그램이 77.45에서 54.9로 줄어 단기 모멘텀은 하락 우위이며, 음수 폭이 줄어드는 주봉 히스토그램의 개선과 충돌한다."
+    },
+    {
+     "id": "ev_volume",
+     "category": "volume",
+     "signal": "bullish",
+     "strength": "weak",
+     "text": "KOSPI OBV가 평균 위에서 증가하고 MFI가 72.67인 가운데 하락일 거래량은 평균의 96.27%여서 누적 거래량에는 상승 우위의 반대 신호가 남아 있다."
+    },
+    {
+     "id": "ev_overseas",
+     "category": "overseas",
+     "signal": "bullish",
+     "strength": "mid",
+     "text": "입력에 표시된 미국 2026-12-11 정규장 종가 기준 SOX +4.24%와 NDX +1.28%는 다음 한국 거래일에 대한 상승 우위의 반대 신호이며 같은 해외 범주로 묶는다."
+    }
+   ],
+   "stocks": [
+    {
+     "ticker": "005930",
+     "name": "삼성전자",
+     "view": "bearish",
+     "p_outperform_5d": 0.44,
+     "rationale": "KOSPI 대비 5일 초과수익이 -1.54%p이고 외국인 5일 누적 순매수가 -13086억원으로 상대강도와 수급 모두 하락 우위다."
+    },
+    {
+     "ticker": "042700",
+     "name": "한미반도체",
+     "view": "bearish",
+     "p_outperform_5d": 0.4,
+     "rationale": "하락일 거래량이 평균의 203.25%로 확대되고 외국인 5일 누적 순매수가 -629억원이어서 거래량과 수급에서 하락 우위다."
+    },
+    {
+     "ticker": "240810",
+     "name": "원익IPS",
+     "view": "neutral",
+     "p_outperform_5d": 0.5,
+     "rationale": "일봉이 당일 고가로 마감하고 기관이 당일 118.7억원 순매수했지만 KOSPI 대비 5일 초과수익은 -1.06%p여서 상대성과 판단은 중립이다."
+    }
+   ],
+   "note": "첫 보고서로 유지·수정·폐기 및 만기 평가 대상은 없으며, 국내 추세·수급·시장 폭을 종합해 하락 우위로 판단하되 장기 시나리오의 확률 차이는 작게 두었다. 해외 입력은 표기된 미국 거래일에 따라 한국 기준일 마감 이후 자료로 구분해 다음 거래일 전망에 반영했으며, 이 기록은 투자 권유가 아니다.",
+   "round": "initial",
+   "model": "gpt",
+   "status": "ok",
+   "raw_text": "{\n  \"levels\": [\n    {\"id\":\"close\",\"price\":5064.32,\"kind\":\"close\",\"label\":\"종가\"},\n    {\"id\":\"ma5\",\"price\":5245.73,\"kind\":\"ma\",\"label\":\"MA5\"},\n    {\"id\":\"ma20\",\"price\":5101.32,\"kind\":\"ma\",\"label\":\"MA20\"},\n    {\"id\":\"ma60\",\"price\":5765.81,\"kind\":\"ma\",\"label\":\"MA60\"},\n    {\"id\":\"ma120\",\"price\":6532.35,\"kind\":\"ma\",\"label\":\"MA120\"},\n    {\"id\":\"kijun\",\"price\":5134.68,\"kind\":\"kijun\",\"label\":\"일목 기준선\"},\n    {\"id\":\"tenkan\",\"price\":5373.32,\"kind\":\"other\",\"label\":\"일목 전환선\"},\n    {\"id\":\"bb_up\",\"price\":5558.54,\"kind\":\"resistance\",\"label\":\"볼린저 상단\"},\n    {\"id\":\"bb_dn\",\"price\":4644.09,\"kind\":\"support\",\"label\":\"볼린저 하단\"},\n    {\"id\":\"high20\",\"price\":5682.55,\"kind\":\"resistance\",\"label\":\"20일 고가\"},\n    {\"id\":\"low20\",\"price\":4586.8,\"kind\":\"support\",\"label\":\"20일 저가\"},\n    {\"id\":\"high60\",\"price\":7704.93,\"kind\":\"resistance\",\"label\":\"60일 고가\"},\n    {\"id\":\"pivot_r1\",\"price\":5149.96,\"kind\":\"resistance\",\"label\":\"다음날 피벗 R1\"},\n    {\"id\":\"pivot_s1\",\"price\":5021.38,\"kind\":\"support\",\"label\":\"다음날 피벗 S1\"},\n    {\"id\":\"gap_up_low\",\"price\":4922.94,\"kind\":\"gap_bottom\",\"label\":\"11월 30일 상승갭 하단\"},\n    {\"id\":\"gap_up_high\",\"price\":5012.87,\"kind\":\"gap_top\",\"label\":\"11월 30일 상승갭 상단\"},\n    {\"id\":\"gap_down_low\",\"price\":5192.66,\"kind\":\"gap_bottom\",\"label\":\"12월 11일 하락갭 하단\"},\n    {\"id\":\"gap_down_high\",\"price\":5292.49,\"kind\":\"gap_top\",\"label\":\"12월 11일 하락갭 상단\"}\n  ],\n  \"forecast\": {\n    \"stance\":\"bearish\",\n    \"confidence\":\"mid\",\n    \"next_day\": {\n      \"p_up\":47,\n      \"events\": [\n        {\"id\":\"confirm_ma20\",\"op\":\">=\",\"level\":\"ma20\",\"p\":41},\n        {\"id\":\"confirm_gap_recovery\",\"op\":\">=\",\"level\":\"gap_down_high\",\"p\":17},\n        {\"id\":\"warning_gap_entry\",\"op\":\"<=\",\"level\":\"gap_up_high\",\"p\":43},\n        {\"id\":\"warning_gap_break\",\"op\":\"<=\",\"level\":\"gap_up_low\",\"p\":28}\n      ]\n    },\n    \"horizons\": [\n      {\n        \"days\":5,\n        \"resolution\":\"close_on_day_h\",\n        \"main\":\"5C\",\n        \"invalidation\":{\"above\":5192.66,\"below\":null},\n        \"scenarios\": [\n          {\"id\":\"5A\",\"label\":\"하락갭 상단 회복·상승 우위\",\"low\":5292.49,\"high\":null,\"p\":25},\n          {\"id\":\"5B\",\"label\":\"갭 경계 사이·중립\",\"low\":4922.94,\"high\":5292.49,\"p\":36},\n          {\"id\":\"5C\",\"label\":\"상승갭 하단 이탈·하락 우위\",\"low\":null,\"high\":4922.94,\"p\":39}\n        ]\n      },\n      {\n        \"days\":20,\n        \"resolution\":\"close_on_day_h\",\n        \"main\":\"20B\",\n        \"invalidation\":{\"above\":5682.55,\"below\":4586.8},\n        \"scenarios\": [\n          {\"id\":\"20A\",\"label\":\"볼린저 상단 회복·상승 우위\",\"low\":5558.54,\"high\":null,\"p\":26},\n          {\"id\":\"20B\",\"label\":\"전저점과 볼린저 상단 사이·중립\",\"low\":4586.8,\"high\":5558.54,\"p\":40},\n          {\"id\":\"20C\",\"label\":\"전저점 이탈·하락 우위\",\"low\":null,\"high\":4586.8,\"p\":34}\n        ]\n      },\n      {\n        \"days\":60,\n        \"resolution\":\"close_on_day_h\",\n        \"main\":\"60C\",\n        \"invalidation\":{\"above\":5765.81,\"below\":null},\n        \"scenarios\": [\n          {\"id\":\"60A\",\"label\":\"중기 이동평균 회복·상승 우위\",\"low\":5765.81,\"high\":null,\"p\":31},\n          {\"id\":\"60B\",\"label\":\"전저점과 중기 이동평균 사이·중립\",\"low\":4586.8,\"high\":5765.81,\"p\":33},\n          {\"id\":\"60C\",\"label\":\"전저점 이탈·하락 우위\",\"low\":null,\"high\":4586.8,\"p\":36}\n        ]\n      }\n    ]\n  },\n  \"evidence\": [\n    {\n      \"id\":\"ev_trend\",\n      \"category\":\"trend\",\n      \"signal\":\"bearish\",\n      \"strength\":\"mid\",\n      \"text\":\"일봉 종가는 MA20 아래이고 주봉도 주봉MA5 아래이며, MA60의 5일 기울기 -3.38%와 주봉 RSI 42.06은 하락 우위를 뒷받침한다.\"\n    },\n    {\n      \"id\":\"ev_flow\",\n      \"category\":\"flow\",\n      \"signal\":\"bearish\",\n      \"strength\":\"strong\",\n      \"text\":\"KOSPI 외국인과 프로그램의 5일 누적 순매수가 각각 -57752억원과 -11401억원으로 동반 유출되어 하나의 수급 범주에서 하락 우위다.\"\n    },\n    {\n      \"id\":\"ev_breadth\",\n      \"category\":\"breadth\",\n      \"signal\":\"bearish\",\n      \"strength\":\"strong\",\n      \"text\":\"KOSPI 상승 종목은 118개이고 하락 종목은 765개여서 시장 전반에 하락 우위가 나타난다.\"\n    },\n    {\n      \"id\":\"ev_supply_zone\",\n      \"category\":\"supply_zone\",\n      \"signal\":\"bearish\",\n      \"strength\":\"mid\",\n      \"text\":\"종가 바로 위의 연속된 두 매물대가 차지하는 거래량 비중이 각각 16.7%와 14.6%여서 하락갭 회복 과정의 저항이 예상된다.\"\n    },\n    {\n      \"id\":\"ev_derivatives\",\n      \"category\":\"derivatives\",\n      \"signal\":\"bearish\",\n      \"strength\":\"weak\",\n      \"text\":\"선물 시장베이시스 -2.62는 하락 우위의 보조 신호이며, 미결제약정 3005계약 증가는 포지션 방향을 확정할 수 없어 별도 하락 근거로 가산하지 않는다.\"\n    },\n    {\n      \"id\":\"ev_momentum\",\n      \"category\":\"momentum\",\n      \"signal\":\"bearish\",\n      \"strength\":\"mid\",\n      \"text\":\"일봉 MACD 히스토그램이 77.45에서 54.9로 줄어 단기 모멘텀은 하락 우위이며, 음수 폭이 줄어드는 주봉 히스토그램의 개선과 충돌한다.\"\n    },\n    {\n      \"id\":\"ev_volume\",\n      \"category\":\"volume\",\n      \"signal\":\"bullish\",\n      \"strength\":\"weak\",\n      \"text\":\"KOSPI OBV가 평균 위에서 증가하고 MFI가 72.67인 가운데 하락일 거래량은 평균의 96.27%여서 누적 거래량에는 상승 우위의 반대 신호가 남아 있다.\"\n    },\n    {\n      \"id\":\"ev_overseas\",\n      \"category\":\"overseas\",\n      \"signal\":\"bullish\",\n      \"strength\":\"mid\",\n      \"text\":\"입력에 표시된 미국 2026-12-11 정규장 종가 기준 SOX +4.24%와 NDX +1.28%는 다음 한국 거래일에 대한 상승 우위의 반대 신호이며 같은 해외 범주로 묶는다.\"\n    }\n  ],\n  \"stocks\": [\n    {\n      \"ticker\":\"005930\",\n      \"name\":\"삼성전자\",\n      \"view\":\"bearish\",\n      \"p_outperform_5d\":44,\n      \"rationale\":\"KOSPI 대비 5일 초과수익이 -1.54%p이고 외국인 5일 누적 순매수가 -13086억원으로 상대강도와 수급 모두 하락 우위다.\"\n    },\n    {\n      \"ticker\":\"042700\",\n      \"name\":\"한미반도체\",\n      \"view\":\"bearish\",\n      \"p_outperform_5d\":40,\n      \"rationale\":\"하락일 거래량이 평균의 203.25%로 확대되고 외국인 5일 누적 순매수가 -629억원이어서 거래량과 수급에서 하락 우위다.\"\n    },\n    {\n      \"ticker\":\"240810\",\n      \"name\":\"원익IPS\",\n      \"view\":\"neutral\",\n      \"p_outperform_5d\":50,\n      \"rationale\":\"일봉이 당일 고가로 마감하고 기관이 당일 118.7억원 순매수했지만 KOSPI 대비 5일 초과수익은 -1.06%p여서 상대성과 판단은 중립이다.\"\n    }\n  ],\n  \"note\":\"첫 보고서로 유지·수정·폐기 및 만기 평가 대상은 없으며, 국내 추세·수급·시장 폭을 종합해 하락 우위로 판단하되 장기 시나리오의 확률 차이는 작게 두었다. 해외 입력은 표기된 미국 거래일에 따라 한국 기준일 마감 이후 자료로 구분해 다음 거래일 전망에 반영했으며, 이 기록은 투자 권유가 아니다.\"\n}"
+  },
+  {
+   "round": "initial",
+   "model": "gemini",
+   "status": "failed",
+   "forecast": null,
+   "note": "비용 절감: 이 단계는 Gemini를 호출하지 않음(GEMINI_ROUNDS)"
+  },
+  {
+   "rebuttals": [
+    {
+     "target_model": "gpt",
+     "target_ref": "next_day",
+     "stance": "challenge",
+     "text": "p_up 47은 50보다 낮지만, GPT 스스로 미국 12/11 정규장 종가 기준 SOX +4.24%를 상승 쪽 반대 신호로 넣었다. 최근 8거래일 동안 전날 SOX 방향과 KOSPI 시가 갭 방향은 6번 일치했다(12/10 SOX -4.70% → 12/11 시가 -4.0%). 반면 종가 방향은 5번만 일치했다(12/03 SOX +3.90% → 12/04 시가 +1.8%, 종가 -5.01%). 영향은 작지만 상승 쪽이라 50을 조금 넘게 두는 편이 보정에 맞다.",
+     "proposed_change": "next_day p_up 47→52, warning_gap_entry 43→39, warning_gap_break 28→25"
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "horizon:5",
+     "stance": "challenge",
+     "text": "주 시나리오 5C는 종가 5064.32에서 4922.94 아래로 -2.8% 더 내려가야 맞는다. 그런데 무효화 가격 5192.66은 +2.53% 위에 있어 ATR% 4.91인 지금은 하루 움직임만으로도 무효가 될 수 있다. ADX가 25.3에서 20.29로 낮아져 추세 강도가 약해지는 중이고, 종가가 11/30 상승갭 상단 5012.87과 12/11 하락갭 하단 5192.66 사이에 있어 갭 사이 공방(5B)을 주 시나리오로 보는 편이 자연스럽다.",
+     "proposed_change": "5B 36→39, 5C 39→36, 5A 25 유지(합 100), main 5C→5B"
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "ev_trend",
+     "stance": "challenge",
+     "text": "'주봉도 주봉MA5 아래'는 사실이지만 주봉 종가 5064.32와 주봉MA5 5076.41의 차이는 12.09포인트(0.24%)뿐이라 근거로 약하다. 주봉 근거로는 주봉MA10 5401.68이 더 의미 있다. 일봉에서는 MA5 5245.73이 MA20 5101.32 위인 골든크로스(12/02, 7일 경과)가 유지되고 있어 주봉 하락 신호와 충돌하는데, 규칙 4에 따라 이 충돌을 text에 적어야 한다.",
+     "proposed_change": "ev_trend text에 일봉 골든크로스와 주봉 하락의 충돌을 적고, 주봉 기준선을 주봉MA10 5401.68로 바꿀 것"
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "ev_momentum",
+     "stance": "challenge",
+     "text": "일봉 MACD 히스토그램이 77.45에서 54.9로 줄어든 것은 맞다. 하지만 히스토그램은 아직 양수이고 MACD -74.61이 signal -129.5 위에 있어, 하락 전환이 아니라 상승 둔화로 보는 것이 맞다. 같은 날 RSI14도 44.37로 중립권이라 '하락 우위 mid'는 과장이다.",
+     "proposed_change": "ev_momentum strength mid→weak"
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "ev_derivatives",
+     "stance": "support",
+     "text": "미결제약정 +3,005계약을 하락 근거로 더하지 않은 판단에 동의한다. 근월물 F 202703의 거래량이 9,956(12/07)에서 112,563(12/11)으로 급증했고 잔존일이 91일이어서, 12월물에서 3월물로 넘어가는 월물 교체 영향이 섞여 있을 가능성이 크다. 시장베이시스 -2.62(이론 +2.83)만 약한 하락 쪽 보조 신호로 두는 것이 적절하다."
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "ev_flow",
+     "stance": "support",
+     "text": "외국인 5일 합 -57,752억과 프로그램 5일 합 -11,401억은 JSON과 일치하고, 규칙 3에 따라 둘을 수급 근거 1개로 묶은 것도 맞다. 외국인은 6거래일 연속 순매도이고, 상승 118종목 대 하락 765종목인 시장 폭 근거(ev_breadth)와 함께 단기 하락 우위의 핵심 근거로 인정한다."
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "stocks:042700",
+     "stance": "support",
+     "text": "한미반도체를 bearish로 본 것에 동의하며, 근거 하나를 보탠다. 12/11 공매도가 거래량의 47.31%(676,751주)로 전날 33.67%보다 늘었고, OBV도 20일 평균 아래에서 감소 중이다. 다만 장중 저가 153,000에서 회복해 당일VWAP 157,537.63 위인 160,800에 마감한 점은 반대 신호이니 rationale에 함께 적는 편이 좋다."
+    }
+   ],
+   "round": "rebuttal",
+   "model": "claude",
+   "status": "ok",
+   "raw_text": "{\"rebuttals\":[{\"target_model\":\"gpt\",\"target_ref\":\"next_day\",\"stance\":\"challenge\",\"text\":\"p_up 47은 50보다 낮지만, GPT 스스로 미국 12/11 정규장 종가 기준 SOX +4.24%를 상승 쪽 반대 신호로 넣었다. 최근 8거래일 동안 전날 SOX 방향과 KOSPI 시가 갭 방향은 6번 일치했다(12/10 SOX -4.70% → 12/11 시가 -4.0%). 반면 종가 방향은 5번만 일치했다(12/03 SOX +3.90% → 12/04 시가 +1.8%, 종가 -5.01%). 영향은 작지만 상승 쪽이라 50을 조금 넘게 두는 편이 보정에 맞다.\",\"proposed_change\":\"next_day p_up 47→52, warning_gap_entry 43→39, warning_gap_break 28→25\"},{\"target_model\":\"gpt\",\"target_ref\":\"horizon:5\",\"stance\":\"challenge\",\"text\":\"주 시나리오 5C는 종가 5064.32에서 4922.94 아래로 -2.8% 더 내려가야 맞는다. 그런데 무효화 가격 5192.66은 +2.53% 위에 있어 ATR% 4.91인 지금은 하루 움직임만으로도 무효가 될 수 있다. ADX가 25.3에서 20.29로 낮아져 추세 강도가 약해지는 중이고, 종가가 11/30 상승갭 상단 5012.87과 12/11 하락갭 하단 5192.66 사이에 있어 갭 사이 공방(5B)을 주 시나리오로 보는 편이 자연스럽다.\",\"proposed_change\":\"5B 36→39, 5C 39→36, 5A 25 유지(합 100), main 5C→5B\"},{\"target_model\":\"gpt\",\"target_ref\":\"ev_trend\",\"stance\":\"challenge\",\"text\":\"'주봉도 주봉MA5 아래'는 사실이지만 주봉 종가 5064.32와 주봉MA5 5076.41의 차이는 12.09포인트(0.24%)뿐이라 근거로 약하다. 주봉 근거로는 주봉MA10 5401.68이 더 의미 있다. 일봉에서는 MA5 5245.73이 MA20 5101.32 위인 골든크로스(12/02, 7일 경과)가 유지되고 있어 주봉 하락 신호와 충돌하는데, 규칙 4에 따라 이 충돌을 text에 적어야 한다.\",\"proposed_change\":\"ev_trend text에 일봉 골든크로스와 주봉 하락의 충돌을 적고, 주봉 기준선을 주봉MA10 5401.68로 바꿀 것\"},{\"target_model\":\"gpt\",\"target_ref\":\"ev_momentum\",\"stance\":\"challenge\",\"text\":\"일봉 MACD 히스토그램이 77.45에서 54.9로 줄어든 것은 맞다. 하지만 히스토그램은 아직 양수이고 MACD -74.61이 signal -129.5 위에 있어, 하락 전환이 아니라 상승 둔화로 보는 것이 맞다. 같은 날 RSI14도 44.37로 중립권이라 '하락 우위 mid'는 과장이다.\",\"proposed_change\":\"ev_momentum strength mid→weak\"},{\"target_model\":\"gpt\",\"target_ref\":\"ev_derivatives\",\"stance\":\"support\",\"text\":\"미결제약정 +3,005계약을 하락 근거로 더하지 않은 판단에 동의한다. 근월물 F 202703의 거래량이 9,956(12/07)에서 112,563(12/11)으로 급증했고 잔존일이 91일이어서, 12월물에서 3월물로 넘어가는 월물 교체 영향이 섞여 있을 가능성이 크다. 시장베이시스 -2.62(이론 +2.83)만 약한 하락 쪽 보조 신호로 두는 것이 적절하다.\"},{\"target_model\":\"gpt\",\"target_ref\":\"ev_flow\",\"stance\":\"support\",\"text\":\"외국인 5일 합 -57,752억과 프로그램 5일 합 -11,401억은 JSON과 일치하고, 규칙 3에 따라 둘을 수급 근거 1개로 묶은 것도 맞다. 외국인은 6거래일 연속 순매도이고, 상승 118종목 대 하락 765종목인 시장 폭 근거(ev_breadth)와 함께 단기 하락 우위의 핵심 근거로 인정한다.\"},{\"target_model\":\"gpt\",\"target_ref\":\"stocks:042700\",\"stance\":\"support\",\"text\":\"한미반도체를 bearish로 본 것에 동의하며, 근거 하나를 보탠다. 12/11 공매도가 거래량의 47.31%(676,751주)로 전날 33.67%보다 늘었고, OBV도 20일 평균 아래에서 감소 중이다. 다만 장중 저가 153,000에서 회복해 당일VWAP 157,537.63 위인 160,800에 마감한 점은 반대 신호이니 rationale에 함께 적는 편이 좋다.\"}]}"
+  },
+  {
+   "rebuttals": [
+    {
+     "target_model": "claude",
+     "target_ref": "ev_momentum",
+     "stance": "correction",
+     "text": "MACD 히스토그램은 전일 77.45에서 당일 54.90으로 감소했지만, 입력에는 전전일 값이 없어 '2일 연속 감소'는 확인할 수 없다.",
+     "proposed_change": "'2일 연속 줄어'를 '전일 대비 줄어'로 정정."
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "stocks:042700",
+     "stance": "challenge",
+     "text": "한미반도체는 시가 162400, 종가 160800이며 저가 153000에서 회복한 긴 아래꼬리 음봉이다. JSON의 대량거래_장대봉 표시는 있지만, 전일 대비 하락률을 일봉 몸통 크기로 해석한 '장대 음봉' 표현은 장중 회복을 과소평가한다.",
+     "proposed_change": "rationale의 '장대 음봉'을 '대량거래를 동반한 갭 하락과 긴 아래꼬리 음봉'으로 수정."
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "next_day",
+     "stance": "challenge",
+     "text": "미국 12/11 정규장 SOX 종가 9167.84는 MA20 9334.66 아래여서 해외 반등에도 추세상 저항이 남아 있다. 국내 일봉의 MA20 하회와 수급의 하락 우위를 함께 고려하면, 해외 반등이 다음 거래일 시초가에 우호적이라는 판단을 종가 상승 확률에 강하게 반영하는 데는 신중할 필요가 있다.",
+     "proposed_change": "next_day.p_up 60→52; ev_overseas.strength strong→mid."
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "ev_volume",
+     "stance": "challenge",
+     "text": "거래량이 20일 평균의 96.27이라는 사실은 평균을 웃도는 거래량 급증이 없었다는 뜻이며, 투매 신호의 부재까지 확정하지는 않는다. OBV 증가도 20일 변화이고 종가 5064.32는 당일 저가 부근이므로, 이를 당일 상승 우위의 확인으로 해석하기는 어렵다.",
+     "proposed_change": "ev_volume.signal bullish→neutral; strength weak 유지; '투매 신호는 없었다'를 '평균을 웃도는 거래량 급증은 없었다'로 수정."
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "next_day",
+     "stance": "challenge",
+     "text": "제공된 예측에는 gap_dn_low와 gap_up_high의 levels 정의가 없어 사건의 기준 가격을 명시적으로 확인할 수 없다. 입력의 해당 갭 경계인 5192.66과 5012.87을 등록하고, 기본 levels에 없는 시나리오 경계와 무효화 가격도 정의해야 한다.",
+     "proposed_change": "levels에 gap_dn_low=5192.66, gap_dn_high=5292.49, gap_up_low=4922.94, gap_up_high=5012.87, swing_low_1106=4911.28, swing_high_1029=6100.11을 추가."
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "ev_flow_foreign",
+     "stance": "support",
+     "text": "외국인 5일 순매수 -57752억과 당일 프로그램 순매수 -18048.6억은 JSON에서 확인되어 수급의 하락 우위 판단을 지지한다. 투자자별 수급과 프로그램 거래는 중첩될 수 있으므로, 현재처럼 하나의 flow 근거로 묶고 별개의 독립 근거로 가산하지 않는 구성이 타당하다."
+    }
+   ],
+   "round": "rebuttal",
+   "model": "gpt",
+   "status": "ok",
+   "raw_text": "{\"rebuttals\":[{\"target_model\":\"claude\",\"target_ref\":\"ev_momentum\",\"stance\":\"correction\",\"text\":\"MACD 히스토그램은 전일 77.45에서 당일 54.90으로 감소했지만, 입력에는 전전일 값이 없어 '2일 연속 감소'는 확인할 수 없다.\",\"proposed_change\":\"'2일 연속 줄어'를 '전일 대비 줄어'로 정정.\"},{\"target_model\":\"claude\",\"target_ref\":\"stocks:042700\",\"stance\":\"challenge\",\"text\":\"한미반도체는 시가 162400, 종가 160800이며 저가 153000에서 회복한 긴 아래꼬리 음봉이다. JSON의 대량거래_장대봉 표시는 있지만, 전일 대비 하락률을 일봉 몸통 크기로 해석한 '장대 음봉' 표현은 장중 회복을 과소평가한다.\",\"proposed_change\":\"rationale의 '장대 음봉'을 '대량거래를 동반한 갭 하락과 긴 아래꼬리 음봉'으로 수정.\"},{\"target_model\":\"claude\",\"target_ref\":\"next_day\",\"stance\":\"challenge\",\"text\":\"미국 12/11 정규장 SOX 종가 9167.84는 MA20 9334.66 아래여서 해외 반등에도 추세상 저항이 남아 있다. 국내 일봉의 MA20 하회와 수급의 하락 우위를 함께 고려하면, 해외 반등이 다음 거래일 시초가에 우호적이라는 판단을 종가 상승 확률에 강하게 반영하는 데는 신중할 필요가 있다.\",\"proposed_change\":\"next_day.p_up 60→52; ev_overseas.strength strong→mid.\"},{\"target_model\":\"claude\",\"target_ref\":\"ev_volume\",\"stance\":\"challenge\",\"text\":\"거래량이 20일 평균의 96.27이라는 사실은 평균을 웃도는 거래량 급증이 없었다는 뜻이며, 투매 신호의 부재까지 확정하지는 않는다. OBV 증가도 20일 변화이고 종가 5064.32는 당일 저가 부근이므로, 이를 당일 상승 우위의 확인으로 해석하기는 어렵다.\",\"proposed_change\":\"ev_volume.signal bullish→neutral; strength weak 유지; '투매 신호는 없었다'를 '평균을 웃도는 거래량 급증은 없었다'로 수정.\"},{\"target_model\":\"claude\",\"target_ref\":\"next_day\",\"stance\":\"challenge\",\"text\":\"제공된 예측에는 gap_dn_low와 gap_up_high의 levels 정의가 없어 사건의 기준 가격을 명시적으로 확인할 수 없다. 입력의 해당 갭 경계인 5192.66과 5012.87을 등록하고, 기본 levels에 없는 시나리오 경계와 무효화 가격도 정의해야 한다.\",\"proposed_change\":\"levels에 gap_dn_low=5192.66, gap_dn_high=5292.49, gap_up_low=4922.94, gap_up_high=5012.87, swing_low_1106=4911.28, swing_high_1029=6100.11을 추가.\"},{\"target_model\":\"claude\",\"target_ref\":\"ev_flow_foreign\",\"stance\":\"support\",\"text\":\"외국인 5일 순매수 -57752억과 당일 프로그램 순매수 -18048.6억은 JSON에서 확인되어 수급의 하락 우위 판단을 지지한다. 투자자별 수급과 프로그램 거래는 중첩될 수 있으므로, 현재처럼 하나의 flow 근거로 묶고 별개의 독립 근거로 가산하지 않는 구성이 타당하다.\"}]}"
+  },
+  {
+   "rebuttals": [
+    {
+     "target_model": "claude",
+     "target_ref": "next_day",
+     "stance": "challenge",
+     "text": "12/11 미국 SOX(+4.24%)와 NQ(+1.18%) 반등을 반영해도 SOX(9167.84)는 여전히 MA20(9334.66) 아래에 있고 5일 수익률 -2.08%의 고점하락/저점하락 구조다. 반면 국내는 외국인 6일 연속 순매도(당일 -26,599.3억·5일 합 -57,752억), 당일 프로그램 -18,048.6억, 하락 765종목(상승 118종목) 속에 저가(5064.08) 부근 종가(5064.32, -5.36%)로 마감해 다음 거래일 상승 우위를 60%까지 높인 것은 과대평가다.",
+     "proposed_change": "next_day.p_up 60→52"
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "ev_momentum",
+     "stance": "correction",
+     "text": "근거 문장에 일봉 MACD 히스토그램이 77.45에서 54.90으로 '2일 연속 줄어'라고 적었으나, 입력 JSON에는 당일 MACD_hist(54.9)와 전일 MACD_hist_전일(77.45)만 제공될 뿐 2일 전 수치는 없어 2일 연속 감소 여부는 데이터로 확인할 수 없다."
+    },
+    {
+     "target_model": "claude",
+     "target_ref": "ev_flow_foreign",
+     "stance": "support",
+     "text": "KOSPI 외국인 6거래일 연속 순매도(5일 합 -57,752억)와 당일 프로그램 -18,048.6억 순매도(5일 합 -11,401억)가 동반 출회된 점을 5~60일 하락 우위의 핵심 수급 근거로 본 판단에 동의한다."
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "horizon:5",
+     "stance": "challenge",
+     "text": "5일 주 시나리오를 상승갭 하단(4922.94) 이탈인 5C(39%)로 두었으나, 당일 종가(5064.32) 기준 OBV가 20일 평균 위에서 증가 중(MFI14 72.67)이고 ADX도 25.3에서 20.29로 낮아진 데다 장 마감 후 미국 SOX(+4.24%)와 NDX(+1.28%)가 반등했다. 단기 급락 직후 곧바로 2.79% 이상 추가 이탈하기보다 두 갭 사이 공방(5B)에 무게를 두는 편이 합리적이다.",
+     "proposed_change": "5C 39→33, 5B 36→40, 5A 25→27"
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "horizon:60",
+     "stance": "challenge",
+     "text": "60일 시나리오에서 20일 저가(4586.8)와 MA60(5765.81) 사이 약 1,179포인트 폭의 넓은 중립 구간(60B) 확률을 33%로 두고 하단 이탈(60C)을 36%, 상단 회복(60A)을 31%로 배분해 중심 구간보다 양극단 합(67%)이 지나치게 크다. ADX 하락(25.3→20.29)과 주봉 MACD 히스토그램 음수 폭 축소(-349.67→-312.16)를 감안하면 60일 박스권 체류 비중을 높여야 한다.",
+     "proposed_change": "60B 33→41, 60C 36→32, 60A 31→27"
+    },
+    {
+     "target_model": "gpt",
+     "target_ref": "ev_momentum",
+     "stance": "support",
+     "text": "일봉 MACD 히스토그램 축소(77.45→54.9)와 주봉 MACD 히스토그램 개선(-349.67→-312.16) 사이의 시간프레임 충돌을 정확히 짚어 중·장기 시나리오 확률 차이를 과도하게 벌리지 않은 판단을 지지한다."
+    }
+   ],
+   "round": "rebuttal",
+   "model": "gemini",
+   "status": "ok",
+   "raw_text": "{\"rebuttals\":[{\"target_model\":\"claude\",\"target_ref\":\"next_day\",\"stance\":\"challenge\",\"text\":\"12/11 미국 SOX(+4.24%)와 NQ(+1.18%) 반등을 반영해도 SOX(9167.84)는 여전히 MA20(9334.66) 아래에 있고 5일 수익률 -2.08%의 고점하락/저점하락 구조다. 반면 국내는 외국인 6일 연속 순매도(당일 -26,599.3억·5일 합 -57,752억), 당일 프로그램 -18,048.6억, 하락 765종목(상승 118종목) 속에 저가(5064.08) 부근 종가(5064.32, -5.36%)로 마감해 다음 거래일 상승 우위를 60%까지 높인 것은 과대평가다.\",\"proposed_change\":\"next_day.p_up 60→52\"},{\"target_model\":\"claude\",\"target_ref\":\"ev_momentum\",\"stance\":\"correction\",\"text\":\"근거 문장에 일봉 MACD 히스토그램이 77.45에서 54.90으로 '2일 연속 줄어'라고 적었으나, 입력 JSON에는 당일 MACD_hist(54.9)와 전일 MACD_hist_전일(77.45)만 제공될 뿐 2일 전 수치는 없어 2일 연속 감소 여부는 데이터로 확인할 수 없다.\"},{\"target_model\":\"claude\",\"target_ref\":\"ev_flow_foreign\",\"stance\":\"support\",\"text\":\"KOSPI 외국인 6거래일 연속 순매도(5일 합 -57,752억)와 당일 프로그램 -18,048.6억 순매도(5일 합 -11,401억)가 동반 출회된 점을 5~60일 하락 우위의 핵심 수급 근거로 본 판단에 동의한다.\"},{\"target_model\":\"gpt\",\"target_ref\":\"horizon:5\",\"stance\":\"challenge\",\"text\":\"5일 주 시나리오를 상승갭 하단(4922.94) 이탈인 5C(39%)로 두었으나, 당일 종가(5064.32) 기준 OBV가 20일 평균 위에서 증가 중(MFI14 72.67)이고 ADX도 25.3에서 20.29로 낮아진 데다 장 마감 후 미국 SOX(+4.24%)와 NDX(+1.28%)가 반등했다. 단기 급락 직후 곧바로 2.79% 이상 추가 이탈하기보다 두 갭 사이 공방(5B)에 무게를 두는 편이 합리적이다.\",\"proposed_change\":\"5C 39→33, 5B 36→40, 5A 25→27\"},{\"target_model\":\"gpt\",\"target_ref\":\"horizon:60\",\"stance\":\"challenge\",\"text\":\"60일 시나리오에서 20일 저가(4586.8)와 MA60(5765.81) 사이 약 1,179포인트 폭의 넓은 중립 구간(60B) 확률을 33%로 두고 하단 이탈(60C)을 36%, 상단 회복(60A)을 31%로 배분해 중심 구간보다 양극단 합(67%)이 지나치게 크다. ADX 하락(25.3→20.29)과 주봉 MACD 히스토그램 음수 폭 축소(-349.67→-312.16)를 감안하면 60일 박스권 체류 비중을 높여야 한다.\",\"proposed_change\":\"60B 33→41, 60C 36→32, 60A 31→27\"},{\"target_model\":\"gpt\",\"target_ref\":\"ev_momentum\",\"stance\":\"support\",\"text\":\"일봉 MACD 히스토그램 축소(77.45→54.9)와 주봉 MACD 히스토그램 개선(-349.67→-312.16) 사이의 시간프레임 충돌을 정확히 짚어 중·장기 시나리오 확률 차이를 과도하게 벌리지 않은 판단을 지지한다.\"}]}"
+  },
+  {
+   "forecast": {
+    "stance": "bearish",
+    "confidence": "low",
+    "next_day": {
+     "p_up": 0.52,
+     "events": [
+      {
+       "id": "confirm_kijun",
+       "op": ">=",
+       "level": "kijun",
+       "p": 0.37
+      },
+      {
+       "id": "confirm_gap",
+       "op": ">=",
+       "level": "gap_dn_low",
+       "p": 0.24
+      },
+      {
+       "id": "warning",
+       "op": "<=",
+       "level": "gap_up_high",
+       "p": 0.35
+      }
+     ]
+    },
+    "horizons": [
+     {
+      "days": 5,
+      "resolution": "close_on_day_h",
+      "main": "5B",
+      "invalidation": {
+       "above": 5373.32,
+       "below": 4911.28
+      },
+      "scenarios": [
+       {
+        "id": "5A",
+        "label": "하락갭 메우기 상승",
+        "low": 5292.49,
+        "high": null,
+        "p": 0.26
+       },
+       {
+        "id": "5B",
+        "label": "두 갭 사이 공방",
+        "low": 4922.94,
+        "high": 5292.49,
+        "p": 0.39
+       },
+       {
+        "id": "5C",
+        "label": "11/30 상승갭 이탈",
+        "low": null,
+        "high": 4922.94,
+        "p": 0.35
+       }
+      ]
+     },
+     {
+      "days": 20,
+      "resolution": "close_on_day_h",
+      "main": "20B",
+      "invalidation": {
+       "above": 5682.55,
+       "below": 4586.8
+      },
+      "scenarios": [
+       {
+        "id": "20A",
+        "label": "볼린저 상단 돌파",
+        "low": 5558.54,
+        "high": null,
+        "p": 0.22
+       },
+       {
+        "id": "20B",
+        "label": "볼린저 밴드 내 박스",
+        "low": 4644.09,
+        "high": 5558.54,
+        "p": 0.46
+       },
+       {
+        "id": "20C",
+        "label": "볼린저 하단 이탈",
+        "low": null,
+        "high": 4644.09,
+        "p": 0.32
+       }
+      ]
+     },
+     {
+      "days": 60,
+      "resolution": "close_on_day_h",
+      "main": "60B",
+      "invalidation": {
+       "above": 6100.11,
+       "below": 4586.8
+      },
+      "scenarios": [
+       {
+        "id": "60A",
+        "label": "MA60 회복",
+        "low": 5765.81,
+        "high": null,
+        "p": 0.28
+       },
+       {
+        "id": "60B",
+        "label": "넓은 박스 지속",
+        "low": 4586.8,
+        "high": 5765.81,
+        "p": 0.37
+       },
+       {
+        "id": "60C",
+        "label": "20일 저점 이탈 하락 지속",
+        "low": null,
+        "high": 4586.8,
+        "p": 0.35
+       }
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "id": "ev_flow_foreign",
+     "category": "flow",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 외국인이 6거래일 연속 순매도(5일 합 -57,752억)했고, 당일 프로그램도 -18,049억으로 매도 압력이 커졌다."
+    },
+    {
+     "id": "ev_breadth",
+     "category": "breadth",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 상승 118종목 대 하락 765종목으로 시장 폭이 크게 무너졌다."
+    },
+    {
+     "id": "ev_gap_close",
+     "category": "supply_zone",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "12/11 하락갭(5192.66~5292.49)이 메워지지 않았고, 종가 5064.32가 당일 저가 5064.08 바로 위에서 끝났다."
+    },
+    {
+     "id": "ev_derivatives",
+     "category": "derivatives",
+     "signal": "bearish",
+     "strength": "weak",
+     "text": "K200 선물 시장베이시스는 -2.62(이론 +2.83)로 백워데이션이다. 다만 근월물 거래량이 12/07 9,956에서 12/11 112,563으로 급증해 월물 교체 영향이 섞여 있으므로, 미결제약정 +3,005계약은 방향 근거로 쓰지 않는다."
+    },
+    {
+     "id": "ev_trend",
+     "category": "trend",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "일봉은 MA5(5245.73)가 MA20(5101.32) 위인 골든크로스 상태지만 종가는 MA20 아래(이격도 99.27)로 내려왔다. 주봉은 종가가 주봉MA10 5401.68 아래라 일봉과 충돌하며, MA60 5일 기울기 -3.38%로 중기 하락 추세가 이어진다."
+    },
+    {
+     "id": "ev_momentum",
+     "category": "momentum",
+     "signal": "bearish",
+     "strength": "weak",
+     "text": "RSI14가 50.97에서 44.37로 내려갔고, MACD 히스토그램도 전일 77.45에서 54.90으로 줄어 반등 모멘텀이 약해졌다."
+    },
+    {
+     "id": "ev_overseas",
+     "category": "overseas",
+     "signal": "bullish",
+     "strength": "mid",
+     "text": "미국 12/11 정규장 종가 기준(한국 장 마감 이후) SOX가 +4.24%(9167.84) 올랐지만 아직 MA20 9334.66 아래다. 최근 8거래일 동안 SOX 방향과 다음 날 KOSPI 종가 방향이 같았던 날은 5번뿐이라 영향은 제한적이다."
+    },
+    {
+     "id": "ev_volume",
+     "category": "volume",
+     "signal": "bullish",
+     "strength": "weak",
+     "text": "OBV가 20일 평균 위에서 증가 중이고 MFI14는 72.67이다. 당일 거래량은 20일 평균의 96.27%로 평균을 웃도는 거래량 급증은 없었다."
+    }
+   ],
+   "stocks": [
+    {
+     "ticker": "005930",
+     "name": "삼성전자",
+     "view": "bearish",
+     "p_outperform_5d": 0.45,
+     "rationale": "12/09 MA5가 MA20 아래로 내려간 데드크로스와 고점하락/저점하락 구조이고, 외국인 5일 합 -13,086억으로 하락 우위다. 다만 당일 낙폭 -3.96%는 KOSPI(-5.36%)보다 작았다."
+    },
+    {
+     "ticker": "042700",
+     "name": "한미반도체",
+     "view": "bearish",
+     "p_outperform_5d": 0.42,
+     "rationale": "거래량이 20일 평균의 203%인 갭 하락(-5.63%)에 공매도 비중 47.31%였고, OBV는 20일 평균 아래에서 감소 중이다. 다만 저가 153,000에서 회복한 긴 아래꼬리 음봉(시가 162,400, 종가 160,800)으로 당일VWAP 157,538 위에서 마감한 점은 반대 신호다."
+    },
+    {
+     "ticker": "240810",
+     "name": "원익IPS",
+     "view": "neutral",
+     "p_outperform_5d": 0.52,
+     "rationale": "당일 고가 68,800에 마감했고 낙폭 -2.96%로 KOSPI보다 양호했으며, 기관 +118.7억과 프로그램 +85억이 들어왔다. 다만 고점하락/저점하락 구조이고 MA60 이격도는 72.55다."
+    }
+   ],
+   "note": "SOX 반등이 다음 날 종가를 설명하는 힘은 약하다는 반박을 데이터로 확인해 받아들였다. 그래서 next_day p_up을 60→52로 낮추고 사건 확률과 5일 5A·5C(27→26, 34→35)를 맞췄으며, ev_overseas는 mid로 낮췄다. 또 근월물 교체 영향을 반영해 ev_derivatives를 weak로 낮췄고, ev_momentum·ev_volume 문구와 한미반도체 설명을 고쳤다. 20·60일 시나리오와 하락 우위(낮은 확신) 관점은 유지한다.",
+   "responses": [
+    {
+     "from_model": "gpt",
+     "target_ref": "ev_momentum",
+     "decision": "accept",
+     "reason": "입력에는 MACD_hist 54.9와 MACD_hist_전일 77.45만 있어 '2일 연속'은 확인할 수 없으므로 '전일 대비'로 고쳤다."
+    },
+    {
+     "from_model": "gpt",
+     "target_ref": "stocks:042700",
+     "decision": "accept",
+     "reason": "시가 162,400과 종가 160,800의 몸통은 작고 저가 153,000까지 아래꼬리가 길어서, '장대 음봉'을 '갭 하락과 긴 아래꼬리 음봉'으로 고쳤다."
+    },
+    {
+     "from_model": "gpt",
+     "target_ref": "next_day",
+     "decision": "accept",
+     "reason": "SOX 9167.84가 MA20 9334.66 아래이고, 최근 8거래일 SOX 방향과 다음 날 KOSPI 종가 방향이 5번만 일치해 p_up을 52로, ev_overseas를 mid로 낮췄다."
+    },
+    {
+     "from_model": "gpt",
+     "target_ref": "ev_volume",
+     "decision": "partial",
+     "reason": "'투매 신호 없음'을 '평균을 웃도는 거래량 급증 없음'으로 고쳤다. 다만 OBV가 20일 평균 위에서 증가하고 MFI14가 72.67인 것은 데이터로 확인되는 상승 쪽 신호라 bullish weak는 유지한다."
+    },
+    {
+     "from_model": "gpt",
+     "target_ref": "next_day",
+     "decision": "reject",
+     "reason": "gap_dn_low 5192.66, gap_up_high 5012.87 등 제안된 6개 가격은 독립 예측의 levels에 이미 같은 id로 정의돼 있었고, 이번에도 그대로 다시 출력했다."
+    },
+    {
+     "from_model": "gpt",
+     "target_ref": "ev_flow_foreign",
+     "decision": "accept",
+     "reason": "외국인과 프로그램 수급을 flow 근거 1개로 묶은 현재 구성을 유지한다."
+    },
+    {
+     "from_model": "gemini",
+     "target_ref": "next_day",
+     "decision": "accept",
+     "reason": "외국인 당일 -26,599억, 하락 765종목, 저가 부근 종가가 SOX 반등을 상쇄할 수 있다는 지적이 데이터와 맞아 p_up을 60→52로 낮췄다."
+    },
+    {
+     "from_model": "gemini",
+     "target_ref": "ev_momentum",
+     "decision": "accept",
+     "reason": "2일 전 MACD_hist 값이 입력에 없으므로 '2일 연속' 표현을 지웠다."
+    },
+    {
+     "from_model": "gemini",
+     "target_ref": "ev_flow_foreign",
+     "decision": "accept",
+     "reason": "외국인 5일 합 -57,752억과 프로그램 5일 합 -11,401억을 핵심 수급 근거로 그대로 유지한다."
+    }
+   ],
+   "round": "revision",
+   "model": "claude",
+   "status": "ok",
+   "raw_text": "{\"levels\":[{\"id\":\"gap_dn_low\",\"price\":5192.66,\"kind\":\"gap_bottom\",\"label\":\"12/11 하락갭 하단\"},{\"id\":\"gap_dn_high\",\"price\":5292.49,\"kind\":\"gap_top\",\"label\":\"12/11 하락갭 상단\"},{\"id\":\"gap_up_high\",\"price\":5012.87,\"kind\":\"gap_top\",\"label\":\"11/30 상승갭 상단\"},{\"id\":\"gap_up_low\",\"price\":4922.94,\"kind\":\"gap_bottom\",\"label\":\"11/30 상승갭 하단\"},{\"id\":\"swing_low_1106\",\"price\":4911.28,\"kind\":\"support\",\"label\":\"11/06 스윙 저점\"},{\"id\":\"swing_high_1029\",\"price\":6100.11,\"kind\":\"resistance\",\"label\":\"10/29 스윙 고점\"}],\"forecast\":{\"stance\":\"bearish\",\"confidence\":\"low\",\"next_day\":{\"p_up\":52,\"events\":[{\"id\":\"confirm_kijun\",\"op\":\">=\",\"level\":\"kijun\",\"p\":37},{\"id\":\"confirm_gap\",\"op\":\">=\",\"level\":\"gap_dn_low\",\"p\":24},{\"id\":\"warning\",\"op\":\"<=\",\"level\":\"gap_up_high\",\"p\":35}]},\"horizons\":[{\"days\":5,\"resolution\":\"close_on_day_h\",\"main\":\"5B\",\"invalidation\":{\"above\":5373.32,\"below\":4911.28},\"scenarios\":[{\"id\":\"5A\",\"label\":\"하락갭 메우기 상승\",\"low\":5292.49,\"high\":null,\"p\":26},{\"id\":\"5B\",\"label\":\"두 갭 사이 공방\",\"low\":4922.94,\"high\":5292.49,\"p\":39},{\"id\":\"5C\",\"label\":\"11/30 상승갭 이탈\",\"low\":null,\"high\":4922.94,\"p\":35}]},{\"days\":20,\"resolution\":\"close_on_day_h\",\"main\":\"20B\",\"invalidation\":{\"above\":5682.55,\"below\":4586.8},\"scenarios\":[{\"id\":\"20A\",\"label\":\"볼린저 상단 돌파\",\"low\":5558.54,\"high\":null,\"p\":22},{\"id\":\"20B\",\"label\":\"볼린저 밴드 내 박스\",\"low\":4644.09,\"high\":5558.54,\"p\":46},{\"id\":\"20C\",\"label\":\"볼린저 하단 이탈\",\"low\":null,\"high\":4644.09,\"p\":32}]},{\"days\":60,\"resolution\":\"close_on_day_h\",\"main\":\"60B\",\"invalidation\":{\"above\":6100.11,\"below\":4586.8},\"scenarios\":[{\"id\":\"60A\",\"label\":\"MA60 회복\",\"low\":5765.81,\"high\":null,\"p\":28},{\"id\":\"60B\",\"label\":\"넓은 박스 지속\",\"low\":4586.8,\"high\":5765.81,\"p\":37},{\"id\":\"60C\",\"label\":\"20일 저점 이탈 하락 지속\",\"low\":null,\"high\":4586.8,\"p\":35}]}]},\"evidence\":[{\"id\":\"ev_flow_foreign\",\"category\":\"flow\",\"signal\":\"bearish\",\"strength\":\"strong\",\"text\":\"KOSPI 외국인이 6거래일 연속 순매도(5일 합 -57,752억)했고, 당일 프로그램도 -18,049억으로 매도 압력이 커졌다.\"},{\"id\":\"ev_breadth\",\"category\":\"breadth\",\"signal\":\"bearish\",\"strength\":\"strong\",\"text\":\"KOSPI 상승 118종목 대 하락 765종목으로 시장 폭이 크게 무너졌다.\"},{\"id\":\"ev_gap_close\",\"category\":\"supply_zone\",\"signal\":\"bearish\",\"strength\":\"mid\",\"text\":\"12/11 하락갭(5192.66~5292.49)이 메워지지 않았고, 종가 5064.32가 당일 저가 5064.08 바로 위에서 끝났다.\"},{\"id\":\"ev_derivatives\",\"category\":\"derivatives\",\"signal\":\"bearish\",\"strength\":\"weak\",\"text\":\"K200 선물 시장베이시스는 -2.62(이론 +2.83)로 백워데이션이다. 다만 근월물 거래량이 12/07 9,956에서 12/11 112,563으로 급증해 월물 교체 영향이 섞여 있으므로, 미결제약정 +3,005계약은 방향 근거로 쓰지 않는다.\"},{\"id\":\"ev_trend\",\"category\":\"trend\",\"signal\":\"bearish\",\"strength\":\"mid\",\"text\":\"일봉은 MA5(5245.73)가 MA20(5101.32) 위인 골든크로스 상태지만 종가는 MA20 아래(이격도 99.27)로 내려왔다. 주봉은 종가가 주봉MA10 5401.68 아래라 일봉과 충돌하며, MA60 5일 기울기 -3.38%로 중기 하락 추세가 이어진다.\"},{\"id\":\"ev_momentum\",\"category\":\"momentum\",\"signal\":\"bearish\",\"strength\":\"weak\",\"text\":\"RSI14가 50.97에서 44.37로 내려갔고, MACD 히스토그램도 전일 77.45에서 54.90으로 줄어 반등 모멘텀이 약해졌다.\"},{\"id\":\"ev_overseas\",\"category\":\"overseas\",\"signal\":\"bullish\",\"strength\":\"mid\",\"text\":\"미국 12/11 정규장 종가 기준(한국 장 마감 이후) SOX가 +4.24%(9167.84) 올랐지만 아직 MA20 9334.66 아래다. 최근 8거래일 동안 SOX 방향과 다음 날 KOSPI 종가 방향이 같았던 날은 5번뿐이라 영향은 제한적이다.\"},{\"id\":\"ev_volume\",\"category\":\"volume\",\"signal\":\"bullish\",\"strength\":\"weak\",\"text\":\"OBV가 20일 평균 위에서 증가 중이고 MFI14는 72.67이다. 당일 거래량은 20일 평균의 96.27%로 평균을 웃도는 거래량 급증은 없었다.\"}],\"stocks\":[{\"ticker\":\"005930\",\"name\":\"삼성전자\",\"view\":\"bearish\",\"p_outperform_5d\":45,\"rationale\":\"12/09 MA5가 MA20 아래로 내려간 데드크로스와 고점하락/저점하락 구조이고, 외국인 5일 합 -13,086억으로 하락 우위다. 다만 당일 낙폭 -3.96%는 KOSPI(-5.36%)보다 작았다.\"},{\"ticker\":\"042700\",\"name\":\"한미반도체\",\"view\":\"bearish\",\"p_outperform_5d\":42,\"rationale\":\"거래량이 20일 평균의 203%인 갭 하락(-5.63%)에 공매도 비중 47.31%였고, OBV는 20일 평균 아래에서 감소 중이다. 다만 저가 153,000에서 회복한 긴 아래꼬리 음봉(시가 162,400, 종가 160,800)으로 당일VWAP 157,538 위에서 마감한 점은 반대 신호다.\"},{\"ticker\":\"240810\",\"name\":\"원익IPS\",\"view\":\"neutral\",\"p_outperform_5d\":52,\"rationale\":\"당일 고가 68,800에 마감했고 낙폭 -2.96%로 KOSPI보다 양호했으며, 기관 +118.7억과 프로그램 +85억이 들어왔다. 다만 고점하락/저점하락 구조이고 MA60 이격도는 72.55다.\"}],\"note\":\"SOX 반등이 다음 날 종가를 설명하는 힘은 약하다는 반박을 데이터로 확인해 받아들였다. 그래서 next_day p_up을 60→52로 낮추고 사건 확률과 5일 5A·5C(27→26, 34→35)를 맞췄으며, ev_overseas는 mid로 낮췄다. 또 근월물 교체 영향을 반영해 ev_derivatives를 weak로 낮췄고, ev_momentum·ev_volume 문구와 한미반도체 설명을 고쳤다. 20·60일 시나리오와 하락 우위(낮은 확신) 관점은 유지한다.\",\"responses\":[{\"from_model\":\"gpt\",\"target_ref\":\"ev_momentum\",\"decision\":\"accept\",\"reason\":\"입력에는 MACD_hist 54.9와 MACD_hist_전일 77.45만 있어 '2일 연속'은 확인할 수 없으므로 '전일 대비'로 고쳤다.\"},{\"from_model\":\"gpt\",\"target_ref\":\"stocks:042700\",\"decision\":\"accept\",\"reason\":\"시가 162,400과 종가 160,800의 몸통은 작고 저가 153,000까지 아래꼬리가 길어서, '장대 음봉'을 '갭 하락과 긴 아래꼬리 음봉'으로 고쳤다.\"},{\"from_model\":\"gpt\",\"target_ref\":\"next_day\",\"decision\":\"accept\",\"reason\":\"SOX 9167.84가 MA20 9334.66 아래이고, 최근 8거래일 SOX 방향과 다음 날 KOSPI 종가 방향이 5번만 일치해 p_up을 52로, ev_overseas를 mid로 낮췄다.\"},{\"from_model\":\"gpt\",\"target_ref\":\"ev_volume\",\"decision\":\"partial\",\"reason\":\"'투매 신호 없음'을 '평균을 웃도는 거래량 급증 없음'으로 고쳤다. 다만 OBV가 20일 평균 위에서 증가하고 MFI14가 72.67인 것은 데이터로 확인되는 상승 쪽 신호라 bullish weak는 유지한다.\"},{\"from_model\":\"gpt\",\"target_ref\":\"next_day\",\"decision\":\"reject\",\"reason\":\"gap_dn_low 5192.66, gap_up_high 5012.87 등 제안된 6개 가격은 독립 예측의 levels에 이미 같은 id로 정의돼 있었고, 이번에도 그대로 다시 출력했다.\"},{\"from_model\":\"gpt\",\"target_ref\":\"ev_flow_foreign\",\"decision\":\"accept\",\"reason\":\"외국인과 프로그램 수급을 flow 근거 1개로 묶은 현재 구성을 유지한다.\"},{\"from_model\":\"gemini\",\"target_ref\":\"next_day\",\"decision\":\"accept\",\"reason\":\"외국인 당일 -26,599억, 하락 765종목, 저가 부근 종가가 SOX 반등을 상쇄할 수 있다는 지적이 데이터와 맞아 p_up을 60→52로 낮췄다.\"},{\"from_model\":\"gemini\",\"target_ref\":\"ev_momentum\",\"decision\":\"accept\",\"reason\":\"2일 전 MACD_hist 값이 입력에 없으므로 '2일 연속' 표현을 지웠다.\"},{\"from_model\":\"gemini\",\"target_ref\":\"ev_flow_foreign\",\"decision\":\"accept\",\"reason\":\"외국인 5일 합 -57,752억과 프로그램 5일 합 -11,401억을 핵심 수급 근거로 그대로 유지한다.\"}]}"
+  },
+  {
+   "forecast": {
+    "stance": "bearish",
+    "confidence": "mid",
+    "next_day": {
+     "p_up": 0.49,
+     "events": [
+      {
+       "id": "confirm_ma20",
+       "op": ">=",
+       "level": "ma20",
+       "p": 0.43
+      },
+      {
+       "id": "confirm_gap_recovery",
+       "op": ">=",
+       "level": "gap_dn_high",
+       "p": 0.18
+      },
+      {
+       "id": "warning_gap_entry",
+       "op": "<=",
+       "level": "gap_up_high",
+       "p": 0.41
+      },
+      {
+       "id": "warning_gap_break",
+       "op": "<=",
+       "level": "gap_up_low",
+       "p": 0.27
+      }
+     ]
+    },
+    "horizons": [
+     {
+      "days": 5,
+      "resolution": "close_on_day_h",
+      "main": "5B",
+      "invalidation": {
+       "above": 5292.49,
+       "below": 4922.94
+      },
+      "scenarios": [
+       {
+        "id": "5A",
+        "label": "하락갭 상단 회복·상승 우위",
+        "low": 5292.49,
+        "high": null,
+        "p": 0.25
+       },
+       {
+        "id": "5B",
+        "label": "갭 경계 사이·중립",
+        "low": 4922.94,
+        "high": 5292.49,
+        "p": 0.39
+       },
+       {
+        "id": "5C",
+        "label": "상승갭 하단 이탈·하락 우위",
+        "low": null,
+        "high": 4922.94,
+        "p": 0.36
+       }
+      ]
+     },
+     {
+      "days": 20,
+      "resolution": "close_on_day_h",
+      "main": "20B",
+      "invalidation": {
+       "above": 5682.55,
+       "below": 4586.8
+      },
+      "scenarios": [
+       {
+        "id": "20A",
+        "label": "볼린저 상단 회복·상승 우위",
+        "low": 5558.54,
+        "high": null,
+        "p": 0.26
+       },
+       {
+        "id": "20B",
+        "label": "전저점과 볼린저 상단 사이·중립",
+        "low": 4586.8,
+        "high": 5558.54,
+        "p": 0.4
+       },
+       {
+        "id": "20C",
+        "label": "전저점 이탈·하락 우위",
+        "low": null,
+        "high": 4586.8,
+        "p": 0.34
+       }
+      ]
+     },
+     {
+      "days": 60,
+      "resolution": "close_on_day_h",
+      "main": "60C",
+      "invalidation": {
+       "above": 5765.81,
+       "below": null
+      },
+      "scenarios": [
+       {
+        "id": "60A",
+        "label": "중기 이동평균 회복·상승 우위",
+        "low": 5765.81,
+        "high": null,
+        "p": 0.31
+       },
+       {
+        "id": "60B",
+        "label": "전저점과 중기 이동평균 사이·중립",
+        "low": 4586.8,
+        "high": 5765.81,
+        "p": 0.33
+       },
+       {
+        "id": "60C",
+        "label": "전저점 이탈·하락 우위",
+        "low": null,
+        "high": 4586.8,
+        "p": 0.36
+       }
+      ]
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "id": "ev_trend",
+     "category": "trend",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "일봉 종가는 MA20 아래이고 MA60의 5일 기울기는 -3.38%지만 MA5·MA20 골든크로스는 유지되어, 주봉 종가가 주봉MA10 5401.68 아래인 하락 우위와 단기 상승 우위 신호가 충돌한다."
+    },
+    {
+     "id": "ev_flow",
+     "category": "flow",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 외국인과 프로그램의 5일 누적 순매수가 각각 -57752억원과 -11401억원으로 동반 유출되어 하나의 수급 범주에서 하락 우위다."
+    },
+    {
+     "id": "ev_breadth",
+     "category": "breadth",
+     "signal": "bearish",
+     "strength": "strong",
+     "text": "KOSPI 상승 종목은 118개이고 하락 종목은 765개여서 시장 전반에 하락 우위가 나타난다."
+    },
+    {
+     "id": "ev_supply_zone",
+     "category": "supply_zone",
+     "signal": "bearish",
+     "strength": "mid",
+     "text": "종가 바로 위의 연속된 두 매물대가 차지하는 거래량 비중이 각각 16.7%와 14.6%여서 하락갭 회복 과정의 저항이 예상된다."
+    },
+    {
+     "id": "ev_derivatives",
+     "category": "derivatives",
+     "signal": "bearish",
+     "strength": "weak",
+     "text": "선물 시장베이시스 -2.62는 하락 우위의 보조 신호이며, 미결제약정 3005계약 증가는 포지션 방향을 확정할 수 없어 별도 하락 근거로 가산하지 않는다."
+    },
+    {
+     "id": "ev_momentum",
+     "category": "momentum",
+     "signal": "bearish",
+     "strength": "weak",
+     "text": "일봉 MACD 히스토그램은 77.45에서 54.9로 감소했지만 양수를 유지해 상승 모멘텀 둔화로 해석하며, 음수 폭이 줄어든 주봉 모멘텀 개선과 충돌하므로 약한 하락 우위로만 반영한다."
+    },
+    {
+     "id": "ev_volume",
+     "category": "volume",
+     "signal": "bullish",
+     "strength": "weak",
+     "text": "KOSPI OBV가 평균 위에서 증가하고 MFI가 72.67인 가운데 하락일 거래량은 평균의 96.27%여서 누적 거래량에는 상승 우위의 반대 신호가 남아 있다."
+    },
+    {
+     "id": "ev_overseas",
+     "category": "overseas",
+     "signal": "bullish",
+     "strength": "mid",
+     "text": "입력에 표시된 미국 2026-12-11 정규장 종가 기준 SOX +4.24%와 NDX +1.28%는 한국 기준일 마감 이후의 다음 거래일 상승 우위 보조 신호이며 같은 해외 범주로 묶는다."
+    }
+   ],
+   "stocks": [
+    {
+     "ticker": "005930",
+     "name": "삼성전자",
+     "view": "bearish",
+     "p_outperform_5d": 0.44,
+     "rationale": "KOSPI 대비 5일 초과수익이 -1.54%p이고 외국인 5일 누적 순매수가 -13086억원으로 상대강도와 수급 모두 하락 우위다."
+    },
+    {
+     "ticker": "042700",
+     "name": "한미반도체",
+     "view": "bearish",
+     "p_outperform_5d": 0.4,
+     "rationale": "하락일 거래량이 평균의 203.25%이고 외국인 5일 누적 순매수가 -629억원인 가운데 공매도 비중 확대와 OBV 감소도 하락 우위이나, 당일 저점에서 회복해 일봉 종가가 당일VWAP를 웃돈 점은 상승 우위의 반대 신호다."
+    },
+    {
+     "ticker": "240810",
+     "name": "원익IPS",
+     "view": "neutral",
+     "p_outperform_5d": 0.5,
+     "rationale": "일봉이 당일 고가로 마감하고 기관이 당일 118.7억원 순매수했지만 KOSPI 대비 5일 초과수익은 -1.06%p여서 상대성과 판단은 중립이다."
+    }
+   ],
+   "note": "다음 날 p_up 47→49와 관련 사건 확률을 조정하고, 5일은 5A 25·5B 39·5C 36으로 바꾸면서 주 시나리오를 5B로, 무효화 가격을 해당 구간 양끝으로 수정했다. 20·60일 확률은 유지하고 일봉·주봉 충돌, 모멘텀 강도 하향 및 한미반도체의 반대 신호를 반영했으며, 미국 자료는 한국 기준일 마감 이후 자료로 구분해 사용한 판단 기록으로 투자 권유가 아니다.",
+   "responses": [
+    {
+     "from_model": "claude",
+     "target_ref": "next_day",
+     "decision": "partial",
+     "reason": "최근 8거래일의 시가 방향 6회·종가 방향 5회 일치는 확인되지만 소표본이고 해외 상승은 이미 반영했으므로, 모멘텀 근거의 강도 하향까지 고려해 p_up은 47→49로만 조정한다."
+    },
+    {
+     "from_model": "claude",
+     "target_ref": "horizon:5",
+     "decision": "accept",
+     "reason": "ADX 25.3→20.29의 추세 약화와 갭 사이 종가 위치를 반영해 5B 36→39·5C 39→36으로 조정하고 주 시나리오와 무효화 가격을 5B에 맞춘다."
+    },
+    {
+     "from_model": "claude",
+     "target_ref": "ev_trend",
+     "decision": "accept",
+     "reason": "일봉 MA5·MA20 골든크로스 유지와 주봉MA10 하회를 확인해 주봉MA5의 미세한 하회 대신 주봉MA10을 사용하고 일봉·주봉 신호 충돌을 명시한다."
+    },
+    {
+     "from_model": "claude",
+     "target_ref": "ev_momentum",
+     "decision": "accept",
+     "reason": "일봉 MACD가 신호선 위이고 히스토그램도 양수이므로 하락 전환이 아닌 상승 둔화로 표현을 고치고 strength를 weak로 낮춘다."
+    },
+    {
+     "from_model": "claude",
+     "target_ref": "ev_derivatives",
+     "decision": "accept",
+     "reason": "시장베이시스 -2.62와 미결제약정 3005계약 증가는 확인되지만 거래량 증가만으로 월물 교체나 포지션 방향을 확정할 수 없어 약한 보조 신호라는 기존 판단을 유지한다."
+    },
+    {
+     "from_model": "claude",
+     "target_ref": "ev_flow",
+     "decision": "accept",
+     "reason": "외국인·프로그램 5일 누적 순매수 -57752억원·-11401억원과 외국인의 연속 유출을 확인했으며 같은 수급 범주로 한 번만 반영한다."
+    },
+    {
+     "from_model": "claude",
+     "target_ref": "stocks:042700",
+     "decision": "accept",
+     "reason": "공매도 비중 47.31%와 OBV 감소 및 일봉 종가의 당일VWAP 상회를 확인해 상반된 신호를 rationale에 추가하고 p_outperform_5d 40은 유지한다."
+    },
+    {
+     "from_model": "gemini",
+     "target_ref": "horizon:5",
+     "decision": "partial",
+     "reason": "OBV 증가와 ADX 하락은 중립 구간 비중 확대를 지지하지만 ATR 4.91%에서는 갭 하단까지의 거리가 추가 이탈 가능성을 낮추는 근거가 되지 않고 수급 약세도 남아 5A 25·5B 39·5C 36으로 조정한다."
+    },
+    {
+     "from_model": "gemini",
+     "target_ref": "horizon:60",
+     "decision": "reject",
+     "reason": "ADX 약화와 주봉 MACD 개선은 확인되지만 20일 실현변동성 60.46%와 MA60의 5일 기울기 -3.38%를 감안하면 구간 폭만으로 60일 뒤 중앙 구간 확률을 높이기 어려워 60A 31·60B 33·60C 36을 유지한다."
+    },
+    {
+     "from_model": "gemini",
+     "target_ref": "ev_momentum",
+     "decision": "accept",
+     "reason": "일봉 히스토그램 감소와 주봉 음수 폭 축소의 충돌을 유지하되 일봉 히스토그램이 양수라는 점을 반영해 하락 근거의 강도만 weak로 낮춘다."
+    }
+   ],
+   "round": "revision",
+   "model": "gpt",
+   "status": "ok",
+   "raw_text": "{\n  \"levels\": [\n    {\"id\": \"close\", \"price\": 5064.32, \"kind\": \"close\", \"label\": \"종가\"},\n    {\"id\": \"ma5\", \"price\": 5245.73, \"kind\": \"ma\", \"label\": \"MA5\"},\n    {\"id\": \"ma20\", \"price\": 5101.32, \"kind\": \"ma\", \"label\": \"MA20\"},\n    {\"id\": \"ma60\", \"price\": 5765.81, \"kind\": \"ma\", \"label\": \"MA60\"},\n    {\"id\": \"ma120\", \"price\": 6532.35, \"kind\": \"ma\", \"label\": \"MA120\"},\n    {\"id\": \"kijun\", \"price\": 5134.68, \"kind\": \"kijun\", \"label\": \"일목 기준선\"},\n    {\"id\": \"tenkan\", \"price\": 5373.32, \"kind\": \"other\", \"label\": \"일목 전환선\"},\n    {\"id\": \"bb_up\", \"price\": 5558.54, \"kind\": \"resistance\", \"label\": \"볼린저 상단\"},\n    {\"id\": \"bb_dn\", \"price\": 4644.09, \"kind\": \"support\", \"label\": \"볼린저 하단\"},\n    {\"id\": \"high20\", \"price\": 5682.55, \"kind\": \"resistance\", \"label\": \"20일 고가\"},\n    {\"id\": \"low20\", \"price\": 4586.8, \"kind\": \"support\", \"label\": \"20일 저가\"},\n    {\"id\": \"high60\", \"price\": 7704.93, \"kind\": \"resistance\", \"label\": \"60일 고가\"},\n    {\"id\": \"pivot_r1\", \"price\": 5149.96, \"kind\": \"resistance\", \"label\": \"다음날 피벗 R1\"},\n    {\"id\": \"pivot_s1\", \"price\": 5021.38, \"kind\": \"support\", \"label\": \"다음날 피벗 S1\"},\n    {\"id\": \"gap_up_low\", \"price\": 4922.94, \"kind\": \"support\", \"label\": \"11월 30일 상승갭 하단\"},\n    {\"id\": \"gap_up_high\", \"price\": 5012.87, \"kind\": \"support\", \"label\": \"11월 30일 상승갭 상단\"},\n    {\"id\": \"gap_down_low\", \"price\": 5192.66, \"kind\": \"resistance\", \"label\": \"12월 11일 하락갭 하단\"},\n    {\"id\": \"gap_down_high\", \"price\": 5292.49, \"kind\": \"resistance\", \"label\": \"12월 11일 하락갭 상단\"},\n    {\"id\": \"weekly_ma10\", \"price\": 5401.68, \"kind\": \"ma\", \"label\": \"주봉 MA10\"}\n  ],\n  \"forecast\": {\n    \"stance\": \"bearish\",\n    \"confidence\": \"mid\",\n    \"next_day\": {\n      \"p_up\": 49,\n      \"events\": [\n        {\"id\": \"confirm_ma20\", \"op\": \">=\", \"level\": \"ma20\", \"p\": 43},\n        {\"id\": \"confirm_gap_recovery\", \"op\": \">=\", \"level\": \"gap_down_high\", \"p\": 18},\n        {\"id\": \"warning_gap_entry\", \"op\": \"<=\", \"level\": \"gap_up_high\", \"p\": 41},\n        {\"id\": \"warning_gap_break\", \"op\": \"<=\", \"level\": \"gap_up_low\", \"p\": 27}\n      ]\n    },\n    \"horizons\": [\n      {\n        \"days\": 5,\n        \"resolution\": \"close_on_day_h\",\n        \"main\": \"5B\",\n        \"invalidation\": {\"above\": 5292.49, \"below\": 4922.94},\n        \"scenarios\": [\n          {\"id\": \"5A\", \"label\": \"하락갭 상단 회복·상승 우위\", \"low\": 5292.49, \"high\": null, \"p\": 25},\n          {\"id\": \"5B\", \"label\": \"갭 경계 사이·중립\", \"low\": 4922.94, \"high\": 5292.49, \"p\": 39},\n          {\"id\": \"5C\", \"label\": \"상승갭 하단 이탈·하락 우위\", \"low\": null, \"high\": 4922.94, \"p\": 36}\n        ]\n      },\n      {\n        \"days\": 20,\n        \"resolution\": \"close_on_day_h\",\n        \"main\": \"20B\",\n        \"invalidation\": {\"above\": 5682.55, \"below\": 4586.8},\n        \"scenarios\": [\n          {\"id\": \"20A\", \"label\": \"볼린저 상단 회복·상승 우위\", \"low\": 5558.54, \"high\": null, \"p\": 26},\n          {\"id\": \"20B\", \"label\": \"전저점과 볼린저 상단 사이·중립\", \"low\": 4586.8, \"high\": 5558.54, \"p\": 40},\n          {\"id\": \"20C\", \"label\": \"전저점 이탈·하락 우위\", \"low\": null, \"high\": 4586.8, \"p\": 34}\n        ]\n      },\n      {\n        \"days\": 60,\n        \"resolution\": \"close_on_day_h\",\n        \"main\": \"60C\",\n        \"invalidation\": {\"above\": 5765.81, \"below\": null},\n        \"scenarios\": [\n          {\"id\": \"60A\", \"label\": \"중기 이동평균 회복·상승 우위\", \"low\": 5765.81, \"high\": null, \"p\": 31},\n          {\"id\": \"60B\", \"label\": \"전저점과 중기 이동평균 사이·중립\", \"low\": 4586.8, \"high\": 5765.81, \"p\": 33},\n          {\"id\": \"60C\", \"label\": \"전저점 이탈·하락 우위\", \"low\": null, \"high\": 4586.8, \"p\": 36}\n        ]\n      }\n    ]\n  },\n  \"evidence\": [\n    {\n      \"id\": \"ev_trend\",\n      \"category\": \"trend\",\n      \"signal\": \"bearish\",\n      \"strength\": \"mid\",\n      \"text\": \"일봉 종가는 MA20 아래이고 MA60의 5일 기울기는 -3.38%지만 MA5·MA20 골든크로스는 유지되어, 주봉 종가가 주봉MA10 5401.68 아래인 하락 우위와 단기 상승 우위 신호가 충돌한다.\"\n    },\n    {\n      \"id\": \"ev_flow\",\n      \"category\": \"flow\",\n      \"signal\": \"bearish\",\n      \"strength\": \"strong\",\n      \"text\": \"KOSPI 외국인과 프로그램의 5일 누적 순매수가 각각 -57752억원과 -11401억원으로 동반 유출되어 하나의 수급 범주에서 하락 우위다.\"\n    },\n    {\n      \"id\": \"ev_breadth\",\n      \"category\": \"breadth\",\n      \"signal\": \"bearish\",\n      \"strength\": \"strong\",\n      \"text\": \"KOSPI 상승 종목은 118개이고 하락 종목은 765개여서 시장 전반에 하락 우위가 나타난다.\"\n    },\n    {\n      \"id\": \"ev_supply_zone\",\n      \"category\": \"supply_zone\",\n      \"signal\": \"bearish\",\n      \"strength\": \"mid\",\n      \"text\": \"종가 바로 위의 연속된 두 매물대가 차지하는 거래량 비중이 각각 16.7%와 14.6%여서 하락갭 회복 과정의 저항이 예상된다.\"\n    },\n    {\n      \"id\": \"ev_derivatives\",\n      \"category\": \"derivatives\",\n      \"signal\": \"bearish\",\n      \"strength\": \"weak\",\n      \"text\": \"선물 시장베이시스 -2.62는 하락 우위의 보조 신호이며, 미결제약정 3005계약 증가는 포지션 방향을 확정할 수 없어 별도 하락 근거로 가산하지 않는다.\"\n    },\n    {\n      \"id\": \"ev_momentum\",\n      \"category\": \"momentum\",\n      \"signal\": \"bearish\",\n      \"strength\": \"weak\",\n      \"text\": \"일봉 MACD 히스토그램은 77.45에서 54.9로 감소했지만 양수를 유지해 상승 모멘텀 둔화로 해석하며, 음수 폭이 줄어든 주봉 모멘텀 개선과 충돌하므로 약한 하락 우위로만 반영한다.\"\n    },\n    {\n      \"id\": \"ev_volume\",\n      \"category\": \"volume\",\n      \"signal\": \"bullish\",\n      \"strength\": \"weak\",\n      \"text\": \"KOSPI OBV가 평균 위에서 증가하고 MFI가 72.67인 가운데 하락일 거래량은 평균의 96.27%여서 누적 거래량에는 상승 우위의 반대 신호가 남아 있다.\"\n    },\n    {\n      \"id\": \"ev_overseas\",\n      \"category\": \"overseas\",\n      \"signal\": \"bullish\",\n      \"strength\": \"mid\",\n      \"text\": \"입력에 표시된 미국 2026-12-11 정규장 종가 기준 SOX +4.24%와 NDX +1.28%는 한국 기준일 마감 이후의 다음 거래일 상승 우위 보조 신호이며 같은 해외 범주로 묶는다.\"\n    }\n  ],\n  \"stocks\": [\n    {\n      \"ticker\": \"005930\",\n      \"name\": \"삼성전자\",\n      \"view\": \"bearish\",\n      \"p_outperform_5d\": 44,\n      \"rationale\": \"KOSPI 대비 5일 초과수익이 -1.54%p이고 외국인 5일 누적 순매수가 -13086억원으로 상대강도와 수급 모두 하락 우위다.\"\n    },\n    {\n      \"ticker\": \"042700\",\n      \"name\": \"한미반도체\",\n      \"view\": \"bearish\",\n      \"p_outperform_5d\": 40,\n      \"rationale\": \"하락일 거래량이 평균의 203.25%이고 외국인 5일 누적 순매수가 -629억원인 가운데 공매도 비중 확대와 OBV 감소도 하락 우위이나, 당일 저점에서 회복해 일봉 종가가 당일VWAP를 웃돈 점은 상승 우위의 반대 신호다.\"\n    },\n    {\n      \"ticker\": \"240810\",\n      \"name\": \"원익IPS\",\n      \"view\": \"neutral\",\n      \"p_outperform_5d\": 50,\n      \"rationale\": \"일봉이 당일 고가로 마감하고 기관이 당일 118.7억원 순매수했지만 KOSPI 대비 5일 초과수익은 -1.06%p여서 상대성과 판단은 중립이다.\"\n    }\n  ],\n  \"note\": \"다음 날 p_up 47→49와 관련 사건 확률을 조정하고, 5일은 5A 25·5B 39·5C 36으로 바꾸면서 주 시나리오를 5B로, 무효화 가격을 해당 구간 양끝으로 수정했다. 20·60일 확률은 유지하고 일봉·주봉 충돌, 모멘텀 강도 하향 및 한미반도체의 반대 신호를 반영했으며, 미국 자료는 한국 기준일 마감 이후 자료로 구분해 사용한 판단 기록으로 투자 권유가 아니다.\",\n  \"responses\": [\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"next_day\",\n      \"decision\": \"partial\",\n      \"reason\": \"최근 8거래일의 시가 방향 6회·종가 방향 5회 일치는 확인되지만 소표본이고 해외 상승은 이미 반영했으므로, 모멘텀 근거의 강도 하향까지 고려해 p_up은 47→49로만 조정한다.\"\n    },\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"horizon:5\",\n      \"decision\": \"accept\",\n      \"reason\": \"ADX 25.3→20.29의 추세 약화와 갭 사이 종가 위치를 반영해 5B 36→39·5C 39→36으로 조정하고 주 시나리오와 무효화 가격을 5B에 맞춘다.\"\n    },\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"ev_trend\",\n      \"decision\": \"accept\",\n      \"reason\": \"일봉 MA5·MA20 골든크로스 유지와 주봉MA10 하회를 확인해 주봉MA5의 미세한 하회 대신 주봉MA10을 사용하고 일봉·주봉 신호 충돌을 명시한다.\"\n    },\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"ev_momentum\",\n      \"decision\": \"accept\",\n      \"reason\": \"일봉 MACD가 신호선 위이고 히스토그램도 양수이므로 하락 전환이 아닌 상승 둔화로 표현을 고치고 strength를 weak로 낮춘다.\"\n    },\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"ev_derivatives\",\n      \"decision\": \"accept\",\n      \"reason\": \"시장베이시스 -2.62와 미결제약정 3005계약 증가는 확인되지만 거래량 증가만으로 월물 교체나 포지션 방향을 확정할 수 없어 약한 보조 신호라는 기존 판단을 유지한다.\"\n    },\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"ev_flow\",\n      \"decision\": \"accept\",\n      \"reason\": \"외국인·프로그램 5일 누적 순매수 -57752억원·-11401억원과 외국인의 연속 유출을 확인했으며 같은 수급 범주로 한 번만 반영한다.\"\n    },\n    {\n      \"from_model\": \"claude\",\n      \"target_ref\": \"stocks:042700\",\n      \"decision\": \"accept\",\n      \"reason\": \"공매도 비중 47.31%와 OBV 감소 및 일봉 종가의 당일VWAP 상회를 확인해 상반된 신호를 rationale에 추가하고 p_outperform_5d 40은 유지한다.\"\n    },\n    {\n      \"from_model\": \"gemini\",\n      \"target_ref\": \"horizon:5\",\n      \"decision\": \"partial\",\n      \"reason\": \"OBV 증가와 ADX 하락은 중립 구간 비중 확대를 지지하지만 ATR 4.91%에서는 갭 하단까지의 거리가 추가 이탈 가능성을 낮추는 근거가 되지 않고 수급 약세도 남아 5A 25·5B 39·5C 36으로 조정한다.\"\n    },\n    {\n      \"from_model\": \"gemini\",\n      \"target_ref\": \"horizon:60\",\n      \"decision\": \"reject\",\n      \"reason\": \"ADX 약화와 주봉 MACD 개선은 확인되지만 20일 실현변동성 60.46%와 MA60의 5일 기울기 -3.38%를 감안하면 구간 폭만으로 60일 뒤 중앙 구간 확률을 높이기 어려워 60A 31·60B 33·60C 36을 유지한다.\"\n    },\n    {\n      \"from_model\": \"gemini\",\n      \"target_ref\": \"ev_momentum\",\n      \"decision\": \"accept\",\n      \"reason\": \"일봉 히스토그램 감소와 주봉 음수 폭 축소의 충돌을 유지하되 일봉 히스토그램이 양수라는 점을 반영해 하락 근거의 강도만 weak로 낮춘다.\"\n    }\n  ]\n}"
+  },
+  {
+   "round": "revision",
+   "model": "gemini",
+   "status": "failed",
+   "forecast": null,
+   "note": "비용 절감: 이 단계는 Gemini를 호출하지 않음(GEMINI_ROUNDS)"
+  }
+ ],
+ "debate": {
+  "accepted": [
+   {
+    "proposed_by": "gemini",
+    "decided_by": "claude",
+    "target_ref": "next_day",
+    "text": "외국인 당일 -26,599억, 하락 765종목, 저가 부근 종가를 고려하면 claude의 p_up 60은 과대평가라는 지적(gpt도 같은 제안)",
+    "before": 60,
+    "after": 51,
+    "reason": "최근 8거래일 SOX 방향과 다음 날 KOSPI 종가 방향 일치가 5번뿐이라 해외 반등의 종가 영향은 작다."
+   },
+   {
+    "proposed_by": "gpt",
+    "decided_by": "claude",
+    "target_ref": "ev_overseas",
+    "text": "SOX 9167.84가 MA20 9334.66 아래이므로 해외 근거 강도를 낮추자는 제안",
+    "before": "strong",
+    "after": "mid",
+    "reason": "SOX 반등이 시가 갭에는 6/8로 맞았지만 종가 방향에는 5/8로 약하게 연결된다."
+   },
+   {
+    "proposed_by": "claude",
+    "decided_by": "claude",
+    "target_ref": "next_day",
+    "text": "gpt의 p_up 47은 해외 반등을 덜 반영했다는 반박(gpt는 49로 부분 수용)",
+    "before": 47,
+    "after": 51,
+    "reason": "해외 신호가 약하지만 상승 쪽이고 국내 수급은 하락 쪽이라, 두 수정안(52·49) 사이의 중립값을 택했다."
+   },
+   {
+    "proposed_by": "claude",
+    "decided_by": "claude",
+    "target_ref": "horizon:5",
+    "text": "gpt의 5일 주 시나리오를 5C에서 5B로 바꾸자는 제안(gpt 수용)",
+    "before": 39,
+    "after": 35,
+    "reason": "ADX가 25.3에서 20.29로 낮아졌고 종가가 두 갭 사이에 있으며, 5C의 무효화 가격 5192.66은 ATR% 4.91에서 하루 움직임 거리였다."
+   },
+   {
+    "proposed_by": "claude",
+    "decided_by": "claude",
+    "target_ref": "ev_momentum",
+    "text": "MACD가 signal 위이고 히스토그램이 양수이므로 gpt의 모멘텀 근거 강도를 낮추자는 제안(gpt 수용)",
+    "before": "mid",
+    "after": "weak",
+    "reason": "MACD -74.61이 signal -129.5 위여서 하락 전환이 아니라 상승 둔화다."
+   },
+   {
+    "proposed_by": "claude",
+    "decided_by": "claude",
+    "target_ref": "ev_trend",
+    "text": "주봉 기준을 주봉MA5에서 주봉MA10으로 바꾸고 일봉 골든크로스와의 충돌을 적자는 제안(gpt 수용)",
+    "before": "주봉MA5 5076.41 하회(차이 0.24%)",
+    "after": "주봉MA10 5401.68 하회, 일봉 MA5·MA20 골든크로스와 충돌 명시",
+    "reason": "규칙 4에 따라 일봉과 주봉의 충돌은 근거에 적어야 한다."
+   },
+   {
+    "proposed_by": "claude",
+    "decided_by": "claude",
+    "target_ref": "ev_derivatives",
+    "text": "월물 교체 영향 때문에 미결제약정 증가를 방향 근거에서 빼자는 판단",
+    "before": "mid",
+    "after": "weak",
+    "reason": "3월물 거래량이 12/07 9,956에서 12/11 112,563으로 급증했고, 12월물 만기 직후다."
+   },
+   {
+    "proposed_by": "gpt",
+    "decided_by": "claude",
+    "target_ref": "stocks:042700",
+    "text": "한미반도체를 '장대 음봉'이 아니라 갭 하락 후 긴 아래꼬리 음봉으로 보자는 제안",
+    "before": "장대 음봉",
+    "after": "갭 하락과 긴 아래꼬리 음봉",
+    "reason": "시가 162,400과 종가 160,800의 몸통은 작고, 저가 153,000에서 회복했다."
+   },
+   {
+    "proposed_by": "gpt",
+    "decided_by": "claude",
+    "target_ref": "ev_volume",
+    "text": "'투매 신호 없음'을 '평균을 웃도는 거래량 급증 없음'으로 고치자는 제안(문구만 수용)",
+    "before": "투매 신호는 없었다",
+    "after": "평균을 웃도는 거래량 급증은 없었다",
+    "reason": "거래량 96.27%는 급증이 없었다는 사실만 보여 준다."
+   }
+  ],
+  "rejected": [
+   {
+    "proposed_by": "gpt",
+    "decided_by": "claude",
+    "target_ref": "ev_volume",
+    "text": "ev_volume의 signal을 bullish에서 neutral로 바꾸자는 제안",
+    "reason": "OBV가 20일 평균 위에서 증가하고 MFI14가 72.67인 것은 데이터로 확인되는 상승 쪽 신호라 bullish weak를 유지한다."
+   },
+   {
+    "proposed_by": "gpt",
+    "decided_by": "claude",
+    "target_ref": "next_day",
+    "text": "갭·스윙 가격 levels가 정의되지 않았다는 지적",
+    "reason": "gap_dn_low 등 6개 가격은 claude 독립 예측의 levels에 이미 같은 id로 정의돼 있었다."
+   },
+   {
+    "proposed_by": "gemini",
+    "decided_by": "claude",
+    "target_ref": "horizon:5",
+    "text": "gpt 5일 확률을 5C 39→33, 5B 36→40, 5A 25→27로 바꾸자는 제안",
+    "reason": "ATR% 4.91에서 4922.94까지는 -2.8%에 불과하고 외국인 수급 약세가 남아 있어, 5C는 35를 유지한다."
+   },
+   {
+    "proposed_by": "gemini",
+    "decided_by": "claude",
+    "target_ref": "horizon:60",
+    "text": "gpt 60일 확률을 60B 33→41, 60C 36→32, 60A 31→27로 바꾸자는 제안",
+    "reason": "20일 실현변동성이 60.46%라 -9.4%~+13.9% 구간에 60일 뒤 머물 확률을 41까지 높이기는 어렵다. 그래서 60B는 37로 둔다."
+   }
+  ],
+  "open_issues": [
+   {
+    "text": "다음 거래일 상승 확률: 미국 SOX 반등과 국내 수급 약세 중 어느 쪽이 종가를 좌우할지",
+    "positions": {
+     "claude": "해외 반등은 약하지만 상승 쪽이라 52(최종 51)",
+     "gpt": "모멘텀 약화와 MA20 하회를 반영해 49",
+     "gemini": "국내 수급·시장 폭 약세로 60은 과대, 52 제안"
+    },
+    "resolve_by": "2026-12-14 KOSPI 종가가 5064.32보다 높은지"
+   },
+   {
+    "text": "60일 주 시나리오: 넓은 박스(60B)와 20일 저점 이탈(60C)",
+    "positions": {
+     "claude": "60B 37 주 시나리오, 60C 35",
+     "gpt": "60C 36 주 시나리오, 60B 33",
+     "gemini": "ADX 하락과 주봉 MACD 개선을 근거로 60B 41 제안"
+    },
+    "resolve_by": "60거래일째 종가가 4586.8~5765.81 안인지, 4586.8 아래인지"
+   },
+   {
+    "text": "전체 확신도: 하락 우위의 확신을 low로 볼지 mid로 볼지",
+    "positions": {
+     "claude": "next_day가 50 근처이고 5일 주 시나리오가 박스라 low",
+     "gpt": "수급·시장 폭·추세가 함께 약해 mid",
+     "gemini": "수급 약세를 핵심 근거로 인정(확신도는 따로 제시하지 않음)"
+    },
+    "resolve_by": "5거래일째(2026-12-18) 종가가 4922.94 아래(하락 확인)인지, 4922.94~5292.49(박스) 안인지"
+   }
+  ],
+  "corrections": [
+   {
+    "field": "claude.ev_momentum.text",
+    "before": "MACD 히스토그램 77.45→54.90, 2일 연속 감소",
+    "after": "MACD 히스토그램 전일 77.45→당일 54.90 감소(2일 전 값은 입력에 없음)",
+    "raised_by": "gpt"
+   }
+  ]
+ },
+ "stocks": [
+  {
+   "ticker": "005930",
+   "name": "삼성전자",
+   "view": "bearish",
+   "p_outperform_5d": 0.45,
+   "rationale": "12/09 MA5가 MA20 아래로 내려간 데드크로스와 고점하락/저점하락 구조이고, 외국인 5일 합 -13,086억으로 하락 우위다. 다만 당일 낙폭 -3.96%는 KOSPI(-5.36%)보다 작았다."
+  },
+  {
+   "ticker": "042700",
+   "name": "한미반도체",
+   "view": "bearish",
+   "p_outperform_5d": 0.41,
+   "rationale": "거래량이 20일 평균의 203.25%인 갭 하락(-5.63%)에 공매도 비중이 47.31%였고, OBV는 20일 평균 아래에서 감소 중이다. 저가 153,000에서 회복해 당일VWAP 157,538 위인 160,800에 마감한 긴 아래꼬리는 반대 신호다."
+  },
+  {
+   "ticker": "240810",
+   "name": "원익IPS",
+   "view": "neutral",
+   "p_outperform_5d": 0.51,
+   "rationale": "당일 고가 68,800에 마감했고 낙폭 -2.96%로 KOSPI보다 양호했으며, 기관 +118.7억이 들어왔다. 다만 고점하락/저점하락 구조이고 KOSPI 대비 5일 초과수익은 -1.06%p다."
+  }
+ ],
+ "postmortem_of_prev": [],
+ "final": {
+  "author": "claude",
+  "summary": "외국인 6일 연속 순매도와 하락 765종목을 근거로 KOSPI는 하락 우위로 보되 확신은 낮다. 5일 주 시나리오는 두 갭 사이(4922.94~5292.49) 공방(39%)이다. 미국 SOX 반등이 다음 날 종가에 주는 영향은 제한적이라 다음 거래일 상승 확률은 51%로 중립에 가깝다(첫 보고서).",
+  "forecast": {
+   "stance": "bearish",
+   "confidence": "low",
+   "next_day": {
+    "p_up": 0.51,
+    "events": [
+     {
+      "id": "confirm_ma20",
+      "op": ">=",
+      "level": "ma20",
+      "p": 0.44
+     },
+     {
+      "id": "confirm_gap",
+      "op": ">=",
+      "level": "gap_dn_low",
+      "p": 0.24
+     },
+     {
+      "id": "warning_gap_entry",
+      "op": "<=",
+      "level": "gap_up_high",
+      "p": 0.4
+     },
+     {
+      "id": "warning_gap_break",
+      "op": "<=",
+      "level": "gap_up_low",
+      "p": 0.26
+     }
+    ]
+   },
+   "horizons": [
+    {
+     "days": 5,
+     "resolution": "close_on_day_h",
+     "main": "5B",
+     "invalidation": {
+      "above": 5373.32,
+      "below": 4911.28
+     },
+     "scenarios": [
+      {
+       "id": "5A",
+       "label": "하락갭 메우기 상승",
+       "low": 5292.49,
+       "high": null,
+       "p": 0.26
+      },
+      {
+       "id": "5B",
+       "label": "두 갭 사이 공방",
+       "low": 4922.94,
+       "high": 5292.49,
+       "p": 0.39
+      },
+      {
+       "id": "5C",
+       "label": "11/30 상승갭 이탈",
+       "low": null,
+       "high": 4922.94,
+       "p": 0.35
+      }
+     ]
+    },
+    {
+     "days": 20,
+     "resolution": "close_on_day_h",
+     "main": "20B",
+     "invalidation": {
+      "above": 5682.55,
+      "below": 4586.8
+     },
+     "scenarios": [
+      {
+       "id": "20A",
+       "label": "볼린저 상단 돌파",
+       "low": 5558.54,
+       "high": null,
+       "p": 0.22
+      },
+      {
+       "id": "20B",
+       "label": "볼린저 밴드 내 박스",
+       "low": 4644.09,
+       "high": 5558.54,
+       "p": 0.46
+      },
+      {
+       "id": "20C",
+       "label": "볼린저 하단 이탈",
+       "low": null,
+       "high": 4644.09,
+       "p": 0.32
+      }
+     ]
+    },
+    {
+     "days": 60,
+     "resolution": "close_on_day_h",
+     "main": "60B",
+     "invalidation": {
+      "above": 6100.11,
+      "below": 4586.8
+     },
+     "scenarios": [
+      {
+       "id": "60A",
+       "label": "MA60 회복",
+       "low": 5765.81,
+       "high": null,
+       "p": 0.28
+      },
+      {
+       "id": "60B",
+       "label": "넓은 박스 지속",
+       "low": 4586.8,
+       "high": 5765.81,
+       "p": 0.37
+      },
+      {
+       "id": "60C",
+       "label": "20일 저점 이탈 하락 지속",
+       "low": null,
+       "high": 4586.8,
+       "p": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  "evidence": [
+   {
+    "id": "ev_flow",
+    "category": "flow",
+    "signal": "bearish",
+    "strength": "strong",
+    "text": "KOSPI 외국인이 6거래일 연속 순매도(5일 합 -57,752억)했고 프로그램 5일 합도 -11,401억이어서 수급은 하락 우위다."
+   },
+   {
+    "id": "ev_breadth",
+    "category": "breadth",
+    "signal": "bearish",
+    "strength": "strong",
+    "text": "KOSPI 상승 118종목 대 하락 765종목으로 시장 폭이 크게 무너졌다."
+   },
+   {
+    "id": "ev_supply_zone",
+    "category": "supply_zone",
+    "signal": "bearish",
+    "strength": "mid",
+    "text": "12/11 하락갭(5192.66~5292.49)이 메워지지 않았고 종가 5064.32 바로 위 매물대(5106~5366, 비중 16.7%)가 있어 반등 시 저항이 두껍다."
+   },
+   {
+    "id": "ev_trend",
+    "category": "trend",
+    "signal": "bearish",
+    "strength": "mid",
+    "text": "일봉 MA5·MA20 골든크로스는 유지되지만 종가가 MA20(5101.32) 아래이고 주봉 종가도 주봉MA10 5401.68 아래여서, 일봉 단기 신호와 주봉 하락 신호가 충돌하는 가운데 하락 쪽이 우세하다."
+   },
+   {
+    "id": "ev_momentum",
+    "category": "momentum",
+    "signal": "bearish",
+    "strength": "weak",
+    "text": "MACD 히스토그램이 전일 77.45에서 54.90으로 줄었지만 아직 양수라 상승 둔화 수준이고, RSI14는 44.37로 중립권이다."
+   },
+   {
+    "id": "ev_derivatives",
+    "category": "derivatives",
+    "signal": "bearish",
+    "strength": "weak",
+    "text": "K200 선물 시장베이시스는 -2.62(이론 +2.83)로 백워데이션이다. 미결제약정 +3,005계약은 3월물 거래량 급증(12/11 112,563)으로 월물 교체 영향이 섞여 있어 방향 근거로 쓰지 않는다."
+   }
+  ],
+  "counter_signals": [
+   {
+    "id": "ev_overseas",
+    "category": "overseas",
+    "signal": "bullish",
+    "strength": "mid",
+    "text": "미국 12/11 정규장 종가 기준(한국 장 마감 이후) SOX가 +4.24%(9167.84) 올랐지만 아직 MA20 9334.66 아래이고, 최근 8거래일 SOX 방향과 다음 날 KOSPI 종가 방향이 같았던 날은 5번뿐이다."
+   },
+   {
+    "id": "ev_volume",
+    "category": "volume",
+    "signal": "bullish",
+    "strength": "weak",
+    "text": "OBV가 20일 평균 위에서 증가 중이고 MFI14는 72.67이며, 당일 거래량은 20일 평균의 96.27%로 평균을 웃도는 거래량 급증은 없었다."
+   }
+  ],
+  "watch": {
+   "confirm_level": "ma20",
+   "warning_level": "gap_up_high"
+  }
+ },
+ "usage": {
+  "tokens": {
+   "claude": 361087,
+   "gpt": 157870,
+   "gemini": 50261
+  },
+  "cost_usd_today": 0.0
+ },
+ "hash": {
+  "algo": "sha256",
+  "value": "9dcf6f298ed0354a11fb3afc7f26248ebf96017aa9e553091cec557ebc5098e9"
+ }
+}

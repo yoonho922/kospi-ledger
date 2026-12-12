@@ -1,0 +1,30 @@
+{
+ "updated_at": "2026-12-13T01:51:03+09:00",
+ "count": 1,
+ "reports": [
+  {
+   "report_id": "2026-12-11-KOSPI",
+   "market_date": "2026-12-11",
+   "status": "ok",
+   "summary": "외국인 6일 연속 순매도와 하락 765종목을 근거로 KOSPI는 하락 우위로 보되 확신은 낮다. 5일 주 시나리오는 두 갭 사이(4922.94~5292.49) 공방(39%)이다. 미국 SOX 반등이 다음 날 종가에 주는 영향은 제한적이라 다음 거래일 상승 확률은 51%로 중립에 가깝다(첫 보고서).",
+   "stance": "bearish",
+   "confidence": "low",
+   "p_up": 0.51,
+   "close": 5064.32,
+   "main_5d": {
+    "id": "5B",
+    "label": "두 갭 사이 공방",
+    "p": 0.39
+   },
+   "confirm": 5101.32,
+   "warning": 5012.87,
+   "failed_rounds": [
+    "initial/gemini",
+    "revision/gemini"
+   ],
+   "substituted_rounds": [],
+   "final_substituted_by": null,
+   "hash": "9dcf6f298ed0354a11fb3afc7f26248ebf96017aa9e553091cec557ebc5098e9"
+  }
+ ]
+}
