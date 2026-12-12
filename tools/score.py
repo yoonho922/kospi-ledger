@@ -81,10 +81,20 @@ def series_forecasts(r):
     return out
 
 
-def main_series(fcs):
-    """수익률 곡선용: 모델별 대표 예측 1개"""
+def substitutions(r):
+    """GPT 등이 대신 실행한 자리: {(model, round): 대행 모델}. 최종은 ("final", "final")"""
+    sub = {(x["model"], x["round"]): x["substituted_by"] for x in r.get("rounds", []) if x.get("substituted_by")}
+    if (r.get("final") or {}).get("substituted_by"):
+        sub[("final", "final")] = r["final"]["substituted_by"]
+    return sub
+
+
+def main_series(fcs, sub=None):
+    """수익률 곡선용: 모델별 대표 예측 1개(대행한 자리는 그 모델 성적에서 제외)"""
     rep = {}
     for (m, rnd), f in fcs.items():
+        if sub and (m, rnd) in sub:
+            continue
         if m == "final" or rnd == "initial" or m not in rep:
             rep[m] = f
     return rep
@@ -99,12 +109,15 @@ def score_report(r, prices):
     i = dates.index(d0)
     c0 = k[d0]
     fcs = series_forecasts(r)
+    sub = substitutions(r)
     scores = []
     nxt = dates[i + 1] if i + 1 < len(dates) else None
 
     for (m, rnd), f in fcs.items():
         p = (f.get("next_day") or {}).get("p_up")
         item = {"model": m, "round": rnd, "item": "next_day", "p": p}
+        if (m, rnd) in sub:
+            item["substituted_by"] = sub[(m, rnd)]
         if nxt and p is not None:
             up = k[nxt] > c0
             item.update(status="resolved", resolved_on=iso(nxt), realized=up, close=k[nxt],
@@ -117,6 +130,8 @@ def score_report(r, prices):
         for e in (f.get("next_day") or {}).get("events") or []:
             price, pe = lv.get(e.get("level")), e.get("p")
             it = {"model": m, "round": rnd, "item": f"event:{e['id']}", "p": pe, "level": price, "op": e.get("op")}
+            if (m, rnd) in sub:
+                it["substituted_by"] = sub[(m, rnd)]
             if nxt and price is not None and pe is not None:
                 o = k[nxt] >= price if e.get("op") == ">=" else k[nxt] <= price
                 it.update(status="resolved", resolved_on=iso(nxt), realized=o, brier=round((pe - o) ** 2, 4),
@@ -128,7 +143,7 @@ def score_report(r, prices):
         for hz in f.get("horizons") or []:
             h = hz["days"]
             scen = hz.get("scenarios") or []
-            it = {"model": m, "round": rnd, "item": f"horizon:{h}", "main": hz.get("main"),
+            it = {"model": m, "round": rnd, "item": f"horizon:{h}", "main": hz.get("main"), **({"substituted_by": sub[(m, rnd)]} if (m, rnd) in sub else {}),
                   "probs": {s["id"]: s.get("p") for s in scen}}
             end = i + h
             inv = hz.get("invalidation") or {}
@@ -226,7 +241,7 @@ def main():
             if name == "hold":
                 pos = 1
             else:
-                f = main_series(series_forecasts(r)).get(name)
+                f = main_series(series_forecasts(r), substitutions(r)).get(name)
                 p = (f or {}).get("next_day", {}).get("p_up")
                 if p is None:
                     continue
@@ -238,7 +253,9 @@ def main():
         equity[name] = pts
 
     # 모델별 성적
-    allscores = [s | {"report_id": o["report_id"], "date": o["date"]} for o in outcomes.values() for s in o["scores"]]
+    everything = [s | {"report_id": o["report_id"], "date": o["date"]} for o in outcomes.values() for s in o["scores"]]
+    allscores = [s for s in everything if not s.get("substituted_by")]   # 대행한 자리는 원래 모델 성적에서 제외
+    subs = [s for s in everything if s.get("substituted_by")]
     models = {}
     for name in SERIES:
         ss = [s for s in allscores if s["model"] == name and s["status"] == "resolved"]
@@ -258,7 +275,7 @@ def main():
     # 토론 효과: 같은 날 독립 예측(initial) → 수정(revision) 다음 날 Brier. 최종은 세 모델 독립 평균과 비교
     debate = {}
     def nd(o, m, rnd):
-        return next((s for s in o["scores"] if s["model"] == m and s["round"] == rnd and s["item"] == "next_day" and s["status"] == "resolved"), None)
+        return next((s for s in o["scores"] if s["model"] == m and s["round"] == rnd and s["item"] == "next_day" and s["status"] == "resolved" and not s.get("substituted_by")), None)
     for m in ("claude", "gpt", "gemini"):
         pairs = [(a["brier"], b["brier"]) for o in outcomes.values() for a, b in [(nd(o, m, "initial"), nd(o, m, "revision"))] if a and b]
         debate[m] = {"n": len(pairs), "before": mean([a for a, _ in pairs]), "after": mean([b for _, b in pairs]), "label": "독립 → 수정"}
@@ -300,7 +317,7 @@ def main():
     active, resolved_h = [], defaultdict(list)
     for o in outcomes.values():
         for s in o["scores"]:
-            if s["model"] != "final" or not s["item"].startswith("horizon:"):
+            if s["model"] != "final" or not s["item"].startswith("horizon:") or s.get("substituted_by"):
                 continue
             h = int(s["item"].split(":")[1])
             if s["status"] == "pending":
@@ -321,7 +338,13 @@ def main():
         matrix[e.get("error_type")][e.get("model")] += 1
 
     stats = {
-        "updated": iso(dates[-1]) if dates else None, "n_reports": len(reports), "failed_days": failed, "models": models, "equity": equity,
+        "updated": iso(dates[-1]) if dates else None, "n_reports": len(reports), "failed_days": failed,
+        "substituted": {
+            "final_days": sorted({s["report_id"] for s in subs if s["model"] == "final"}),
+            "rounds": sorted({f"{s['report_id']}:{s['round']}/{s['model']}:{s['substituted_by']}" for s in subs if s["model"] != "final"}),
+            "final_hit_next_day": rate([s["hit"] for s in subs if s["model"] == "final" and s["item"] == "next_day" and s["status"] == "resolved"]),
+            "final_n_next_day": sum(1 for s in subs if s["model"] == "final" and s["item"] == "next_day" and s["status"] == "resolved"),
+        }, "models": models, "equity": equity,
         "debate_effect": debate, "baselines": baselines, "calibration": calib,
         "scenarios": {"active": sorted(active, key=lambda x: (x["remaining"], x["days"])), "resolved": scen_stats},
         "errors": {"list": errors, "matrix": {k_: dict(v) for k_, v in matrix.items()}, "labels": ERR_KO},
