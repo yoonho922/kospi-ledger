@@ -32,7 +32,8 @@ jobs:
         run: |
           git config user.name "kospi-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/outcomes data/stats.json
+          git add -A data/stats.json
+          if [ -d data/outcomes ]; then git add -A data/outcomes; fi   # 기록이 없으면 폴더가 없음
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "채점 갱신"
           for i in 1 2 3; do git push && exit 0; git pull --rebase; done
