@@ -1,0 +1,138 @@
+[
+ [
+  "data_as_of.us_indices",
+  "형식 불일치 '2026-12-11 미국 장중 값(시각 미기록)'"
+ ],
+ [
+  "rounds[0](initial/claude).forecast.next_day.events",
+  "필수 항목 누락"
+ ],
+ [
+  "rounds[0](initial/claude).forecast.next_day.p_up",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "debate.accepted[0].proposed_by",
+  "허용되지 않은 값 'unknown' (허용: claude, gpt, gemini)"
+ ],
+ [
+  "debate.accepted[1].proposed_by",
+  "허용되지 않은 값 'unknown' (허용: claude, gpt, gemini)"
+ ],
+ [
+  "debate.accepted[2].proposed_by",
+  "허용되지 않은 값 'unknown' (허용: claude, gpt, gemini)"
+ ],
+ [
+  "debate.rejected[1].proposed_by",
+  "허용되지 않은 값 'unknown' (허용: claude, gpt, gemini)"
+ ],
+ [
+  "debate.open_issues[0].positions.reviewer",
+  "허용되지 않은 키 'reviewer' (claude·gpt·gemini 중 하나)"
+ ],
+ [
+  "debate.corrections[0].raised_by",
+  "필수 항목 누락"
+ ],
+ [
+  "debate.corrections[1].raised_by",
+  "필수 항목 누락"
+ ],
+ [
+  "debate.corrections[2].raised_by",
+  "필수 항목 누락"
+ ],
+ [
+  "debate.corrections[3].raised_by",
+  "필수 항목 누락"
+ ],
+ [
+  "final.forecast.next_day.p_up",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.forecast.next_day.events[0].p",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.forecast.next_day.events[1].p",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.forecast.horizons[1].scenarios[0].p",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.forecast.horizons[1].scenarios[2].p",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.forecast.horizons[2].scenarios[0].p",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.forecast.horizons[2].scenarios[2].p",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "final.evidence[5].strength",
+  "필수 항목 누락"
+ ],
+ [
+  "stocks[0].p_outperform_5d",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "stocks[1].p_outperform_5d",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "stocks[2].p_outperform_5d",
+  "값이 비어 있음(null)"
+ ],
+ [
+  "rounds",
+  "rebuttal/claude 라운드 누락(실패했다면 status=failed와 note로 기록)"
+ ],
+ [
+  "rounds",
+  "rebuttal/gemini 라운드 누락(실패했다면 status=failed와 note로 기록)"
+ ],
+ [
+  "rounds",
+  "revision/claude 라운드 누락(실패했다면 status=failed와 note로 기록)"
+ ],
+ [
+  "rounds",
+  "revision/gpt 라운드 누락(실패했다면 status=failed와 note로 기록)"
+ ],
+ [
+  "rounds",
+  "revision/gemini 라운드 누락(실패했다면 status=failed와 note로 기록)"
+ ],
+ [
+  "rounds[0](initial/claude).evidence",
+  "필수 항목 누락"
+ ],
+ [
+  "rounds[0](initial/claude).stocks",
+  "필수 항목 누락"
+ ],
+ [
+  "rounds[0](initial/claude).forecast.horizons",
+  "20일 기간 누락"
+ ],
+ [
+  "rounds[0](initial/claude).forecast.horizons",
+  "60일 기간 누락"
+ ],
+ [
+  "rounds[1](initial/gpt).forecast",
+  "예측 없음(실패했다면 status=failed와 note로 기록)"
+ ],
+ [
+  "rounds[2](initial/gemini).forecast",
+  "예측 없음(실패했다면 status=failed와 note로 기록)"
+ ]
+]

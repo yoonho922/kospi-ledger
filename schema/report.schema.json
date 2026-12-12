@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kospi-ledger/report.schema.json",
+  "title": "DailyReport",
+  "description": "하루 1개. 장 마감 후 생성되는 예측 기록. 생성 후에는 수정하지 않는다. 구조 검사는 이 파일, 의미 검사(구간 분할·확률 합·참조·라운드 구성·해시)는 tools/ledger.py가 맡는다.",
+  "type": "object",
+  "required": ["schema_version", "report_id", "market_date", "generated_at", "target", "data_as_of", "levels", "rounds", "debate", "final", "stocks", "hash"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "report_id": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-[A-Z0-9]+$", "description": "{market_date}-{target}. 예: 2026-12-11-KOSPI" },
+    "market_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(\\.\\d+)?([+-]\\d{2}:\\d{2}|Z)$", "description": "KST, 예: 2026-12-11T16:12:00+09:00" },
+    "prev_report_id": { "type": ["string", "null"] },
+    "target": { "type": "string", "pattern": "^[A-Z0-9]+$", "description": "KOSPI" },
+
+    "data_as_of": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "데이터별 기준 시각. 값은 날짜로 시작하고 시각(HH:MM)이나 '마감/종가/close'를 포함해야 함. 미국 지수처럼 장중 값이면 시각을 반드시 기록",
+      "additionalProperties": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}.*(\\d{2}:\\d{2}|마감|종가|close)" }
+    },
+
+    "snapshot": {
+      "type": "object",
+      "description": "당일 핵심 수치(종가, 이평, 수급 등). 화면 표시용. 코드가 data.json에서 계산(LLM이 쓰지 않음)",
+      "additionalProperties": { "type": ["number", "string", "null"] }
+    },
+
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "description": "보고서에 나오는 모든 KOSPI 가격에 id를 붙여 한 번만 정의. id·가격 모두 중복 금지. 시나리오 경계·무효화 가격도 여기 있어야 함",
+      "items": { "$ref": "#/$defs/level" }
+    },
+
+    "rounds": {
+      "type": "array",
+      "description": "토론 과정 전체. 모델(claude·gpt·gemini)마다 initial → rebuttal → revision 각 1개",
+      "items": { "$ref": "#/$defs/round" }
+    },
+
+    "debate": {
+      "type": "object",
+      "required": ["accepted", "rejected", "open_issues", "corrections"],
+      "properties": {
+        "accepted": { "type": "array", "items": { "$ref": "#/$defs/decision" } },
+        "rejected": { "type": "array", "items": { "$ref": "#/$defs/decision" } },
+        "open_issues": { "type": "array", "items": { "$ref": "#/$defs/open_issue" } },
+        "corrections": { "type": "array", "description": "수치 정정 기록. 오답노트의 data_error 집계에 사용", "items": { "$ref": "#/$defs/correction" } }
+      }
+    },
+
+    "final": {
+      "type": "object",
+      "required": ["author", "summary", "forecast", "evidence", "counter_signals", "watch"],
+      "properties": {
+        "author": { "$ref": "#/$defs/model" },
+        "summary": { "type": "string", "minLength": 1 },
+        "forecast": { "type": "object", "$ref": "#/$defs/forecast", "required": ["confidence"] },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+        "counter_signals": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "watch": {
+          "type": "object",
+          "required": ["confirm_level", "warning_level"],
+          "properties": {
+            "confirm_level": { "type": "string", "description": "levels.id. next_day.events에 같은 level의 '>=' 사건이 있어야 함" },
+            "warning_level": { "type": "string", "description": "levels.id. next_day.events에 같은 level의 '<=' 사건이 있어야 함" }
+          }
+        }
+      }
+    },
+
+    "stocks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "최종 종목 판단",
+      "items": { "$ref": "#/$defs/stock" }
+    },
+
+    "usage": {
+      "type": "object",
+      "properties": {
+        "tokens": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "cost_usd_today": { "type": "number" }
+      }
+    },
+
+    "hash": {
+      "type": "object",
+      "required": ["algo", "value"],
+      "description": "hash 필드를 뺀 JSON을 json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False)로 직렬화해 UTF-8 바이트의 SHA-256. 생성 직후 텔레그램에도 게시",
+      "properties": {
+        "algo": { "const": "sha256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  },
+
+  "$defs": {
+    "model": { "enum": ["claude", "gpt", "gemini"] },
+
+    "prob": { "type": "number", "minimum": 0, "maximum": 1 },
+
+    "level": {
+      "type": "object",
+      "required": ["id", "price", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+$" },
+        "price": { "type": "number", "exclusiveMinimum": 0 },
+        "kind": {
+          "enum": ["close", "ma", "kijun", "support", "resistance", "gap_top", "gap_bottom", "supply_zone_low", "supply_zone_high", "box_low", "box_high", "invalidation", "other"]
+        },
+        "label": { "type": "string" }
+      }
+    },
+
+    "round": {
+      "type": "object",
+      "required": ["round", "model"],
+      "description": "status=failed(모델 호출·검증 실패)면 note에 사유를 쓰고 forecast는 null. status 생략 시 ok로 간주",
+      "properties": {
+        "round": { "enum": ["initial", "rebuttal", "revision"] },
+        "model": { "$ref": "#/$defs/model" },
+        "status": { "enum": ["ok", "failed"] },
+        "forecast": { "type": ["object", "null"], "$ref": "#/$defs/forecast" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "stocks": { "type": "array", "items": { "$ref": "#/$defs/stock" } },
+        "rebuttals": { "type": "array", "items": { "$ref": "#/$defs/rebuttal" } },
+        "responses": { "type": "array", "description": "revision에서 자신이 받은 반박에 대한 응답", "items": { "$ref": "#/$defs/response" } },
+        "raw_text": { "type": ["string", "null"], "description": "모델 원문(전문 보관용)" },
+        "note": { "type": "string" }
+      }
+    },
+
+    "forecast": {
+      "description": "type은 사용하는 곳에서 지정(라운드에서는 null 허용)",
+      "required": ["stance", "next_day", "horizons"],
+      "properties": {
+        "stance": { "enum": ["bullish", "bearish", "neutral"] },
+        "confidence": { "enum": ["low", "mid", "high"] },
+        "next_day": {
+          "type": "object",
+          "required": ["p_up", "events"],
+          "description": "p_up: 다음 거래일 종가가 오늘 종가보다 높을 확률. 가상 수익률과 일간 채점에 사용",
+          "properties": {
+            "p_up": { "$ref": "#/$defs/prob" },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "description": "다음 날 종가 기준 이진 사건. 확인 가격(>=)·경계 가격(<=) 도달 확률",
+              "items": {
+                "type": "object",
+                "required": ["id", "op", "level", "p"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "op": { "enum": [">=", "<="] },
+                  "level": { "type": "string", "description": "levels.id" },
+                  "p": { "$ref": "#/$defs/prob" }
+                }
+              }
+            }
+          }
+        },
+        "horizons": {
+          "type": "array",
+          "description": "5·20·60일 각 1개",
+          "items": {
+            "type": "object",
+            "required": ["days", "resolution", "scenarios", "main"],
+            "properties": {
+              "days": { "enum": [5, 20, 60] },
+              "resolution": { "const": "close_on_day_h", "description": "h번째 거래일 종가가 어느 구간에 있는지로 판정" },
+              "scenarios": {
+                "type": "array",
+                "minItems": 2,
+                "description": "구간은 겹치지 않고 전체 가격을 빠짐없이 덮어야 함(최하단 low=null, 최상단 high=null, 이웃 구간 경계 일치). 확률 합 = 1",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "label", "low", "high", "p"],
+                  "properties": {
+                    "id": { "type": "string", "description": "예: 5A, 5B, 5C" },
+                    "label": { "type": "string" },
+                    "low": { "type": ["number", "null"] },
+                    "high": { "type": ["number", "null"] },
+                    "p": { "$ref": "#/$defs/prob" }
+                  }
+                }
+              },
+              "main": { "type": "string", "description": "scenarios.id" },
+              "invalidation": {
+                "type": "object",
+                "description": "만기 전 종가로 넘으면 주 시나리오 무효화로 별도 기록",
+                "properties": {
+                  "above": { "type": ["number", "null"] },
+                  "below": { "type": ["number", "null"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "evidence": {
+      "type": "object",
+      "required": ["id", "category", "signal", "strength", "text"],
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "enum": ["trend", "flow", "breadth", "supply_zone", "derivatives", "volume", "overseas", "momentum", "other"] },
+        "signal": { "enum": ["bullish", "bearish", "neutral"] },
+        "strength": { "enum": ["weak", "mid", "strong"] },
+        "text": { "type": "string", "minLength": 1 },
+        "metrics": { "type": "object" }
+      }
+    },
+
+    "stock": {
+      "type": "object",
+      "required": ["ticker", "name", "view", "p_outperform_5d"],
+      "properties": {
+        "ticker": { "type": "string", "pattern": "^\\d{6}$" },
+        "name": { "type": "string" },
+        "view": { "enum": ["bullish", "neutral", "bearish"] },
+        "p_outperform_5d": { "$ref": "#/$defs/prob", "description": "5거래일 수익률 > 같은 기간 KOSPI 수익률일 확률. 채점에 필요" },
+        "rationale": { "type": "string" },
+        "levels": { "type": "array", "description": "종목 가격(원). KOSPI levels와 별개", "items": { "type": "number" } }
+      }
+    },
+
+    "rebuttal": {
+      "type": "object",
+      "required": ["target_model", "stance", "text"],
+      "properties": {
+        "target_model": { "$ref": "#/$defs/model" },
+        "target_ref": { "type": "string", "description": "반박 대상 evidence.id, scenario.id, horizon:5, next_day 등" },
+        "stance": { "enum": ["challenge", "support", "correction"] },
+        "text": { "type": "string", "minLength": 1 },
+        "proposed_change": { "type": "string" }
+      }
+    },
+
+    "response": {
+      "type": "object",
+      "required": ["from_model", "decision", "reason"],
+      "properties": {
+        "from_model": { "$ref": "#/$defs/model" },
+        "target_ref": { "type": "string" },
+        "decision": { "enum": ["accept", "partial", "reject"] },
+        "reason": { "type": "string" }
+      }
+    },
+
+    "decision": {
+      "type": "object",
+      "required": ["proposed_by", "text"],
+      "properties": {
+        "proposed_by": { "$ref": "#/$defs/model", "description": "누가 제안했는지. 반드시 기록" },
+        "decided_by": { "$ref": "#/$defs/model" },
+        "target_ref": { "type": "string" },
+        "text": { "type": "string" },
+        "before": {},
+        "after": {},
+        "reason": { "type": "string" }
+      }
+    },
+
+    "open_issue": {
+      "type": "object",
+      "required": ["text", "positions"],
+      "properties": {
+        "text": { "type": "string" },
+        "positions": {
+          "type": "object",
+          "description": "모델별 입장(키는 claude·gpt·gemini)",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/model" },
+          "additionalProperties": { "type": "string" }
+        },
+        "resolve_by": { "type": "string", "description": "판정 기준(가격·날짜)" }
+      }
+    },
+
+    "correction": {
+      "type": "object",
+      "required": ["field", "after", "raised_by"],
+      "properties": {
+        "field": { "type": "string" },
+        "before": {},
+        "after": {},
+        "raised_by": { "$ref": "#/$defs/model", "description": "정정을 제기한 모델" },
+        "withdrawn": { "type": "boolean", "description": "주장 자체를 철회했으면 true" }
+      }
+    }
+  }
+}

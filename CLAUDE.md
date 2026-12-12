@@ -1,0 +1,14 @@
+# 작업 규칙
+
+- 월 비용 0원 유지. 유료 서비스나 API가 필요하면 구현 전에 먼저 물어볼 것
+- 개발 환경은 Windows PowerShell. 명령어는 PowerShell 기준으로 제시
+- 한 단계씩 구현하고, 단계마다 실행·검증 방법을 제시
+- `data/reports/` 파일은 생성 후 절대 수정·삭제하지 않음(.github/workflows/validate.yml이 감시)
+- 화면 문구에 매수·매도 권유 표현 금지, 면책 문구 유지
+- UI는 SPEC.md "디자인 원칙: 최대한 심플하게"를 따름
+- 스키마를 바꾸면 tests/test_ledger.py가 계속 통과해야 함
+
+## 검증
+- `python tests/test_ledger.py`
+- `python tools/ledger.py validate data/reports/<파일>.json`
+- 해시: hash 필드를 뺀 JSON을 `json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=False)` → UTF-8 → SHA-256. `python tools/ledger.py hash <파일>`

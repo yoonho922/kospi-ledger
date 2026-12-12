@@ -1,0 +1,484 @@
+{
+  "schema_version": "1.0",
+  "report_id": "2026-12-11-KOSPI",
+  "market_date": "2026-12-11",
+  "generated_at": "2026-12-11T16:00:00+09:00",
+  "prev_report_id": null,
+  "target": "KOSPI",
+  "data_as_of": {
+    "kis_daily": "2026-12-11 장 마감 확정치",
+    "us_indices": "2026-12-11 미국 장중 값(시각 미기록)"
+  },
+  "snapshot": {
+    "close": 5064.32,
+    "low": 5064.08,
+    "ma20": 5101.32,
+    "kijun": 5134.68,
+    "adx": 20.29,
+    "adx_prev": 25.31,
+    "plus_di": 26.41,
+    "minus_di": 25.57,
+    "foreign_5d_krw_100m": -57752,
+    "foreign_consec_sell_days": 6,
+    "program_prev_krw_100m": 18439.6,
+    "program_krw_100m": -18048.6,
+    "adv": 118,
+    "dec": 765,
+    "elec_vs_kospi_20d_pp": -3.86,
+    "supply_zone_60d_share_pct": 31.3,
+    "basis": -2.62,
+    "basis_theory": 2.83,
+    "oi_change": 3005,
+    "sox_intraday_pct": 4.12,
+    "nq_intraday_pct": 1.42
+  },
+  "levels": [
+    {
+      "id": "close",
+      "price": 5064.32,
+      "kind": "close",
+      "label": "종가"
+    },
+    {
+      "id": "ma20",
+      "price": 5101.32,
+      "kind": "ma",
+      "label": "MA20"
+    },
+    {
+      "id": "kijun",
+      "price": 5134.68,
+      "kind": "kijun",
+      "label": "기준선"
+    },
+    {
+      "id": "gap_today_bot",
+      "price": 5192.66,
+      "kind": "gap_bottom",
+      "label": "오늘 갭 하단 = 확인 가격"
+    },
+    {
+      "id": "gap_today_top",
+      "price": 5292.49,
+      "kind": "gap_top",
+      "label": "오늘 갭 상단"
+    },
+    {
+      "id": "zone_lo",
+      "price": 5106,
+      "kind": "supply_zone_low",
+      "label": "60일 매물대 하단"
+    },
+    {
+      "id": "zone_hi",
+      "price": 5626,
+      "kind": "supply_zone_high",
+      "label": "60일 매물대 상단"
+    },
+    {
+      "id": "gap_old_top",
+      "price": 5012.87,
+      "kind": "gap_top",
+      "label": "아래 갭 상단 = 경계 가격"
+    },
+    {
+      "id": "support_lo",
+      "price": 4922.94,
+      "kind": "support",
+      "label": "지지대 하단"
+    },
+    {
+      "id": "inv5_lo",
+      "price": 4911.28,
+      "kind": "invalidation",
+      "label": "5일 무효화 하단"
+    },
+    {
+      "id": "box_lo",
+      "price": 4586.8,
+      "kind": "box_low",
+      "label": "대형 박스 하단"
+    },
+    {
+      "id": "box_hi",
+      "price": 5765.81,
+      "kind": "box_high",
+      "label": "대형 박스 상단"
+    }
+  ],
+  "rounds": [
+    {
+      "round": "initial",
+      "model": "claude",
+      "note": "1차 주장. 원문 미보관이라 확률만 복원",
+      "forecast": {
+        "stance": "bearish",
+        "next_day": {
+          "p_up": null
+        },
+        "horizons": [
+          {
+            "days": 5,
+            "resolution": "close_on_day_h",
+            "main": "5C",
+            "scenarios": [
+              {
+                "id": "5A",
+                "label": "갭 메우기 상승 (구간 추정)",
+                "low": 5192.66,
+                "high": null,
+                "p": 0.3
+              },
+              {
+                "id": "5B",
+                "label": "박스 중단 공방",
+                "low": 4922.94,
+                "high": 5192.66,
+                "p": 0.28
+              },
+              {
+                "id": "5C",
+                "label": "지지대 이탈 (구간 추정)",
+                "low": null,
+                "high": 4922.94,
+                "p": 0.42
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "round": "initial",
+      "model": "gpt",
+      "forecast": null,
+      "note": "독립 예측 원문 미보관"
+    },
+    {
+      "round": "initial",
+      "model": "gemini",
+      "forecast": null,
+      "note": "독립 예측 원문 미보관"
+    },
+    {
+      "round": "rebuttal",
+      "model": "gpt",
+      "rebuttals": [
+        {
+          "target_model": "claude",
+          "target_ref": "5A",
+          "stance": "challenge",
+          "text": "5A 확률 상향 주장",
+          "proposed_change": "5A 30% → 35%"
+        }
+      ]
+    }
+  ],
+  "debate": {
+    "accepted": [
+      {
+        "proposed_by": "unknown",
+        "decided_by": "claude",
+        "target_ref": "ev_deriv",
+        "text": "파생 강도 강→약",
+        "before": "strong",
+        "after": "weak",
+        "reason": "미결제약정 +3,005는 월물 전환 효과가 섞여 방향 특정 불가"
+      },
+      {
+        "proposed_by": "unknown",
+        "decided_by": "claude",
+        "target_ref": "ev_volume",
+        "text": "거래량 신호 +→중립",
+        "before": "bullish",
+        "after": "neutral",
+        "reason": "OBV·MFI는 후행 지표, 당일 저가 마감"
+      },
+      {
+        "proposed_by": "unknown",
+        "decided_by": "claude",
+        "target_ref": "horizon:5",
+        "text": "5일 확률 조정",
+        "before": {
+          "5C": 0.42,
+          "5B": 0.28
+        },
+        "after": {
+          "5C": 0.34,
+          "5B": 0.36
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "proposed_by": "gpt",
+        "decided_by": "claude",
+        "target_ref": "5A",
+        "text": "5A 35% 상향",
+        "before": 0.3,
+        "after": 0.3,
+        "reason": "오늘 생긴 갭과 위쪽 매물 31.3%가 갭 메우기를 막음"
+      },
+      {
+        "proposed_by": "unknown",
+        "decided_by": "claude",
+        "target_ref": "ev_flow",
+        "text": "수급·파생 범주 중복 지적",
+        "reason": "규칙상 별도 범주. 대신 파생 강도를 낮춰 반영"
+      }
+    ],
+    "open_issues": [
+      {
+        "text": "5,012.87~4,922.94 지지대 유지 여부",
+        "positions": {
+          "claude": "외국인 매도 지속 시 이탈 가능성 34%로 거의 대등",
+          "reviewer": "지지 우선"
+        },
+        "resolve_by": "5거래일 내 종가 4,922.94 이탈 여부"
+      }
+    ],
+    "corrections": [
+      {
+        "field": "11/30~12/03 거래량 하단",
+        "after": 249028
+      },
+      {
+        "field": "주봉 저점",
+        "after": "2주 연속 상승"
+      },
+      {
+        "field": "KOSPI200 반등률",
+        "after": "+24.9%"
+      },
+      {
+        "field": "120일 창에 5월 포함 주장",
+        "after": null,
+        "withdrawn": true
+      }
+    ]
+  },
+  "final": {
+    "author": "claude",
+    "summary": "하방 우위, 확신도 중간. 5일은 5,012.87~4,922.94 지지대 공방이 주 시나리오",
+    "forecast": {
+      "stance": "bearish",
+      "confidence": "mid",
+      "next_day": {
+        "p_up": null,
+        "events": [
+          {
+            "id": "confirm",
+            "op": ">=",
+            "level": "gap_today_bot",
+            "p": null
+          },
+          {
+            "id": "warning",
+            "op": "<=",
+            "level": "gap_old_top",
+            "p": null
+          }
+        ]
+      },
+      "horizons": [
+        {
+          "days": 5,
+          "resolution": "close_on_day_h",
+          "main": "5B",
+          "invalidation": {
+            "above": 5292.49,
+            "below": 4911.28
+          },
+          "scenarios": [
+            {
+              "id": "5A",
+              "label": "갭 메우기 상승 (구간 추정)",
+              "low": 5192.66,
+              "high": null,
+              "p": 0.3
+            },
+            {
+              "id": "5B",
+              "label": "박스 중단 공방",
+              "low": 4922.94,
+              "high": 5192.66,
+              "p": 0.36
+            },
+            {
+              "id": "5C",
+              "label": "지지대 이탈 (구간 추정)",
+              "low": null,
+              "high": 4922.94,
+              "p": 0.34
+            }
+          ]
+        },
+        {
+          "days": 20,
+          "resolution": "close_on_day_h",
+          "main": "20B",
+          "invalidation": {
+            "above": 5292.49,
+            "below": null
+          },
+          "scenarios": [
+            {
+              "id": "20A",
+              "label": "박스 하단부 위 (원문 미정의)",
+              "low": 5101.32,
+              "high": null,
+              "p": null
+            },
+            {
+              "id": "20B",
+              "label": "박스 하단부",
+              "low": 4586.8,
+              "high": 5101.32,
+              "p": 0.34
+            },
+            {
+              "id": "20C",
+              "label": "박스 하단 이탈 (원문 미정의)",
+              "low": null,
+              "high": 4586.8,
+              "p": null
+            }
+          ]
+        },
+        {
+          "days": 60,
+          "resolution": "close_on_day_h",
+          "main": "60B",
+          "invalidation": {
+            "above": 5765.81,
+            "below": 4586.8
+          },
+          "scenarios": [
+            {
+              "id": "60A",
+              "label": "박스 상단 돌파 (원문 미정의)",
+              "low": 5765.81,
+              "high": null,
+              "p": null
+            },
+            {
+              "id": "60B",
+              "label": "대형 박스",
+              "low": 4586.8,
+              "high": 5765.81,
+              "p": 0.43
+            },
+            {
+              "id": "60C",
+              "label": "박스 하단 이탈 (원문 미정의)",
+              "low": null,
+              "high": 4586.8,
+              "p": null
+            }
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "id": "ev_trend",
+        "category": "trend",
+        "signal": "bearish",
+        "strength": "mid",
+        "text": "종가가 MA20·기준선을 함께 하회, 저가 부근 마감"
+      },
+      {
+        "id": "ev_flow",
+        "category": "flow",
+        "signal": "bearish",
+        "strength": "strong",
+        "text": "외국인 6일 연속 순매도(5일 -57,752억), 프로그램 +18,439.6억 → -18,048.6억 급반전"
+      },
+      {
+        "id": "ev_breadth",
+        "category": "breadth",
+        "signal": "bearish",
+        "strength": "strong",
+        "text": "상승 118 / 하락 765, 전기전자 KOSPI 대비 20일 -3.86%p"
+      },
+      {
+        "id": "ev_zone",
+        "category": "supply_zone",
+        "signal": "bearish",
+        "strength": "mid",
+        "text": "5,106~5,626에 60일 매물 31.3%, 그 안에 오늘 갭 5,192.66~5,292.49"
+      },
+      {
+        "id": "ev_deriv",
+        "category": "derivatives",
+        "signal": "bearish",
+        "strength": "weak",
+        "text": "시장베이시스 -2.62 < 이론값 +2.83 백워데이션"
+      },
+      {
+        "id": "ev_volume",
+        "category": "volume",
+        "signal": "neutral",
+        "text": "OBV·MFI 후행, 저가 마감"
+      }
+    ],
+    "counter_signals": [
+      {
+        "id": "cs_gap",
+        "category": "trend",
+        "signal": "bullish",
+        "strength": "mid",
+        "text": "갭 상단 5,012.87 유지, ADX 25.31→20.29, +DI>-DI로 하락 추세 재개 미확정"
+      },
+      {
+        "id": "cs_us",
+        "category": "overseas",
+        "signal": "bullish",
+        "strength": "mid",
+        "text": "미국 장중 SOX +4.12%, NQ +1.42%"
+      }
+    ],
+    "watch": {
+      "confirm_level": "gap_today_bot",
+      "warning_level": "gap_old_top"
+    }
+  },
+  "stocks": [
+    {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "view": "bearish",
+      "p_outperform_5d": null,
+      "rationale": "외국인 5일 -13,086억, MA5<MA20 데드크로스(12/09)",
+      "levels": [
+        169000
+      ]
+    },
+    {
+      "ticker": "042700",
+      "name": "한미반도체",
+      "view": "bearish",
+      "p_outperform_5d": null,
+      "rationale": "거래량 203.25% 동반 하락, 공매도 비중 47.31%, OBV 감소"
+    },
+    {
+      "ticker": "240810",
+      "name": "원익IPS",
+      "view": "neutral",
+      "p_outperform_5d": null,
+      "rationale": "68,800 고가 마감, 외국인 -135.7억, 공매도 비중 5.08→15.61%"
+    }
+  ],
+  "usage": {
+    "tokens": {
+      "claude": 307000,
+      "gpt": 55000,
+      "gemini": 67000
+    },
+    "cost_usd_today": 0.0
+  },
+  "hash": {
+    "algo": "sha256",
+    "value": "e364a3c227765f844b68d42ca7f01f7863a8b2fa16dcad777d6689e323ff3a35"
+  }
+}

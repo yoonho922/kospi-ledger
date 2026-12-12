@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kospi-ledger/outcome.schema.json",
+  "title": "Outcome",
+  "description": "채점 결과. 보고서 파일과 분리해 매일 갱신(예측 원본은 절대 수정하지 않음)",
+  "type": "object",
+  "required": ["report_id", "updated_at", "scores"],
+  "properties": {
+    "report_id": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "round", "item", "status"],
+        "properties": {
+          "model": { "enum": ["claude", "gpt", "gemini", "final"] },
+          "round": { "enum": ["initial", "revision", "final"] },
+          "item": { "type": "string", "description": "next_day | event:<id> | horizon:5 | horizon:20 | horizon:60 | stock:<ticker>" },
+          "status": { "enum": ["pending", "resolved"] },
+          "resolved_on": { "type": ["string", "null"], "format": "date" },
+          "realized": { "description": "실현값: 상승여부(bool) / 시나리오 id / 종가" },
+          "invalidated_on": { "type": ["string", "null"], "description": "만기 전 무효화 가격 돌파일" },
+          "brier": { "type": ["number", "null"] },
+          "log_score": { "type": ["number", "null"], "description": "-ln(실현된 결과에 준 확률)" },
+          "hit": { "type": ["boolean", "null"], "description": "주 시나리오/방향 적중" }
+        }
+      }
+    },
+    "virtual_trade": {
+      "type": "object",
+      "description": "다음 날 KOSPI200 종가 대비 수익. 모델별",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "position": { "enum": [-1, 0, 1] },
+          "return": { "type": "number" },
+          "cost": { "type": "number" }
+        }
+      }
+    },
+    "postmortem": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "item", "error_type", "explanation"],
+        "properties": {
+          "model": { "enum": ["claude", "gpt", "gemini", "final"] },
+          "item": { "type": "string" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "error_type": {
+            "enum": [
+              "flow_overweight",
+              "gap_misread",
+              "trend_extrapolation",
+              "reversal_bias",
+              "level_misread",
+              "derivatives_misread",
+              "overseas_misread",
+              "volume_misread",
+              "data_error",
+              "overconfidence",
+              "underconfidence",
+              "exogenous_shock"
+            ]
+          },
+          "explanation": { "type": "string" },
+          "repeat_of": { "type": "array", "items": { "type": "string" }, "description": "같은 모델·같은 오류 유형의 이전 report_id" },
+          "repeat_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

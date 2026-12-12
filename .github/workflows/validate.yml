@@ -1,0 +1,32 @@
+name: 기록 검증
+
+on:
+  push:
+    paths: ["data/reports/**", "schema/**", "tools/**", "tests/**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 검증기 테스트
+        run: python tests/test_ledger.py
+      - name: 모든 기록 스키마·해시 검증
+        run: |
+          shopt -s nullglob
+          files=(data/reports/*.json)
+          [ ${#files[@]} -eq 0 ] && { echo "기록 없음"; exit 0; }
+          python tools/ledger.py validate "${files[@]}"
+      - name: 기존 기록 수정·삭제 금지 확인
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: |
+          changed=$(git diff --name-status "${{ github.event.before }}" "${{ github.sha }}" -- data/reports | grep -v '^A' || true)
+          if [ -n "$changed" ]; then echo "기존 기록이 수정·삭제됨:"; echo "$changed"; exit 1; fi
+          echo "새 파일 추가만 있음"
