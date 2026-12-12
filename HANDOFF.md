@@ -29,13 +29,17 @@ Claude 사용량이 떨어지거나 다른 AI(ChatGPT Codex 등)가 이어받을
 ## 현재 상태 (2026-12-13)
 - 완료: kospi-ledger 기록 양식·검사, 웹사이트·채점·자동 배포(사이트 공개됨, 기록 0건)
 - 진행 중: kospi-report PR #3(새 AI 회의 프로그램) 병합 대기. 병합 전에는 예전 프로그램이 돌아 사이트에 기록이 안 올라감
-- 요청해 둠(Claude Code): 기록 커밋 때 `tools/prices.py`로 종가 누적, 최종 단계에서 틀린 예측 원인 분류(`postmortem_of_prev`)
+- 완료(PR #3에 포함): 기록 커밋 때 `tools/prices.py`로 종가 누적, 최종 단계에서 틀린 예측 원인 분류(`postmortem_of_prev`)
 - 요청해 둠(Claude Code): Claude 사용량 한도로 단계가 실패하면 GPT로 대신 실행하는 대체 경로
 
 ## 다음 할 일
 1. PR #3에 위 요청이 들어갔는지 확인 → 병합 → Actions 수동 실행(force)으로 시험 1회
 2. 첫 기록이 사이트에 제대로 보이는지 확인(postmortem_of_prev, prices.json 반영 여부)
 3. 마케팅: 인스타그램 릴스(AI들이 서로 반박하는 장면) 기획
+
+## 서로 연결된 부분 (바꿀 때 주의)
+- kospi-report의 pipeline.py가 `tools/score.py`의 `score_report(report, prices)`를 import해서 오답을 판정한다. 이 함수의 이름·인자·반환 형식(scores 목록의 model/round/item/status/hit)을 바꾸면 양쪽을 같이 고친다.
+- `postmortem_of_prev` 필드는 tools/ledger.py가 검사하고 tools/score.py가 반복 횟수를 계산하며 site/가 오답노트로 보여준다.
 
 ## 검증 방법
 - `python tests/test_ledger.py` (기록 검사기)
