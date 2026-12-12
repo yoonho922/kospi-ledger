@@ -42,6 +42,7 @@ async function get(path) {
 const report = id => get(`reports/${id}.json`);
 async function getIndex() { const x = await get('index.json'); const a = Array.isArray(x) ? x : (x?.reports || []); return a.map(e => ({ ...e, date: e.date || e.market_date })); }
 const isFail = e => e && e.status === 'failed';
+const subTag = by => by ? `<span class="tag sub">${mname(by)} 대행</span>` : '';
 const snap = r => { const s = r.snapshot || {}; return { close: s.close ?? s['종가'], chg: s.change_pct ?? s['전일대비%'] }; };
 const outcome = id => get(`outcomes/${id}.json`);
 
@@ -119,6 +120,7 @@ async function viewHome() {
     <div class="verdict">
       <p class="mute">${dateKo(r.market_date)} 장 마감 판단</p>
       <h1 style="margin-top:6px">${esc(STANCE[f.stance] || '판단 없음')}${f.confidence ? `, 확신도 ${CONF[f.confidence]}` : ''}</h1>
+      ${r.final.substituted_by ? `<p class="small" style="margin-top:8px">${subTag(r.final.substituted_by)} 오늘은 Claude 사용량 문제로 최종 판단을 ${mname(r.final.substituted_by)}가 대신 작성했습니다. 이날은 최종 성적에서 따로 집계합니다.</p>` : ''}
       <p class="sum">${esc(r.final.summary)}</p>
       <h3 style="margin-bottom:10px">다음 거래일 방향 (세 AI 토론 후 최종)</h3>
       ${splitBar(f.next_day?.p_up)}
@@ -166,7 +168,7 @@ async function viewRecords() {
   ${idx.map((x, i) => { if (isFail(x)) return `<tr class="link" data-h="${rid2hash(x.report_id)}"><td><a href="${rid2hash(x.report_id)}">${dateKo(x.date)}</a></td><td><span class="up">기록 실패</span><div class="mute small">${esc(x.failure_reason || '')}</div></td><td class="n">–</td><td></td><td></td></tr>`;
     const o = outs[i], sc = o ? o.scores.filter(s => s.item === 'next_day' && (s.model === 'final' || s.round === 'initial')) : [];
     const fin = sc.find(s => s.model === 'final');
-    return `<tr class="link" data-h="${rid2hash(x.report_id)}"><td><a href="${rid2hash(x.report_id)}">${dateKo(x.date)}</a></td><td>${esc(STANCE[x.stance] || '')}<div class="mute small">${esc(x.summary)}</div></td>
+    return `<tr class="link" data-h="${rid2hash(x.report_id)}"><td><a href="${rid2hash(x.report_id)}">${dateKo(x.date)}</a></td><td>${esc(STANCE[x.stance] || '')} ${subTag(x.final_substituted_by)}<div class="mute small">${esc(x.summary)}</div></td>
     <td class="n">${pct(x.p_up)}</td><td>${fin && fin.status === 'resolved' ? (fin.realized ? '<span class="up">상승</span>' : '<span class="down">하락</span>') : '<span class="mute">대기</span>'}</td>
     <td>${['claude', 'gpt', 'gemini', 'final'].map(m => { const s = sc.find(z => z.model === m); return s && s.status === 'resolved' && s.hit != null ? `<span title="${mname(m)}" style="margin-right:8px;white-space:nowrap">${dot(m)}${s.hit ? '적중' : '<span class="up">빗나감</span>'}</span>` : ''; }).join('')}</td></tr>`; }).join('')}
   </tbody></table></div></section>`;
@@ -192,7 +194,7 @@ async function viewDetail(date) {
 
   const modelCard = m => {
     const b = byModel[m] || {}, ini = okf(b.initial), rev = okf(b.revision), fc = ini || rev;
-    return `<div class="card"><div class="mhead"><h3>${dot(m)}${mname(m)}</h3><span class="tag">${ini ? '독립 예측' : rev ? '검토 후 판단' : '기록 없음'}</span></div>
+    return `<div class="card"><div class="mhead"><h3>${dot(m)}${mname(m)}</h3><span>${subTag((b.initial || {}).substituted_by)}<span class="tag">${ini ? '독립 예측' : rev ? '검토 후 판단' : '기록 없음'}</span></span></div>
       ${fc ? `${splitBar(fc.next_day?.p_up)}<p class="small" style="margin:10px 0">${esc(STANCE[fc.stance] || '')}${fc.confidence ? ' · 확신도 ' + CONF[fc.confidence] : ''}</p>
       ${(fc.horizons || []).map(h => { const s = h.scenarios.find(z => z.id === h.main) || {}; return `<div class="kv"><span class="mute">${h.days}거래일</span><span>${esc(s.label || '')} ${pct(s.p)}</span></div>`; }).join('')}
       ${ini && rev ? `<p class="small mute" style="margin-top:10px">검토 후 다음 날 상승 확률 ${pct(ini.next_day?.p_up)} → ${pct(rev.next_day?.p_up)}</p>` : ''}`
@@ -209,7 +211,8 @@ async function viewDetail(date) {
   const keys = [...new Set(scores.filter(s => s.item === 'next_day' || s.item.startsWith('horizon:')).map(s => s.model + '|' + s.round))]
     .sort((a, b) => ['claude', 'gpt', 'gemini', 'final'].indexOf(a.split('|')[0]) - ['claude', 'gpt', 'gemini', 'final'].indexOf(b.split('|')[0]));
   const scoreRows = keys.map(k => { const [m, rd] = k.split('|'), g = it => scores.find(s => s.model === m && s.round === rd && s.item === it);
-    return `<tr><td>${dot(m)}${mname(m)}<div class="small mute">${ROUND[rd] || ''}</div></td>${cell(g('next_day'))}${cell(g('horizon:5'))}${cell(g('horizon:20'))}${cell(g('horizon:60'))}</tr>`; }).join('');
+    const sb = (g('next_day') || g('horizon:5') || {}).substituted_by;
+    return `<tr><td>${dot(m)}${mname(m)}<div class="small mute">${ROUND[rd] || ''}${sb ? ` · ${mname(sb)} 대행(성적 제외)` : ''}</div></td>${cell(g('next_day'))}${cell(g('horizon:5'))}${cell(g('horizon:20'))}${cell(g('horizon:60'))}</tr>`; }).join('');
 
   const stocks = (r.stocks || []).map(s => { const sc = scores.find(z => z.item === 'stock:' + s.ticker);
     return `<tr><td>${esc(s.name)}</td><td>${esc(STANCE[s.view] || s.view)}</td><td class="n">${pct(s.p_outperform_5d)}</td><td>${esc(s.rationale)}</td><td>${sc && sc.status === 'resolved' ? `${spct(sc.stock_ret, 1)} vs ${spct(sc.kospi_ret, 1)}` : ''} ${res(sc)}</td></tr>`; }).join('');
@@ -217,7 +220,7 @@ async function viewDetail(date) {
   const decRow = (label, x) => `<div class="dec"><b>${label}</b><div><p>${x.proposed_by && x.proposed_by !== 'unknown' ? `${dot(x.proposed_by)}${mname(x.proposed_by)} 제안 · ` : ''}${esc(x.target_ref ? x.target_ref + ': ' : '')}${esc(x.text)}</p>${x.reason ? `<p class="small mute">${esc(x.reason)}</p>` : ''}</div></div>`;
 
   app.innerHTML = `<section class="band"><div>
-    <div class="head"><div><p class="mute">${dateKo(r.market_date)} 장 마감 · KOSPI ${num(snap(r).close)}</p><h1 style="margin-top:6px">${esc(STANCE[f.stance] || '')}${f.confidence ? ', 확신도 ' + CONF[f.confidence] : ''}</h1></div>
+    <div class="head"><div><p class="mute">${dateKo(r.market_date)} 장 마감 · KOSPI ${num(snap(r).close)}</p><h1 style="margin-top:6px">${esc(STANCE[f.stance] || '')}${f.confidence ? ', 확신도 ' + CONF[f.confidence] : ''}</h1>${r.final.substituted_by ? `<p class="small" style="margin-top:8px">${subTag(r.final.substituted_by)} 최종 판단: ${mname(r.final.substituted_by)}가 Claude 대신 작성</p>` : ''}</div>
     <p class="small">${older ? `<a href="${rid2hash(older.report_id)}">이전 기록</a>` : ''}${older && newer ? ' · ' : ''}${newer ? `<a href="${rid2hash(newer.report_id)}">다음 기록</a>` : ''}</p></div>
     <p style="max-width:44em;font-size:18px">${esc(r.final.summary)}</p>
   </div></section>
@@ -225,7 +228,7 @@ async function viewDetail(date) {
   <section class="band sand"><div class="steps">
     <div class="step"><h2>각 모델의 판단</h2><p class="mute small" style="margin:-6px 0 14px">서로의 답을 보기 전에 같은 데이터로 낸 독립 예측입니다.</p><div class="model3">${['claude', 'gpt', 'gemini'].map(modelCard).join('')}</div></div>
 
-    <div class="step"><h2>서로에 대한 반박</h2><div class="card">${rebs.length ? rebs.map(x => x.status === 'failed' ? `<div class="reb"><p class="who">${dot(x.model)}${mname(x.model)}</p><p class="mute small">${esc(x.note || '이 단계에 참여하지 못했습니다.')}</p></div>` : (x.rebuttals || []).length ? x.rebuttals.map(b => `<div class="reb"><p class="who">${dot(x.model)}${mname(x.model)} → ${mname(b.target_model)} · ${esc(b.target_ref)}</p><p><span class="tag">${RSTANCE[b.stance] || b.stance}</span> ${esc(b.text)}</p>${b.proposed_change ? `<p class="small mute">제안: ${esc(b.proposed_change)}</p>` : ''}</div>`).join('') : `<div class="reb"><p class="who">${dot(x.model)}${mname(x.model)}</p><p class="mute small">구조화된 반박 목록이 없습니다. 아래 원문에서 확인할 수 있습니다.</p></div>`).join('') : '<p class="mute">반박 기록이 없습니다.</p>'}</div></div>
+    <div class="step"><h2>서로에 대한 반박</h2><div class="card">${rebs.length ? rebs.map(x => x.status === 'failed' ? `<div class="reb"><p class="who">${dot(x.model)}${mname(x.model)}</p><p class="mute small">${esc(x.note || '이 단계에 참여하지 못했습니다.')}</p></div>` : (x.rebuttals || []).length ? x.rebuttals.map(b => `<div class="reb"><p class="who">${dot(x.model)}${mname(x.model)}${x.substituted_by ? ` (${mname(x.substituted_by)} 대행)` : ''} → ${mname(b.target_model)} · ${esc(b.target_ref)}</p><p><span class="tag">${RSTANCE[b.stance] || b.stance}</span> ${esc(b.text)}</p>${b.proposed_change ? `<p class="small mute">제안: ${esc(b.proposed_change)}</p>` : ''}</div>`).join('') : `<div class="reb"><p class="who">${dot(x.model)}${mname(x.model)}</p><p class="mute small">구조화된 반박 목록이 없습니다. 아래 원문에서 확인할 수 있습니다.</p></div>`).join('') : '<p class="mute">반박 기록이 없습니다.</p>'}</div></div>
 
     <div class="step"><h2>토론 결과</h2><div class="card">
       ${dbt.verdicts ? `<p class="small" style="margin-bottom:8px">${Object.entries(dbt.verdicts).filter(([, v]) => v).map(([k, v]) => `${dot(k)}${mname(k)} ${esc(v)}`).join('&nbsp;&nbsp;&nbsp;')}</p>` : ''}
@@ -321,6 +324,7 @@ async function viewScore() {
   app.innerHTML = `<section class="band"><div>
     <div class="head"><div><p class="mute">${s.n_reports}거래일 누적${(s.failed_days || []).length ? ` · 기록 실패 ${s.failed_days.length}일 (채점 제외, 기록에는 표시)` : ''} · ${dateKo(s.updated)} 기준</p><h1 style="margin-top:6px">${lead ? `${esc(M[lead].n)}가 가상 수익률 1위 (${spct(ms[lead].return, 1)})` : '성적표'}</h1></div>
     <p class="mute small">같은 기간 KOSPI200 보유 ${spct(hold, 1)}</p></div>
+    ${(s.substituted?.final_days || []).length || (s.substituted?.rounds || []).length ? `<p class="small" style="margin:-8px 0 16px">${subTag('gpt')} Claude 사용량 문제로 다른 모델이 대신한 자리는 원래 모델의 성적에서 뺐습니다. 최종 대행 ${s.substituted.final_days.length}일${s.substituted.final_n_next_day ? ` (판정된 ${s.substituted.final_n_next_day}일의 다음 날 적중률 ${pct(s.substituted.final_hit_next_day)})` : ''}.</p>` : ''}
     <div class="card" style="padding:12px 8px"><svg class="chart" id="eq" role="img" aria-label="모델별 누적 가상 수익률"></svg></div>
     <p class="mute small" style="margin-top:8px">다음 날 상승 확률이 ${pct(s.rules.long_threshold)} 이상이면 매수, ${pct(s.rules.short_threshold)} 이하면 매도, 그 사이는 현금. ${esc(s.rules.instrument || 'KOSPI200')} 종가 기준, 포지션 변경마다 ${(s.rules.cost * 100).toFixed(2)}% 비용 차감. 가상 모의 결과입니다.</p>
   </div></section>
