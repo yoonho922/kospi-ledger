@@ -2,6 +2,12 @@
  "updated": null,
  "n_reports": 0,
  "failed_days": [],
+ "substituted": {
+  "final_days": [],
+  "rounds": [],
+  "final_hit_next_day": null,
+  "final_n_next_day": 0
+ },
  "models": {
   "claude": {
    "n_next_day": 0,
