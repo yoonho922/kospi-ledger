@@ -208,6 +208,35 @@ def check_watch(final, path, level_ids):
     return errs
 
 
+def pm_key(pm):
+    return (pm.get("target_report"), pm.get("model"), pm.get("item"))
+
+
+def check_postmortem(pms, path, market_date, expected=None):
+    """postmortem_of_prev: 대상은 오늘 이전 기록, (대상·모델·항목) 중복 금지.
+    expected가 주어지면(파이프라인) 그 목록을 빠짐없이, 그 밖의 항목 없이 분류했는지도 본다."""
+    errs = []
+    if not isinstance(pms, list):
+        return errs
+    seen = set()
+    for i, pm in enumerate(pms):
+        if not isinstance(pm, dict):
+            continue
+        k = pm_key(pm)
+        t = pm.get("target_report")
+        if isinstance(t, str) and isinstance(market_date, str) and t[:10] >= market_date:
+            errs.append((f"{path}[{i}].target_report", f"오늘({market_date}) 이전 기록이어야 함: {t}"))
+        if k in seen:
+            errs.append((f"{path}[{i}]", f"같은 대상·모델·항목 중복 {k}"))
+        seen.add(k)
+        if expected is not None and k not in set(map(tuple, expected)):
+            errs.append((f"{path}[{i}]", f"분류 대상 목록에 없는 항목 {k}"))
+    for k in expected or []:
+        if tuple(k) not in seen:
+            errs.append((path, f"분류 누락 {tuple(k)}"))
+    return errs
+
+
 def level_index(levels):
     ids, prices, errs = set(), set(), []
     for i, lv in enumerate(levels if isinstance(levels, list) else []):
@@ -300,6 +329,7 @@ def semantic_errors(r):
         errs += check_forecast(fin.get("forecast"), "final.forecast", ids, prices)
         errs += check_watch(fin, "final", ids)
     errs += check_stocks(r.get("stocks"), "stocks")
+    errs += check_postmortem(r.get("postmortem_of_prev"), "postmortem_of_prev", r.get("market_date"))
     return errs + _hash_errors(r)
 
 
@@ -355,28 +385,34 @@ def stage_schema(stage):
         props = dict(fin["properties"])
         props.pop("author", None)
         props.update({"levels": arr("level", 0), "debate": REPORT_SCHEMA["properties"]["debate"],
-                      "stocks": REPORT_SCHEMA["properties"]["stocks"]})
-        req = [k for k in fin["required"] if k != "author"] + ["debate", "stocks"]
+                      "stocks": REPORT_SCHEMA["properties"]["stocks"],
+                      "postmortem_of_prev": REPORT_SCHEMA["properties"]["postmortem_of_prev"]})
+        req = [k for k in fin["required"] if k != "author"] + ["debate", "stocks", "postmortem_of_prev"]
         return _wrap({"type": "object", "required": req, "properties": props})
     raise ValueError(stage)
 
 
-def validate_stage(stage, obj, model, base_levels, expected_tickers=(), allowed_targets=(), percent=False):
+def validate_stage(stage, obj, model, base_levels, expected_tickers=(), allowed_targets=(), percent=False,
+                   market_date=None, expected_postmortem=None):
     """모델 한 번의 출력(JSON 객체)을 검사. 시나리오 경계 가격은 조립 단계에서 levels에 자동 등록되므로 여기서는 요구하지 않는다.
-    percent=True: 확률을 정수 %(기간별 합 100)로 받는다. 통과하면 percent_to_prob로 0~1로 바꿔 기록한다."""
+    percent=True: 확률을 정수 %(기간별 합 100)로 받는다. 통과하면 percent_to_prob로 0~1로 바꿔 기록한다.
+    final: expected_postmortem=[(target_report, model, item), ...]이면 postmortem_of_prev가 정확히 그 목록을 분류했는지 본다."""
+    pm = (market_date, expected_postmortem)
     if not percent:
-        return _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets)
+        return _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets, pm)
     conv, perr = percent_to_prob(stage, obj)
     if conv is not None:
-        return _validate_stage(stage, conv, base_levels, expected_tickers, allowed_targets)
+        return _validate_stage(stage, conv, base_levels, expected_tickers, allowed_targets, pm)
     prob_paths = {p for p, *_ in _prob_slots(stage, obj)}
-    rest = [(p, m) for p, m in _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets)
+    rest = [(p, m) for p, m in _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets, pm)
             if p not in prob_paths and "확률 합" not in m]
     return perr + rest
 
 
-def _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets):
+def _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets, pm=(None, None)):
     errs = schema_errors(obj, stage_schema(stage))
+    if stage == "final" and isinstance(obj, dict):
+        errs += check_postmortem(obj.get("postmortem_of_prev"), "postmortem_of_prev", pm[0], pm[1])
     if not isinstance(obj, dict):
         return errs
     levels = list(base_levels) + [lv for lv in obj.get("levels", []) if isinstance(lv, dict)] \

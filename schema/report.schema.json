@@ -99,6 +99,12 @@
       "items": { "$ref": "#/$defs/stock" }
     },
 
+    "postmortem_of_prev": {
+      "type": "array",
+      "description": "이전 기록의 예측 중 오늘까지 판정돼 틀린 것(next_day·horizon)의 원인 분류. 최종 단계(Claude)가 작성. 틀린 게 없으면 []. tools/score.py가 오답노트·반복 횟수 계산에 사용",
+      "items": { "$ref": "#/$defs/postmortem" }
+    },
+
     "usage": {
       "type": "object",
       "properties": {
@@ -299,6 +305,22 @@
           "additionalProperties": { "type": "string" }
         },
         "resolve_by": { "type": "string", "description": "판정 기준(가격·날짜)" }
+      }
+    },
+
+    "postmortem": {
+      "type": "object",
+      "required": ["target_report", "model", "item", "error_type", "explanation"],
+      "properties": {
+        "target_report": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-[A-Z0-9]+$", "description": "틀린 예측이 있던 기록의 report_id" },
+        "model": { "enum": ["claude", "gpt", "gemini", "final"] },
+        "item": { "enum": ["next_day", "horizon:5", "horizon:20", "horizon:60"] },
+        "error_type": {
+          "description": "outcome.schema.json의 postmortem.error_type과 같은 12개(tests가 일치를 확인)",
+          "enum": ["flow_overweight", "gap_misread", "trend_extrapolation", "reversal_bias", "level_misread", "derivatives_misread",
+                   "overseas_misread", "volume_misread", "data_error", "overconfidence", "underconfidence", "exogenous_shock"]
+        },
+        "explanation": { "type": "string", "minLength": 1, "description": "한 줄" }
       }
     },
 

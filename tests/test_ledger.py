@@ -159,8 +159,11 @@ def main():
     check("rebuttal 대상 제한", ledger.validate_stage("rebuttal", rb, "gpt", base, tick, ("gemini",)),
           [("rebuttals[0].target_model", "반박 대상은 gemini 중 하나")])
     fin = {k: V["final"][k] for k in ("summary", "forecast", "evidence", "counter_signals", "watch")}
-    fin.update(debate=V["debate"], stocks=V["stocks"])
+    fin.update(debate=V["debate"], stocks=V["stocks"], postmortem_of_prev=[])
     check("final 정상", ledger.validate_stage("final", fin, "claude", base, tick), [])
+    b = {k: v for k, v in fin.items() if k != "postmortem_of_prev"}
+    check("final postmortem_of_prev 없음", ledger.validate_stage("final", b, "claude", base, tick),
+          [("postmortem_of_prev", "필수 항목 누락")])
 
     print("5) 확률: 모델 출력은 정수 %, 기록은 0~1")
     ini_pct = ledger.prob_to_percent(ini)
@@ -202,6 +205,45 @@ def main():
     e = ledger.index_entry(F)
     check("index: 실패 표시", [] if (e["status"], e["failure_stage"]) == ("failed", "5_final") else [("index", str(e))], [])
     check("index: 정상 표시", [] if ledger.index_entry(V)["status"] == "ok" else [("index", "status")], [])
+
+    print("7) 전일 오답 원인 분류(postmortem_of_prev)")
+    out_enum = ledger.load_schema("outcome")["properties"]["postmortem"]["items"]["properties"]["error_type"]["enum"]
+    rep_enum = ledger.REPORT_SCHEMA["$defs"]["postmortem"]["properties"]["error_type"]["enum"]
+    check("error_type 12개가 outcome 스키마와 같음", [] if out_enum == rep_enum and len(rep_enum) == 12 else [("enum", "다름")], [])
+    PM = [{"target_report": "2026-12-10-KOSPI", "model": "gpt", "item": "next_day", "error_type": "flow_overweight",
+           "explanation": "외국인 순매도 지속을 과대해석"},
+          {"target_report": "2026-12-04-KOSPI", "model": "final", "item": "horizon:5", "error_type": "level_misread",
+           "explanation": "지지선 4,922를 너무 높게 봄"}]
+    case_list = []
+
+    def pmcase(name, fn, expected):
+        r = copy.deepcopy(V)
+        r["postmortem_of_prev"] = copy.deepcopy(PM)
+        fn(r)
+        case_list.append((name, errs(r), expected))
+    pmcase("정상 2건", lambda r: None, [])
+    pmcase("빈 배열", lambda r: r.__setitem__("postmortem_of_prev", []), [])
+    pmcase("error_type 허용값 밖", lambda r: r["postmortem_of_prev"][0].__setitem__("error_type", "bad_luck"),
+           [("postmortem_of_prev[0].error_type", "허용되지 않은 값 'bad_luck' (허용: " + ", ".join(rep_enum) + ")")])
+    pmcase("item 허용값 밖", lambda r: r["postmortem_of_prev"][0].__setitem__("item", "event:confirm"),
+           [("postmortem_of_prev[0].item", "허용되지 않은 값 'event:confirm' (허용: next_day, horizon:5, horizon:20, horizon:60)")])
+    pmcase("오늘 기록을 대상으로", lambda r: r["postmortem_of_prev"][0].__setitem__("target_report", "2026-12-11-KOSPI"),
+           [("postmortem_of_prev[0].target_report", "오늘(2026-12-11) 이전 기록이어야 함: 2026-12-11-KOSPI")])
+    pmcase("중복", lambda r: r["postmortem_of_prev"].append(dict(r["postmortem_of_prev"][0])),
+           [("postmortem_of_prev[2]", "같은 대상·모델·항목 중복 ('2026-12-10-KOSPI', 'gpt', 'next_day')")])
+    pmcase("explanation 누락", lambda r: r["postmortem_of_prev"][1].pop("explanation"),
+           [("postmortem_of_prev[1].explanation", "필수 항목 누락")])
+    for name, got, exp in case_list:
+        check(name, got, exp)
+    exp_keys = [("2026-12-10-KOSPI", "gpt", "next_day"), ("2026-12-04-KOSPI", "final", "horizon:5"),
+                ("2026-12-10-KOSPI", "claude", "next_day")]
+    f2 = dict(fin, postmortem_of_prev=PM)
+    check("final: 대상 목록 중 분류 누락", ledger.validate_stage("final", f2, "claude", base, tick, market_date="2026-12-11",
+                                                    expected_postmortem=exp_keys),
+          [("postmortem_of_prev", "분류 누락 ('2026-12-10-KOSPI', 'claude', 'next_day')")])
+    check("final: 목록에 없는 항목 분류", ledger.validate_stage("final", f2, "claude", base, tick, market_date="2026-12-11",
+                                                     expected_postmortem=exp_keys[:1]),
+          [("postmortem_of_prev[1]", "분류 대상 목록에 없는 항목 ('2026-12-04-KOSPI', 'final', 'horizon:5')")])
 
     print()
     if FAILS:
