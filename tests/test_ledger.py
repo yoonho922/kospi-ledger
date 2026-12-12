@@ -162,6 +162,47 @@ def main():
     fin.update(debate=V["debate"], stocks=V["stocks"])
     check("final 정상", ledger.validate_stage("final", fin, "claude", base, tick), [])
 
+    print("5) 확률: 모델 출력은 정수 %, 기록은 0~1")
+    ini_pct = ledger.prob_to_percent(ini)
+    conv, perr = ledger.percent_to_prob("initial", ini_pct)
+    check("정수 % 정상 → 오류 없음", perr, [])
+    check("정수 % → 0~1 되돌리면 원래 값", [] if conv == ini else [("변환", "원래 값과 다름")], [])
+    check("validate_stage(percent=True) 정상", ledger.validate_stage("initial", ini_pct, "claude", base, tick, percent=True), [])
+    b = copy.deepcopy(ini_pct)
+    s0 = b["forecast"]["horizons"][0]["scenarios"]
+    s0[0]["p"] += 1
+    check("기간 합 101%", ledger.validate_stage("initial", b, "claude", base, tick, percent=True),
+          [("forecast.horizons[0].scenarios", f"확률 합 101% ≠ 100%(정수 %로 정확히 100)")])
+    b = copy.deepcopy(ini_pct)
+    b["forecast"]["next_day"]["p_up"] = 0.42
+    check("0~1 소수로 쓰면 오류", ledger.validate_stage("initial", b, "claude", base, tick, percent=True),
+          [("forecast.next_day.p_up", "확률은 0~100 정수 %로 쓴다(실제 0.42)")])
+    b = copy.deepcopy(ini_pct)
+    b["stocks"][0]["p_outperform_5d"] = 47.5
+    check("소수 % 오류", ledger.validate_stage("initial", b, "claude", base, tick, percent=True),
+          [("stocks[0].p_outperform_5d", "확률은 0~100 정수 %로 쓴다(실제 47.5)")])
+
+    print("6) 기록 실패일(status=failed)")
+    F = ledger.failure_record("2026-12-11-KOSPI", "2026-12-11", "KOSPI", "2026-12-11T16:40:00+09:00",
+                              "5_final", "최종 판단 형식 검증 실패(재요청 포함)", [("debate.accepted[0].proposed_by", "허용되지 않은 값")],
+                              data_as_of=V["data_as_of"], snapshot=V.get("snapshot"), levels=V["levels"], rounds=V["rounds"])
+    check("실패 기록 정상", ledger.validate_report(F), [])
+    check("최소 실패 기록(부가 정보 없음)", ledger.validate_report(ledger.failure_record(
+        "2026-12-11-KOSPI", "2026-12-11", "KOSPI", "2026-12-11T16:40:00+09:00", "pipeline", "오류")), [])
+    b = copy.deepcopy(F)
+    b.pop("failure")
+    check("실패 기록 failure 없음", errs(b), [("failure", "필수 항목 누락")])
+    b = copy.deepcopy(F)
+    b["final"] = V["final"]
+    check("실패 기록에 final 넣음", errs(b), [("final", "기록 실패일(status=failed)에는 넣지 않음")])
+    b = copy.deepcopy(F)
+    b["failure"]["reason"] = "다른 사유"
+    check("실패 기록 사후 수정 → 해시 불일치", ledger.validate_report(b),
+          [("hash.value", f"해시 불일치(계산값 {ledger.compute_hash(b)})")])
+    e = ledger.index_entry(F)
+    check("index: 실패 표시", [] if (e["status"], e["failure_stage"]) == ("failed", "5_final") else [("index", str(e))], [])
+    check("index: 정상 표시", [] if ledger.index_entry(V)["status"] == "ok" else [("index", "status")], [])
+
     print()
     if FAILS:
         print(f"실패 {len(FAILS)}건: {', '.join(FAILS)}")

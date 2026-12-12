@@ -4,9 +4,31 @@
   "title": "DailyReport",
   "description": "하루 1개. 장 마감 후 생성되는 예측 기록. 생성 후에는 수정하지 않는다. 구조 검사는 이 파일, 의미 검사(구간 분할·확률 합·참조·라운드 구성·해시)는 tools/ledger.py가 맡는다.",
   "type": "object",
-  "required": ["schema_version", "report_id", "market_date", "generated_at", "target", "data_as_of", "levels", "rounds", "debate", "final", "stocks", "hash"],
+  "if": { "required": ["status"], "properties": { "status": { "const": "failed" } } },
+  "then": {
+    "description": "기록 실패일: 빈 날을 만들지 않기 위해 사유와 함께 남긴다. 채점에서는 '기록 실패'로 집계",
+    "required": ["schema_version", "report_id", "market_date", "generated_at", "target", "status", "failure", "hash"]
+  },
+  "else": {
+    "required": ["schema_version", "report_id", "market_date", "generated_at", "target", "data_as_of", "levels", "rounds", "debate", "final", "stocks", "hash"]
+  },
   "properties": {
     "schema_version": { "const": "1.0" },
+    "status": { "enum": ["ok", "failed"], "description": "생략 시 ok. failed면 final·debate·stocks 없이 failure에 사유를 남긴 기록 실패일" },
+    "failure": {
+      "type": "object",
+      "required": ["stage", "reason"],
+      "description": "status=failed일 때 실패 단계와 사유",
+      "properties": {
+        "stage": { "type": "string", "minLength": 1, "description": "예: 5_final, 7_validate, 2_initial" },
+        "reason": { "type": "string", "minLength": 1 },
+        "errors": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "object", "required": ["path", "message"], "properties": { "path": { "type": "string" }, "message": { "type": "string" } } }
+        }
+      }
+    },
     "report_id": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-[A-Z0-9]+$", "description": "{market_date}-{target}. 예: 2026-12-11-KOSPI" },
     "market_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "generated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(\\.\\d+)?([+-]\\d{2}:\\d{2}|Z)$", "description": "KST, 예: 2026-12-11T16:12:00+09:00" },

@@ -2,6 +2,8 @@
 
 구조 검사는 schema/report.schema.json(JSON Schema 2020-12), 의미 검사는 이 파일이 맡는다.
 kospi-report 파이프라인도 이 파일을 그대로 import 해서 쓴다(규칙을 한 곳에서만 관리).
+- 확률: 모델은 0~100 정수 %(기간별 합 정확히 100)로 쓰고, 기록에는 %/100(0~1)로 저장한다(percent_to_prob).
+- 기록 실패일: status="failed" + failure{stage, reason, errors}로 한 건 남긴다(failure_record). 빈 날을 만들지 않는다.
 
 사용(PowerShell):
   python tools/ledger.py validate data/reports/2026-12-11-KOSPI.json   # 여러 개 가능, 오류 있으면 종료코드 1
@@ -230,6 +232,12 @@ def semantic_errors(r):
     if all(isinstance(r.get(k), str) for k in ("report_id", "market_date", "target")):
         if r["report_id"] != f"{r['market_date']}-{r['target']}":
             errs.append(("report_id", f"market_date-target({r['market_date']}-{r['target']})와 다름"))
+    if r.get("status") == "failed":
+        # 기록 실패일: 남아 있는 라운드는 참고용이라 구성 검사는 하지 않고, 위조 방지(해시)만 확인
+        for k in ("final", "debate"):
+            if k in r:
+                errs.append((k, "기록 실패일(status=failed)에는 넣지 않음"))
+        return errs + _hash_errors(r)
 
     ids, prices, lerrs = level_index(r.get("levels"))
     errs += lerrs
@@ -292,13 +300,16 @@ def semantic_errors(r):
         errs += check_forecast(fin.get("forecast"), "final.forecast", ids, prices)
         errs += check_watch(fin, "final", ids)
     errs += check_stocks(r.get("stocks"), "stocks")
+    return errs + _hash_errors(r)
 
+
+def _hash_errors(r):
     h = r.get("hash")
     if isinstance(h, dict) and isinstance(h.get("value"), str) and re.fullmatch(r"[0-9a-f]{64}", h["value"]):
         actual = compute_hash(r)
         if actual != h["value"]:
-            errs.append(("hash.value", f"해시 불일치(계산값 {actual})"))
-    return errs
+            return [("hash.value", f"해시 불일치(계산값 {actual})")]
+    return []
 
 
 def label_round(path, report):
@@ -350,8 +361,21 @@ def stage_schema(stage):
     raise ValueError(stage)
 
 
-def validate_stage(stage, obj, model, base_levels, expected_tickers=(), allowed_targets=()):
-    """모델 한 번의 출력(JSON 객체)을 검사. 시나리오 경계 가격은 조립 단계에서 levels에 자동 등록되므로 여기서는 요구하지 않는다."""
+def validate_stage(stage, obj, model, base_levels, expected_tickers=(), allowed_targets=(), percent=False):
+    """모델 한 번의 출력(JSON 객체)을 검사. 시나리오 경계 가격은 조립 단계에서 levels에 자동 등록되므로 여기서는 요구하지 않는다.
+    percent=True: 확률을 정수 %(기간별 합 100)로 받는다. 통과하면 percent_to_prob로 0~1로 바꿔 기록한다."""
+    if not percent:
+        return _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets)
+    conv, perr = percent_to_prob(stage, obj)
+    if conv is not None:
+        return _validate_stage(stage, conv, base_levels, expected_tickers, allowed_targets)
+    prob_paths = {p for p, *_ in _prob_slots(stage, obj)}
+    rest = [(p, m) for p, m in _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets)
+            if p not in prob_paths and "확률 합" not in m]
+    return perr + rest
+
+
+def _validate_stage(stage, obj, base_levels, expected_tickers, allowed_targets):
     errs = schema_errors(obj, stage_schema(stage))
     if not isinstance(obj, dict):
         return errs
@@ -370,8 +394,83 @@ def validate_stage(stage, obj, model, base_levels, expected_tickers=(), allowed_
     return [(p.lstrip("."), m) for p, m in errs]
 
 
+def failure_record(report_id, market_date, target, generated_at, stage, reason, errors=(), **extra):
+    """최종 검증 실패·파이프라인 오류일에 남기는 '기록 실패(사유)' 1건. extra: data_as_of, snapshot, levels, rounds, usage 등."""
+    rec = {"schema_version": "1.0", "report_id": report_id, "market_date": market_date, "generated_at": generated_at,
+           "target": target, "status": "failed",
+           "failure": {"stage": stage, "reason": str(reason)[:500],
+                       "errors": [{"path": str(p), "message": str(m)[:300]} for p, m in list(errors)[:50]]}}
+    rec.update({k: v for k, v in extra.items() if v is not None})
+    rec["hash"] = {"algo": "sha256", "value": compute_hash(rec)}
+    return rec
+
+
+# ---------------------------------------------------------------- 확률: 모델은 정수 %, 기록은 0~1
+def _prob_slots(stage, obj):
+    """(경로, 부모 dict, 키, 기간 묶음 key 또는 None) 목록. 기간별 합 검사를 위해 시나리오는 묶음 key를 준다."""
+    out = []
+    if not isinstance(obj, dict):
+        return out
+    fc = obj.get("forecast") if stage in ("initial", "revision", "final") else None
+    if isinstance(fc, dict):
+        nd = fc.get("next_day")
+        if isinstance(nd, dict):
+            if "p_up" in nd:
+                out.append(("forecast.next_day.p_up", nd, "p_up", None))
+            for i, ev in enumerate(nd.get("events") or [] if isinstance(nd.get("events"), list) else []):
+                if isinstance(ev, dict) and "p" in ev:
+                    out.append((f"forecast.next_day.events[{i}].p", ev, "p", None))
+        for hi, h in enumerate(fc.get("horizons") if isinstance(fc.get("horizons"), list) else []):
+            if not isinstance(h, dict) or not isinstance(h.get("scenarios"), list):
+                continue
+            for si, s in enumerate(h["scenarios"]):
+                if isinstance(s, dict) and "p" in s:
+                    out.append((f"forecast.horizons[{hi}].scenarios[{si}].p", s, "p", hi))
+    for i, s in enumerate(obj.get("stocks") if isinstance(obj.get("stocks"), list) else []):
+        if isinstance(s, dict) and "p_outperform_5d" in s:
+            out.append((f"stocks[{i}].p_outperform_5d", s, "p_outperform_5d", None))
+    return out
+
+
+def percent_to_prob(stage, obj):
+    """모델 출력의 확률(0~100 정수 %)을 검사하고, 오류가 없으면 0~1(=%/100)로 바꾼 사본을 돌려준다.
+    규칙: 모든 확률은 0~100 정수, 기간별 시나리오 확률 합은 정확히 100. 반환 (사본 또는 None, 오류)."""
+    import copy
+    work = copy.deepcopy(obj)
+    errs, sums = [], {}
+    for path, parent, key, group in _prob_slots(stage, work):
+        v = parent[key]
+        if not (isinstance(v, int) and not isinstance(v, bool)) or not 0 <= v <= 100:
+            errs.append((path, f"확률은 0~100 정수 %로 쓴다(실제 {v!r})"))
+            continue
+        if group is not None:
+            sums.setdefault(group, []).append(v)
+        parent[key] = round(v / 100, 2)
+    for hi, vs in sums.items():
+        if sum(vs) != 100:
+            errs.append((f"forecast.horizons[{hi}].scenarios", f"확률 합 {sum(vs)}% ≠ 100%(정수 %로 정확히 100)"))
+    return (None if errs else work), errs
+
+
+def prob_to_percent(obj):
+    """기록(0~1)을 다른 모델에게 보여 줄 때 정수 %로 바꾼 사본. 라운드 dict 또는 그 목록."""
+    import copy
+    if isinstance(obj, list):
+        return [prob_to_percent(x) for x in obj]
+    work = copy.deepcopy(obj)
+    for _, parent, key, _g in _prob_slots("final", work):
+        if _num(parent[key]):
+            parent[key] = int(round(parent[key] * 100))
+    return work
+
+
 # ---------------------------------------------------------------- 인덱스
 def index_entry(r):
+    if r.get("status") == "failed":
+        f = r.get("failure", {})
+        return {"report_id": r["report_id"], "market_date": r["market_date"], "status": "failed",
+                "failure_stage": f.get("stage"), "failure_reason": f.get("reason"),
+                "close": (r.get("snapshot") or {}).get("close"), "hash": r.get("hash", {}).get("value")}
     fin = r.get("final", {})
     fc = fin.get("forecast", {})
     h5 = next((h for h in fc.get("horizons", []) if h.get("days") == 5), None)
@@ -379,7 +478,7 @@ def index_entry(r):
     lv = {x["id"]: x for x in r.get("levels", [])}
     w = fin.get("watch", {})
     return {
-        "report_id": r["report_id"], "market_date": r["market_date"], "summary": fin.get("summary"),
+        "report_id": r["report_id"], "market_date": r["market_date"], "status": "ok", "summary": fin.get("summary"),
         "stance": fc.get("stance"), "confidence": fc.get("confidence"),
         "p_up": fc.get("next_day", {}).get("p_up"), "close": (r.get("snapshot") or {}).get("close"),
         "main_5d": {"id": main5["id"], "label": main5["label"], "p": main5["p"]} if main5 else None,
