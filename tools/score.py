@@ -176,12 +176,11 @@ def rate(xs):
 
 
 def main():
-    reports = []
-    for p in sorted(glob.glob("data/reports/*-KOSPI.json")):
-        r = rd_json(p, None)
-        if r and r.get("final"):
-            reports.append(r)
-    prices = load_prices(reports)
+    records = [r for r in (rd_json(p, None) for p in sorted(glob.glob("data/reports/*-KOSPI.json"))) if r]
+    reports = [r for r in records if r.get("status", "ok") != "failed" and r.get("final")]
+    failed = [{"report_id": r["report_id"], "date": r["market_date"], "stage": (r.get("failure") or {}).get("stage"),
+               "reason": (r.get("failure") or {}).get("reason")} for r in records if r.get("status") == "failed"]
+    prices = load_prices(records)
     k = prices.get("KOSPI", {})
     instrument = "KOSPI200" if len(prices.get("KOSPI200", {})) >= 2 else "KOSPI"
     k200 = prices.get(instrument, {})
@@ -322,7 +321,7 @@ def main():
         matrix[e.get("error_type")][e.get("model")] += 1
 
     stats = {
-        "updated": iso(dates[-1]) if dates else None, "n_reports": len(reports), "models": models, "equity": equity,
+        "updated": iso(dates[-1]) if dates else None, "n_reports": len(reports), "failed_days": failed, "models": models, "equity": equity,
         "debate_effect": debate, "baselines": baselines, "calibration": calib,
         "scenarios": {"active": sorted(active, key=lambda x: (x["remaining"], x["days"])), "resolved": scen_stats},
         "errors": {"list": errors, "matrix": {k_: dict(v) for k_, v in matrix.items()}, "labels": ERR_KO},

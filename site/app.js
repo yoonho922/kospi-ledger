@@ -41,6 +41,7 @@ async function get(path) {
 }
 const report = id => get(`reports/${id}.json`);
 async function getIndex() { const x = await get('index.json'); const a = Array.isArray(x) ? x : (x?.reports || []); return a.map(e => ({ ...e, date: e.date || e.market_date })); }
+const isFail = e => e && e.status === 'failed';
 const snap = r => { const s = r.snapshot || {}; return { close: s.close ?? s['종가'], chg: s.change_pct ?? s['전일대비%'] }; };
 const outcome = id => get(`outcomes/${id}.json`);
 
@@ -99,8 +100,10 @@ function seriesForecast(r, m) {
 /* ---------- 홈 ---------- */
 async function viewHome() {
   const idx = await getIndex(), stats = await get('stats.json');
-  if (!idx.length) return empty(NOREC);
-  const r = await report(idx[0].report_id), prevId = idx[1]?.report_id;
+  const oks = idx.filter(e => !isFail(e));
+  if (!oks.length) return empty(idx.length ? `${dateKo(idx[0].date)} 기록에 실패했습니다: ${idx[0].failure_reason || ''}` : NOREC);
+  const failTop = isFail(idx[0]) ? idx[0] : null;
+  const r = await report(oks[0].report_id), prevId = oks[1]?.report_id;
   const po = prevId ? await outcome(prevId) : null;
   const f = r.final.forecast, sn = snap(r);
   const conf = levelPrice(r, r.final.watch?.confirm_level), warn = levelPrice(r, r.final.watch?.warning_level);
@@ -111,7 +114,7 @@ async function viewHome() {
   }).join('') : '<p class="mute">첫 기록이라 채점할 어제 예측이 없습니다.</p>';
   const h5 = (f.horizons || []).find(h => h.days === 5);
   const errs = (stats?.errors?.list || []).slice(-3).reverse();
-  app.innerHTML = `
+  app.innerHTML = `${failTop ? `<div class="demo">${dateKo(failTop.date)}은 기록에 실패했습니다 (${esc(failTop.failure_reason || failTop.failure_stage || '')}). 아래는 가장 최근에 기록된 ${dateKo(oks[0].date)} 판단입니다. <a href="${rid2hash(failTop.report_id)}">실패 기록 보기</a></div>` : ''}
   <section class="band"><div class="hero">
     <div class="verdict">
       <p class="mute">${dateKo(r.market_date)} 장 마감 판단</p>
@@ -130,7 +133,7 @@ async function viewHome() {
   </div></section>
 
   <section class="band sand"><div class="grid g2">
-    <div class="card"><div class="head" style="margin-bottom:12px"><h2>어제 예측 채점</h2>${prevId ? `<a class="small mute" href="${rid2hash(prevId)}">${dateKo(idx[1].date)} 기록</a>` : ''}</div><div class="yday">${yrows}</div></div>
+    <div class="card"><div class="head" style="margin-bottom:12px"><h2>어제 예측 채점</h2>${prevId ? `<a class="small mute" href="${rid2hash(prevId)}">${dateKo(oks[1].date)} 기록</a>` : ''}</div><div class="yday">${yrows}</div></div>
     <div class="card"><div class="head" style="margin-bottom:12px"><h2>5거래일 시나리오</h2><a class="small mute" href="#scenarios">전체 시나리오</a></div>${scenRows(h5) || '<p class="mute">기록 없음</p>'}</div>
   </div></section>
 
@@ -157,10 +160,11 @@ function pmRow(e) {
 async function viewRecords() {
   const idx = await getIndex();
   if (!idx.length) return empty(NOREC);
-  const outs = await Promise.all(idx.map(x => outcome(x.report_id)));
+  const outs = await Promise.all(idx.map(x => isFail(x) ? null : outcome(x.report_id)));
   app.innerHTML = `<section class="band"><div class="head"><h1>기록</h1><p class="mute">${idx.length}거래일 · 장 마감 직후 기록, 이후 수정 없음</p></div>
   <div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>최종 판단</th><th class="n">상승 확률</th><th>다음 날</th><th>모델별 결과</th></tr></thead><tbody>
-  ${idx.map((x, i) => { const o = outs[i], sc = o ? o.scores.filter(s => s.item === 'next_day' && (s.model === 'final' || s.round === 'initial')) : [];
+  ${idx.map((x, i) => { if (isFail(x)) return `<tr class="link" data-h="${rid2hash(x.report_id)}"><td><a href="${rid2hash(x.report_id)}">${dateKo(x.date)}</a></td><td><span class="up">기록 실패</span><div class="mute small">${esc(x.failure_reason || '')}</div></td><td class="n">–</td><td></td><td></td></tr>`;
+    const o = outs[i], sc = o ? o.scores.filter(s => s.item === 'next_day' && (s.model === 'final' || s.round === 'initial')) : [];
     const fin = sc.find(s => s.model === 'final');
     return `<tr class="link" data-h="${rid2hash(x.report_id)}"><td><a href="${rid2hash(x.report_id)}">${dateKo(x.date)}</a></td><td>${esc(STANCE[x.stance] || '')}<div class="mute small">${esc(x.summary)}</div></td>
     <td class="n">${pct(x.p_up)}</td><td>${fin && fin.status === 'resolved' ? (fin.realized ? '<span class="up">상승</span>' : '<span class="down">하락</span>') : '<span class="mute">대기</span>'}</td>
@@ -174,6 +178,7 @@ async function viewDetail(date) {
   const id = date + '-KOSPI';
   const [r, o, idx] = await Promise.all([report(id), outcome(id), getIndex()]);
   if (!r) return empty('이 날짜의 기록을 찾을 수 없습니다.');
+  if (r.status === 'failed') return viewFailed(r);
   const pos = (idx || []).findIndex(x => x.report_id === id), newer = idx?.[pos - 1], older = idx?.[pos + 1];
   const f = r.final.forecast;
   const byModel = {};
@@ -263,6 +268,22 @@ async function viewDetail(date) {
   </div></section>`;
 }
 
+function viewFailed(r) {
+  const f = r.failure || {};
+  app.innerHTML = `<section class="band"><div>
+    <p class="mute">${dateKo(r.market_date)} 장 마감${snap(r).close != null ? ' · KOSPI ' + num(snap(r).close) : ''}</p>
+    <h1 style="margin-top:6px">이날은 기록에 실패했습니다</h1>
+    <p style="max-width:44em;font-size:18px;margin-top:12px">${esc(f.reason || '')}</p>
+    <p class="mute small" style="margin-top:6px">실패 단계: ${esc(f.stage || '알 수 없음')}. 실패한 날도 숨기지 않고 이렇게 남깁니다. 이날 예측은 채점하지 않습니다.</p>
+  </div></section>
+  <section class="band sand"><div class="steps">
+    ${(f.errors || []).length ? `<div class="step"><h2>검사에서 걸린 항목</h2><div class="card">${f.errors.map(e => `<div class="kv"><span class="mute">${esc(e.path)}</span><span>${esc(e.message)}</span></div>`).join('')}</div></div>` : ''}
+    <div class="step"><h2>단계별 진행 상황</h2><div class="card">${(r.rounds || []).map(x => `<div class="kv"><span>${dot(x.model)}${mname(x.model)} ${x.round === 'rebuttal' ? '반박' : ROUND[x.round] || x.round}</span><span class="${x.status === 'failed' ? 'up' : 'mute'}">${x.status === 'failed' ? esc(x.note || '실패') : '완료'}</span></div>`).join('') || '<p class="mute">진행된 단계가 없습니다.</p>'}</div></div>
+    ${(r.rounds || []).some(x => x.raw_text) ? `<div class="step"><h2>원문</h2><div class="card">${r.rounds.filter(x => x.raw_text).map(x => `<details><summary>${dot(x.model)}${mname(x.model)} ${x.round === 'rebuttal' ? '반박' : ROUND[x.round] || x.round}</summary><pre>${esc(x.raw_text)}</pre></details>`).join('')}</div></div>` : ''}
+    <div class="step"><h2>기록 검증</h2><div class="card"><div class="kv"><span class="mute">기록 시각</span><span>${esc((r.generated_at || '').replace('T', ' ').slice(0, 16))}</span></div><p class="mute small" style="margin-top:12px">SHA-256 해시</p><p class="hash">${esc(r.hash?.value)}</p></div></div>
+  </div></section>`;
+}
+
 /* ---------- 성적표 ---------- */
 let chartObs = null;
 function drawEquity(svg, eq) {
@@ -298,7 +319,7 @@ async function viewScore() {
   const rows = ['claude', 'gpt', 'gemini', 'final'].map(m => { const x = ms[m] || {}; return `<tr><td>${dot(m)}${mname(m)}</td><td class="n">${pct(x.hit_next_day)}</td><td class="n">${x.brier_next_day?.toFixed(3) ?? '–'}</td><td class="n">${pct(x.horizon?.[5]?.hit)}</td><td class="n">${pct(x.horizon?.[20]?.hit)}</td><td class="n ${x.return > 0 ? 'up' : x.return < 0 ? 'down' : ''}">${spct(x.return, 1)}</td><td class="n">${x.errors ?? 0}</td></tr>`; }).join('');
   const base = Object.values(s.baselines || {}).map(b => `<tr><td class="mute">${esc(b.label)}</td><td class="n">–</td><td class="n mute">${b.brier_next_day?.toFixed(3) ?? '–'}</td><td></td><td></td><td></td><td></td></tr>`).join('');
   app.innerHTML = `<section class="band"><div>
-    <div class="head"><div><p class="mute">${s.n_reports}거래일 누적 · ${dateKo(s.updated)} 기준</p><h1 style="margin-top:6px">${lead ? `${esc(M[lead].n)}가 가상 수익률 1위 (${spct(ms[lead].return, 1)})` : '성적표'}</h1></div>
+    <div class="head"><div><p class="mute">${s.n_reports}거래일 누적${(s.failed_days || []).length ? ` · 기록 실패 ${s.failed_days.length}일 (채점 제외, 기록에는 표시)` : ''} · ${dateKo(s.updated)} 기준</p><h1 style="margin-top:6px">${lead ? `${esc(M[lead].n)}가 가상 수익률 1위 (${spct(ms[lead].return, 1)})` : '성적표'}</h1></div>
     <p class="mute small">같은 기간 KOSPI200 보유 ${spct(hold, 1)}</p></div>
     <div class="card" style="padding:12px 8px"><svg class="chart" id="eq" role="img" aria-label="모델별 누적 가상 수익률"></svg></div>
     <p class="mute small" style="margin-top:8px">다음 날 상승 확률이 ${pct(s.rules.long_threshold)} 이상이면 매수, ${pct(s.rules.short_threshold)} 이하면 매도, 그 사이는 현금. ${esc(s.rules.instrument || 'KOSPI200')} 종가 기준, 포지션 변경마다 ${(s.rules.cost * 100).toFixed(2)}% 비용 차감. 가상 모의 결과입니다.</p>
@@ -354,8 +375,9 @@ async function viewMistakes() {
 /* ---------- 시나리오 ---------- */
 async function viewScenarios() {
   const [s, idx] = await Promise.all([get('stats.json'), getIndex()]);
-  if (!idx.length) return empty(NOREC);
-  const r = await report(idx[0].report_id);
+  const oks = idx.filter(e => !isFail(e));
+  if (!oks.length) return empty(NOREC);
+  const r = await report(oks[0].report_id);
   const act = s?.scenarios?.active || [], rs = s?.scenarios?.resolved || {};
   const others = act.filter(a => a.report_id !== r.report_id);
   const actToday = h => act.find(a => a.report_id === r.report_id && a.days === h);
