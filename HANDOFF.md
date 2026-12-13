@@ -67,20 +67,19 @@ Claude 사용량이 떨어지거나 다른 AI(ChatGPT Codex 등)가 이어받을
 4. 세 센터 순차 처리 시간과 Gemini 구독 한도
 
 ## 현재 상태 (2026-12-14)
-- 완료: kospi-ledger 기록 양식·검사, 웹사이트·채점·자동 배포(사이트 공개됨, 기록 1건: 2026-12-11-KOSPI)
-- 완료: kospi-report PR #3(새 AI 회의 프로그램) 병합됨
-- 병합 대기: kospi-report PR #4(feat/ledger-pipeline). 들어 있는 것: 기록 커밋 때 `tools/prices.py`로 종가 누적, 최종 단계 틀린 예측 원인 분류(`postmortem_of_prev`), AGENTS.md, CLAUDE.md 역할 분담, **GPT 대행**(Claude가 사용량 한도·인증 오류면 그 단계를 GPT가 실행)
-- 병합 대기: kospi-ledger PR(feat/substitution). 기록 양식에 `substituted_by` 추가(아래 "서로 연결된 부분" 참고)
-- 계획: 다음 버전(직무 분담 AI 회사) 구상 계획서 작성 중. 사이트·저장소 변경 없음
+- 완료: kospi-ledger 기록 양식·검사, 웹사이트·채점·자동 배포(사이트 공개됨, 기록 1건: 2026-12-11-KOSPI, 12/12 수동 실행)
+- 완료: kospi-report PR #3(AI 회의 프로그램), PR #4(종가 누적, 틀린 예측 원인 분류 `postmortem_of_prev`, GPT 대행) 병합
+- 완료: kospi-ledger PR #4(`substituted_by` 기록 양식), PR #5(채점·사이트에 대행 표시, 대행 자리는 원래 모델 성적에서 제외) 병합
 - **정지 중**: 사용자 요청으로 2026-12-14 kospi-report의 자동 실행("KOSPI 마감 보고서" 워크플로)을 비활성화함(코드는 그대로). 다시 켜기 전까지 매일 기록·텔레그램 없음. 재개는 사용자가 결정
+- 계획: 다음 버전(직무 분담 AI 회사) 구상 계획서 작성 중
 
 ## 다음 할 일
-1. kospi-ledger PR(feat/substitution) 병합 → kospi-report PR #4 병합 → Actions 수동 실행(force)으로 시험 1회
-2. (Claude Code) 채점·사이트에 `substituted_by` 반영: 대행 라운드를 원래 모델 성적에서 빼거나 따로 표시, 최종 대행일에 "최종: GPT 대행" 표시
-3. 첫 기록이 사이트에 제대로 보이는지 확인(postmortem_of_prev, prices.json 반영 여부)
-4. (사용자 + 채팅 Claude) 채점 규칙 확정: 가상 수익률 진입·청산 가격, 무효화 시 손절, 거래비용 반영 여부, 재배치 기준. 다음 버전 기록 시작 전에 고정
-5. (사용자) 위 "결정 대기" 4개 결정
-6. 출국(2027-01-12) 전: 직무 분담 회의 1차, 기록 파일·자동 채점, 사이트 원장 화면(2D). 3D 사무실은 미국 도착 후
+1. (사용자) 위 "결정 대기" 4개 결정
+2. (사용자 + 채팅 Claude) 채점 규칙 확정: 가상 수익률 진입·청산 가격, 무효화 시 손절, 거래비용 반영 여부, 재배치 기준 기간·최소 표본. 다음 버전 기록 시작 전에 고정
+3. (채팅 Claude) 다음 버전 기능 명세: 직원 10명의 업무 지시서, 단계 순서·재작업 규칙, 기록 양식 변경안
+4. (GPT) 3D 사무실·캐릭터 시안 (미국 도착 후 구현)
+5. (Claude Code) 출국(2027-01-12) 전: 직무 분담 회의 1차 구현, 기록 파일·자동 채점, 사이트 원장 화면(2D)
+6. (사용자) 새 버전 시험 후 자동 실행 재개 여부 결정
 7. 마케팅: 인스타그램 릴스 기획
 
 ## 서로 연결된 부분 (바꿀 때 주의)
@@ -88,7 +87,7 @@ Claude 사용량이 떨어지거나 다른 AI(ChatGPT Codex 등)가 이어받을
 - `postmortem_of_prev` 필드는 tools/ledger.py가 검사하고 tools/score.py가 반복 횟수를 계산하며 site/가 오답노트로 보여준다.
 - `rounds[].substituted_by`: 그 자리(model) 대신 실제로 실행한 모델(예: model "claude", substituted_by "gpt"). 없으면 model이 직접 실행.
   `final.substituted_by`: 최종을 대신 작성한 모델(author는 "claude" 그대로). index.json에는 `final_substituted_by`, `substituted_rounds`.
-  지금 tools/score.py는 이 필드를 보지 않아 대행 라운드가 claude 성적으로 집계된다 → 맞춰야 함(다음 할 일 2).
+  tools/score.py는 대행한 자리를 원래 모델 성적에서 빼고 따로 집계한다.
 
 ## 검증 방법
 - `python tests/test_ledger.py` (기록 검사기)
