@@ -72,6 +72,7 @@ Claude 사용량이 떨어지거나 다른 AI(ChatGPT Codex 등)가 이어받을
 - 병합 대기: kospi-report PR #4(feat/ledger-pipeline). 들어 있는 것: 기록 커밋 때 `tools/prices.py`로 종가 누적, 최종 단계 틀린 예측 원인 분류(`postmortem_of_prev`), AGENTS.md, CLAUDE.md 역할 분담, **GPT 대행**(Claude가 사용량 한도·인증 오류면 그 단계를 GPT가 실행)
 - 병합 대기: kospi-ledger PR(feat/substitution). 기록 양식에 `substituted_by` 추가(아래 "서로 연결된 부분" 참고)
 - 계획: 다음 버전(직무 분담 AI 회사) 구상 계획서 작성 중. 사이트·저장소 변경 없음
+- **정지 중**: 사용자 요청으로 2026-12-14 kospi-report의 자동 실행("KOSPI 마감 보고서" 워크플로)을 비활성화함(코드는 그대로). 다시 켜기 전까지 매일 기록·텔레그램 없음. 재개는 사용자가 결정
 
 ## 다음 할 일
 1. kospi-ledger PR(feat/substitution) 병합 → kospi-report PR #4 병합 → Actions 수동 실행(force)으로 시험 1회
